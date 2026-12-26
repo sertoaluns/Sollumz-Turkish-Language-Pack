@@ -1,0 +1,54 @@
+name: Release TR Package
+
+on:
+  push:
+    tags:
+      - "v*-tr*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release etiketi (ör. v2.9.1-tr.1)"
+        required: true
+        default: "v2.9.1-tr.1"
+
+permissions:
+  contents: write
+
+jobs:
+  package-and-release:
+    name: Build ZIP & Publish Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve version tag
+        id: vars
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ github.event.inputs.tag }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "zip_name=Sollumz-${TAG}.zip" >> "$GITHUB_OUTPUT"
+
+      - name: Create Blender add-on ZIP archive
+        run: |
+          git archive --format=zip --prefix=Sollumz/ -o "${{ steps.vars.outputs.zip_name }}" HEAD
+
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.vars.outputs.zip_name }}
+          path: ${{ steps.vars.outputs.zip_name }}
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Sollumz ${{ steps.vars.outputs.tag }} (TR Hover)"
+          body_path: CHANGELOG_TR.md
+          files: ${{ steps.vars.outputs.zip_name }}

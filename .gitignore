@@ -11,6 +11,7 @@ test_performance.py
 *.prof
 RELEASE_NOTES.md
 Sollumz.zip
+Sollumz-*.zip
 coverage.xml
 .coverage
 offline_index/

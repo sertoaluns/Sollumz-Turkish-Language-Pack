@@ -151,17 +151,3 @@ jobs:
           env_vars: BLENDER_VERSION
           token: ${{ secrets.CODECOV_TOKEN }}
           working-directory: ./Sollumz
-
-  trigger-extensions-repo-deploy:
-    if: github.ref == 'refs/heads/main'
-    needs: test
-    runs-on: windows-latest
-    steps:
-      - name: Trigger Extensions Repo Deploy
-        env:
-          EXTENSIONS_REPO_TRIGGER_DEPLOY_PAT: ${{ secrets.EXTENSIONS_REPO_TRIGGER_DEPLOY_PAT }}
-        run: |
-          curl -L -X POST https://api.github.com/repos/Sollumz/extensions-repo/dispatches `
-            -H "Accept: application/vnd.github+json" `
-            -H "Authorization: Bearer $env:EXTENSIONS_REPO_TRIGGER_DEPLOY_PAT" `
-            -d '{"event_type":"trigger_deploy"}'

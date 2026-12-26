@@ -1,64 +1,96 @@
-# Sollumz
-Blender plugin to import, export, or create GTA V assets.
+# Sollumz — Türkçe Dil Desteği Paketi (TR Hover)
 
-By Skylumz, Colton Fox and alexguirre.
+Blender için Grand Theft Auto V modlama eklentisi olan resmi [**Sollumz**](https://github.com/Sollumz/Sollumz) (`v2.9.1`) eklentisine **Türkçe hover açıklamaları (tooltip)**, **Türkçe hata/uyarı/bilgi mesajları** ve **Türkçe harici log çevirisi** ekleyen topluluk çalışmasıdır.
 
-## Join our Discord
-Join the Sollumz [discord server](https://discord.sollumz.org/) to ask questions and chat with the community!
-## Using the plugin
-See the [wiki](https://docs.sollumz.org/) to get started. Make sure to read the wiki before posting an issue or asking questions! Also, see the Tutorials and Resources channel on the Discord server.
-
-**Note:** The issue tracker should be for bug reports and feature requests only. If you are having an issue and you are not sure if it is a bug or not, ask on the Discord server first!
-
-## Features ##
-
-**Supported Formats**
-  * YDD
-  * YDR
-  * YFT
-  * YBN
-  * YTYP
-  * YCD
-  * YMAP (Partial)
-
-**General Features**
-  * Import / Export
-  * Automatic texture loading
-  * Vertex colors
-  * Bones and weights
-  * Animations
-  * Custom normals
-  * Shader editing
-  * Vehicle creation/editing
-  * Dynamic prop creation/editing
-
-## Requirements ##
-  * [Blender 4.0 or newer](http://www.blender.org/download/)
-  * Recommended: latest CodeWalker release from [their discord](https://discord.gg/codewalker)
-
-## Installation ##
-
-Follow the [installation instructions on our wiki](https://docs.sollumz.org/getting-started/installation).
+> **Orijinal Proje ve Atıf:**
+> Bu depo, [**Sollumz/Sollumz**](https://github.com/Sollumz/Sollumz) projesinin **Skylumz**, **Colton Fox**, **alexguirre** ve açık kaynak katkıcıları tarafından geliştirilen `v2.9.1` sürümü üzerine kuruludur. Eklentinin tüm çekirdek işlevleri orijinal Sollumz projesine aittir.
+>
+> - **Orijinal Repo:** [https://github.com/Sollumz/Sollumz](https://github.com/Sollumz/Sollumz)
+> - **Resmi Dokümantasyon (Wiki):** [https://docs.sollumz.org/](https://docs.sollumz.org/)
+> - **Resmi Discord Sunucusu:** [https://discord.sollumz.org/](https://discord.sollumz.org/)
+>
+> **Yönlendirme:** Eklentinin çekirdek çalışma mantığıyla ilgili teknik hatalar, yeni özellik istekleri veya GTA V / Blender kullanım desteği için lütfen orijinal [**Sollumz/Sollumz**](https://github.com/Sollumz/Sollumz) reposuna ve resmi Discord/Wiki kanallarına başvurun. Yalnızca **Türkçe çeviri, açıklama veya paketleme** ile ilgili bildirimler için bu deponun [Issues](https://github.com/sertoaluns/Sollumz-Turkish-Language-Pack/issues) bölümünü kullanabilirsiniz.
 
 ---
 
-### Supporters ❤️ ###
+## Neden "TR Hover" Yaklaşımı?
 
-A big thank you to all of our supporters, including:
-
-- Code contributors on [GitHub](https://github.com/Sollumz/Sollumz/graphs/contributors).
-- Financial contributors on [Open Collective](https://opencollective.com/sollumz) and [GitHub Sponsors](https://github.com/sponsors/Sollumz).
-- dexyfex and the [CodeWalker](https://github.com/dexyfex/CodeWalker) contributors.
-- Our wiki host [GitBook](https://www.gitbook.com/).
+GTA V / FiveM modlama dünyasındaki eğitim videoları, dokümanlar ve CodeWalker terimleri İngilizce menü/düğme adlarını kullanır. Bu yüzden:
+- Düğme ve parametre başlıkları (`name`) **orijinal İngilizce** haliyle korundu (rehberlerle birebir uyum için).
+- Fareyle üzerine gelindiğinde açılan **tüm hover açıklamaları (`description` / tooltips)**, **açılır liste seçenek açıklamaları**, **hata/uyarı/bilgi mesajları** ve **harici log çıktıları** tamamen Türkçeleştirildi.
 
 ---
 
-## License
+## Ne Yaptık? Neler Değişti?
 
-Copyright (C) 2020-2025 Skylumz, Colton and alexguirre
+Resmi `Sollumz v2.9.1` kaynak kodu temel alınarak toplam **124 kaynak dosyada** (`+1194 / -1329` satır) değişiklik yapıldı:
 
-This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+1. **Eklenti Kimliği ve İzin Metinleri (`__init__.py`, `blender_manifest.toml`)**
+   - Eklenti adı `Sollumz (TR Hover)`, açıklama metni Türkçe olacak şekilde güncellendi.
+   - Blender sürüm uyumluluğu ve aynı anda birden fazla Sollumz sürümünün aktif olmasını engelleyen uyarı mesajları Türkçeleştirildi.
+   - Blender 4.2+ manifest izin açıklamaları (`files`, `clipboard`, `network`) Türkçeleştirildi.
 
-This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the [GNU General Public License](./LICENSE) for more details.
+2. **Harici Log Çeviri Katmanı (`logger.py`)**
+   - `_translate_external_log` fonksiyonu eklendi. `szio` ve benzeri harici kütüphanelerden gelen yaygın İngilizce hata/uyarı kalıpları (`Failed to`, `Could not`, `Unsupported`, `Unknown`, `Invalid`, `Missing`, `not found`, `does not exist`, `not supported`, `No `) konsol ve Blender log çıktılarında otomatik olarak Türkçeleştirilir.
 
-You should have received a copy of the GNU General Public License along with this program. If not, see <https://www.gnu.org/licenses/>.
+3. **Eklenti Tercihleri, Ana Arayüz ve Genel Operatörler (Kök Modüller — 12 dosya)**
+   - `sollumz_preferences.py`, `sollumz_operators.py`, `sollumz_properties.py`, `sollumz_ui.py`, `sollumz_helper.py`, `dependencies.py`, `iecontext.py`, `lods.py`, `tabbed_panels.py` dosyalarındaki tüm içe/dışa aktarım ayar açıklamaları, Native/CW XML/Gen8-Gen9 seçenek ipuçları, bağımlılık kurulum mesajları, LOD araçları ve panel uyarıları Türkçeleştirildi.
+
+4. **YDR — Drawable, Kumaş, Kablo, Işık ve Materyal (24 dosya)**
+   - Drawable özellikleri, LOD araçları, materyal/shader operatörleri, ışık yanıp sönme (`light_flashiness.py`) ve `render_bucket.py` açıklamaları, kablo ve kumaş (karakter/çevre kumaşı) hata/uyarıları Türkçeleştirildi.
+   - Orijinal kodda açıklaması bulunmayan birçok teknik parametreye (örneğin `CharClothProperties` içindeki `weight`, `num_pin_radius_sets`, `pin_radius_scale`, `pin_radius_threshold`, `wind_scale` gibi kumaş fiziği ayarlarına) sıfırdan öğretici Türkçe hover açıklamaları eklendi.
+
+5. **YMAP & YMAP Next — Harita, Çim, Cargen ve LOD Hiyerarşisi (22 dosya)**
+   - Harita operatörleri, harita özellikleri, filtre seçenekleri, çim (grass) geometri düğümleri, araç oluşturucu (cargen), instancing, LOD ışıkları, LOD hiyerarşisi katman araçları ve ön ayarların hover açıklamaları ile hata/uyarı mesajları Türkçeleştirildi.
+
+6. **YTYP — Archetype, MLO ve Uzantılar (18 dosya)**
+   - Archetype, MLO oda/portal/entity/timecycle ön ayarları, uzantı (extension) özellikleri ve içe/dışa aktarım mesajları Türkçeleştirildi.
+
+7. **Paylaşılan Altyapı — Oyun Varlıkları, Ön Ayarlar ve Shader İfadeleri (`shared/` — 13 dosya)**
+   - Oyun dosyaları, varlık kataloğu/kütüphanesi operatörleri, ön ayar (preset) geçiş ve yönetim mesajları, çoklu seçim, geometri ve shader ifade derleyici hataları Türkçeleştirildi.
+
+8. **YBN — Çarpışma (Collision) (8 dosya)**
+   - Çarpışma materyalleri, bayrak ön ayarları, YBN özellikleri, operatörler, arayüz mesajı ve içe/dışa aktarım hata/uyarıları Türkçeleştirildi.
+
+9. **Editor Tools — Vertex Paint Araçları (7 dosya)**
+   - Gradient, Isolate, MultiProxy, Palette, Terrain, Transfer ve yardımcı araçların hover açıklamaları ile hata mesajları Türkçeleştirildi.
+
+10. **YFT — Fragment ve Araç/Prop Fiziği (6 dosya)**
+    - Fragment özellikleri, kemik/parça fizik ön ayarları, birleştirici (merger), operatörler ve YFT içe/dışa aktarım mesajları Türkçeleştirildi.
+
+11. **YCD — Animasyon (4 dosya) & YTD — Doku Sözlüğü (4 dosya)**
+    - Animasyon (YCD) operatör/özellik/UI/export ve doku sözlüğü (TXD/YTD) operatör/özellik/UI/export açıklamaları ile hata mesajları Türkçeleştirildi.
+
+12. **Yardımcı Araçlar, CLI ve YDD (`tools/`, `cli/`, `ydd/` — 6 dosya)**
+    - Animasyon yardımcısı, eksik doku bulucu, mesh yardımcısı, CLI komut açıklamaları ve YDD içe aktarım hataları Türkçeleştirildi.
+
+13. **GitHub Paketleme ve Sürüm Otomasyonu**
+    - Resmi Sollumz reposuna ait deploy tetikleyicisi `ci.yml` içinden temizlendi.
+    - Yeni etiket (`v*-tr*`) atıldığında Blender'a doğrudan kurulabilecek `.zip` paketini otomatik üreten [release.yml](./.github/workflows/release.yml) iş akışı eklendi.
+
+> **124 dosyanın tamamının tek tek dökümü** için [CHANGELOG_TR.md](./CHANGELOG_TR.md) dosyasına bakın.
+
+---
+
+## Kurulum
+
+1. [Releases](https://github.com/sertoaluns/Sollumz-Turkish-Language-Pack/releases) sayfasından en güncel `Sollumz-v2.9.1-tr.*.zip` dosyasını indirin.
+2. Blender'da daha önce kurulu başka bir **Sollumz** sürümü varsa **Edit > Preferences > Add-ons / Get Extensions** bölümünden devre dışı bırakın veya kaldırın *(aynı anda yalnızca bir Sollumz sürümü etkin olabilir)*.
+3. **Blender 4.2+:** `Edit > Preferences > Get Extensions` ekranında sağ üstteki ok menüsünden **Install from Disk...** seçeneğini seçin ve indirdiğiniz `.zip` dosyasını yükleyin.
+4. Eklenti listesinde **Sollumz (TR Hover)** eklentisinin aktif olduğunu doğrulayın.
+
+---
+
+## Gereksinimler
+
+- **Blender 4.2 veya üzeri** (`blender_manifest.toml` minimum sürüm: `4.2.0`)
+- Önerilen: Güncel [CodeWalker](https://discord.gg/codewalker) sürümü
+
+---
+
+## Lisans
+
+Bu çalışma, orijinal [**Sollumz**](https://github.com/Sollumz/Sollumz) projesinin lisansı olan **GNU General Public License v3.0 (GPL-3.0-or-later)** kapsamında dağıtılmaktadır.
+
+Orijinal Telif Hakkı: `Copyright (C) 2020-2025 Skylumz, Colton and alexguirre`
+Detaylar için [LICENSE](./LICENSE) dosyasına bakın.
