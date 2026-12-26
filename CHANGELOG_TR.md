@@ -213,6 +213,6 @@ Bu belge, resmi [**Sollumz/Sollumz**](https://github.com/Sollumz/Sollumz) (`v2.9
 | :--- | :--- |
 | `README.md` | Türkçe proje tanıtımı, yapılanların özeti, kurulum rehberi ve orijinal [Sollumz/Sollumz](https://github.com/Sollumz/Sollumz) atıf/yönlendirmesi eklendi |
 | `CHANGELOG_TR.md` | 124 dosyanın tek tek Türkçe değişiklik dökümü oluşturuldu |
-| `.github/workflows/ci.yml` | Resmi Sollumz reposuna ait `trigger-extensions-repo-deploy` işi kaldırıldı |
+| `.github/workflows/ci.yml` & `issue_labeler.yml` | Orijinal Sollumz reposuna ait CI ve issue etiketleme iş akışları kaldırıldı |
 | `.github/workflows/release.yml` | `v*-tr*` etiketi pushlandığında otomatik Blender `.zip` paketi ve GitHub Release oluşturan iş akışı eklendi |
 | `.gitignore` | Paketlenen `Sollumz-*.zip` arşivleri dışlandı |

@@ -65,7 +65,7 @@ Resmi `Sollumz v2.9.1` kaynak kodu temel alınarak toplam **124 kaynak dosyada**
     - Animasyon yardımcısı, eksik doku bulucu, mesh yardımcısı, CLI komut açıklamaları ve YDD içe aktarım hataları Türkçeleştirildi.
 
 13. **GitHub Paketleme ve Sürüm Otomasyonu**
-    - Resmi Sollumz reposuna ait deploy tetikleyicisi `ci.yml` içinden temizlendi.
+    - Orijinal Sollumz reposuna ait CI ve issue etiketleme iş akışları temizlendi.
     - Yeni etiket (`v*-tr*`) atıldığında Blender'a doğrudan kurulabilecek `.zip` paketini otomatik üreten [release.yml](./.github/workflows/release.yml) iş akışı eklendi.
 
 > **124 dosyanın tamamının tek tek dökümü** için [CHANGELOG_TR.md](./CHANGELOG_TR.md) dosyasına bakın.
