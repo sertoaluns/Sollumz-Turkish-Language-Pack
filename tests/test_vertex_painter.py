@@ -147,7 +147,7 @@ def test_ops_terrain_paint_missing_color_attribute_keeps_active(plane_object):
 
     with log_capture() as logs:
         assert bpy.ops.sollumz.vertex_paint_terrain_texture(texture=1) == {"FINISHED"}
-    logs.assert_warning(match="no 'Color 2'")
+    logs.assert_warning(match="'Color 2' renk özniteliği yok")
     assert m.attributes.active_color_name == "Color 1"
     assert len(m.color_attributes) == 1
 

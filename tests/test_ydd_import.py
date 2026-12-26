@@ -56,7 +56,7 @@ def test_external_skeleton_mode_from_dir_warns_when_no_yft_found(tmp_path):
     with _import_scope(ImportExternalSkeletonMode.FROM_DIR, directory=tmp_path), log_capture() as logs:
         assert try_load_external_skeleton() is None
 
-    logs.assert_warning(match="Could not find external skeleton YFT")
+    logs.assert_warning(match="harici iskelet YFT dosyası bulunamadı")
 
 
 def test_external_skeleton_mode_saved_loads_selected_path():
@@ -74,4 +74,4 @@ def test_external_skeleton_mode_saved_warns_without_selection():
     with _import_scope(ImportExternalSkeletonMode.SAVED), log_capture() as logs:
         assert try_load_external_skeleton() is None
 
-    logs.assert_warning(match="No external skeleton YFT selected")
+    logs.assert_warning(match="Harici iskelet YFT dosyası seçilmedi")

@@ -67,7 +67,7 @@ def test_split_embedded_texture_hd_single_mip_keeps_full_res():
     with log_capture() as logs:
         texture, hi_texture = split_embedded_texture(img, "tex")
 
-    logs.assert_warning(match="Cannot drop first mip")
+    logs.assert_warning(match="ilk mip düşürülemedi")
     assert (texture.width, texture.height) == (16, 16)
     assert texture.data.read_bytes() == dds
     assert (hi_texture.width, hi_texture.height) == (16, 16)

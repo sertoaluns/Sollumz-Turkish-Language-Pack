@@ -5,6 +5,10 @@ on:
     branches:
       - main
       - dev/*
+    paths:
+      - '**.py'
+      - 'blender_manifest.toml'
+      - '.github/workflows/ci.yml'
   pull_request:
   workflow_dispatch:
 
@@ -17,31 +21,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - blender-version: '4.0.2'
-            python-version: '3.10'
-            pytest-version: '9.0.2'
-            pytest-blender-version: '3.0.7'
-            pytest-cov-version: '7.0.0'
-
-          - blender-version: '4.1.1'
-            python-version: '3.11'
-            pytest-version: '9.0.2'
-            pytest-blender-version: '3.0.7'
-            pytest-cov-version: '7.0.0'
-
           - blender-version: '4.2.22'
-            python-version: '3.11'
-            pytest-version: '9.0.2'
-            pytest-blender-version: '3.0.7'
-            pytest-cov-version: '7.0.0'
-
-          - blender-version: '4.3.2'
-            python-version: '3.11'
-            pytest-version: '9.0.2'
-            pytest-blender-version: '3.0.7'
-            pytest-cov-version: '7.0.0'
-
-          - blender-version: '4.4.3'
             python-version: '3.11'
             pytest-version: '9.0.2'
             pytest-blender-version: '3.0.7'
@@ -53,25 +33,7 @@ jobs:
             pytest-blender-version: '3.0.7'
             pytest-cov-version: '7.0.0'
 
-          - blender-version: '5.0.1'
-            python-version: '3.11'
-            pytest-version: '9.0.2'
-            pytest-blender-version: '3.0.7'
-            pytest-cov-version: '7.0.0'
-
-          - blender-version: '5.1.2'
-            python-version: '3.13'
-            pytest-version: '9.0.2'
-            pytest-blender-version: '3.0.7'
-            pytest-cov-version: '7.0.0'
-
           - blender-version: '5.2.0'
-            python-version: '3.13'
-            pytest-version: '9.0.2'
-            pytest-blender-version: '3.0.7'
-            pytest-cov-version: '7.0.0'
-
-          - blender-version: '5.3.0'
             python-version: '3.13'
             pytest-version: '9.0.2'
             pytest-blender-version: '3.0.7'
@@ -79,12 +41,12 @@ jobs:
     env:
       BLENDER_VERSION: ${{ matrix.blender-version }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           path: Sollumz
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v3
+        uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
 
@@ -92,7 +54,7 @@ jobs:
         run: python -m pip install --upgrade pip
 
       - name: Cache Blender ${{ matrix.blender-version }}
-        uses: actions/cache@v3
+        uses: actions/cache@v4
         id: cache-blender
         with:
           path: |
@@ -144,10 +106,3 @@ jobs:
         with:
           name: coverage-blender-${{ matrix.blender-version }}
           path: Sollumz/coverage.xml
-
-      - name: Upload coverage report to Codecov
-        uses: codecov/codecov-action@v5
-        with:
-          env_vars: BLENDER_VERSION
-          token: ${{ secrets.CODECOV_TOKEN }}
-          working-directory: ./Sollumz

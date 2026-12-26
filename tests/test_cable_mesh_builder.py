@@ -149,7 +149,7 @@ def test_cables_orphaned_vertex_skipped(cable_material):
         assert len(mesh.vertices) == 3, f"Expected 3 vertices, got {len(mesh.vertices)}"
         assert len(mesh.edges) == 2, f"Expected 2 edges, got {len(mesh.edges)}"
         assert len(logs.warnings) == 1
-        assert "removed single-point piece" in logs.warnings[0]
+        assert "tek noktalı parça kaldırıldı" in logs.warnings[0]
     finally:
         bpy.data.meshes.remove(mesh)
 
@@ -354,7 +354,7 @@ def test_cables_mutual_cycle_handled(cable_material):
         assert len(mesh.vertices) == 2, f"Expected 2 vertices, got {len(mesh.vertices)}"
         assert len(mesh.edges) == 1, f"Expected 1 edge, got {len(mesh.edges)}"
         assert len(logs.warnings) == 1
-        assert "mutual connection" in logs.warnings[0]
+        assert "karşılıklı bağlantı" in logs.warnings[0]
     finally:
         bpy.data.meshes.remove(mesh)
 

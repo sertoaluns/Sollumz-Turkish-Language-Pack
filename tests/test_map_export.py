@@ -558,7 +558,7 @@ def test_ymap_export_box_occluders(tmp_path: Path):
         _import_ymaps("test_occluders.ymap.xml")
 
     assert not logs.errors, "Importing occluders must not log errors"
-    assert any("degenerate line" in w for w in logs.warnings), "Expected a warning about the dropped line occluder"
+    assert any("bozuk çizgi/nokta" in w for w in logs.warnings), "Expected a warning about the dropped line occluder"
 
     with log_capture() as export_logs:
         _export_last_map_group(tmp_path)
@@ -764,7 +764,7 @@ def test_ymap_export_occluder_boxes_only_skips_non_box_islands(tmp_path: Path):
     with log_capture() as logs:
         _export_last_map_group(tmp_path)
     logs.assert_no_errors()
-    logs.assert_warning(match="not box-shaped")
+    logs.assert_warning(match="kutu şeklinde değil")
 
     root = _parse_xml(tmp_path / "test_boxes_only_occluder.ymap.xml")
     assert len(root.findall("./boxOccluders/Item")) == 1, "The box-shaped island must still export"
@@ -835,7 +835,7 @@ def test_ymap_export_incomplete_missing_parent(tmp_path: Path):
         _import_ymaps("test_partition_strm.ymap.xml")
 
     assert not logs.has_warnings_or_errors, "Importing an incomplete hierarchy must not log warnings or errors"
-    assert sum("is preserved and will export unchanged" in i for i in logs.infos) == 1, \
+    assert sum("korunur ve değiştirilmeden dışa aktarılır" in i for i in logs.infos) == 1, \
         "Expected a single info about the incomplete LOD hierarchy"
 
     group = _last_map_group()
@@ -858,7 +858,7 @@ def test_ymap_export_incomplete_missing_children(tmp_path: Path):
         _import_ymaps("test_partition_lod.ymap.xml")
 
     assert not logs.has_warnings_or_errors, "Importing an incomplete hierarchy must not log warnings or errors"
-    assert sum("is preserved and will export unchanged" in i for i in logs.infos) == 1, \
+    assert sum("korunur ve değiştirilmeden dışa aktarılır" in i for i in logs.infos) == 1, \
         "Expected a single info about the incomplete LOD hierarchy"
 
     group = _last_map_group()
@@ -880,7 +880,7 @@ def test_ymap_export_incomplete_bad_parent_index(tmp_path: Path):
         _import_ymaps("test_partial_bad_parent_index.ymap.xml")
 
     assert not logs.has_warnings_or_errors, "Importing an incomplete hierarchy must not log warnings or errors"
-    assert sum("is preserved and will export unchanged" in i for i in logs.infos) == 1, \
+    assert sum("korunur ve değiştirilmeden dışa aktarılır" in i for i in logs.infos) == 1, \
         "Expected a single info about the incomplete LOD hierarchy"
 
     group = _last_map_group()
@@ -923,7 +923,7 @@ def _import_partial_subtree():
         _import_ymaps("test_partition_lod.ymap.xml", "test_partition_strm.ymap.xml")
 
     assert not logs.has_warnings_or_errors, "Importing an incomplete hierarchy must not log warnings or errors"
-    assert sum("is preserved and will export unchanged" in i for i in logs.infos) == 1, \
+    assert sum("korunur ve değiştirilmeden dışa aktarılır" in i for i in logs.infos) == 1, \
         "Expected a single info about the incomplete LOD hierarchy"
 
     group = _last_map_group()
@@ -1108,12 +1108,12 @@ def test_ymap_export_warns_unassigned_items(tmp_path: Path):
 
     # One warning per item type
     for pattern in (
-        r"1 entity.*not exported: test_unassigned at \(4\.00, 5\.00, 6\.00\)",
-        r"1 car generator.*not exported: test_unassigned_cargen \(1 object\)",
-        r"1 timecycle modifier.*not exported: test_unassigned_tcm",
-        r"1 grass batch.*not exported: test_unassigned_grass",
-        r"1 occluder.*not exported: test_unassigned_occl",
-        r"1 LOD lights.*not exported: test_unassigned_ll",
+        r"1 entity.*dışa aktarılmadı: test_unassigned at \(4\.00, 5\.00, 6\.00\)",
+        r"1 car generator.*dışa aktarılmadı: test_unassigned_cargen \(1 object\)",
+        r"1 timecycle modifier.*dışa aktarılmadı: test_unassigned_tcm",
+        r"1 grass batch.*dışa aktarılmadı: test_unassigned_grass",
+        r"1 occluder.*dışa aktarılmadı: test_unassigned_occl",
+        r"1 LOD lights.*dışa aktarılmadı: test_unassigned_ll",
     ):
         logs.assert_warning(match=pattern, num=6)
 

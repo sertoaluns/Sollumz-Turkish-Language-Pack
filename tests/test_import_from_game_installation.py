@@ -215,8 +215,8 @@ def test_find_game_asset_files(game_dir):
         assert find_game_asset_files(game_dir, ASSET_NAME, "missing_props") is None
         assert find_game_asset_files(game_dir, "missing_prop", YTYP_NAME) is None
 
-    assert any("Could not find 'missing_props.ytyp'" in w for w in logs.warnings)
-    assert any("Could not find archetype 'missing_prop'" in w for w in logs.warnings)
+    assert any("'missing_props.ytyp' bulunamadı" in w for w in logs.warnings)
+    assert any("'missing_prop' arketipi bulunamadı" in w for w in logs.warnings)
 
 
 @requires_szio_native

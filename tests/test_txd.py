@@ -432,7 +432,7 @@ def test_txd_export_warns_duplicated_texture(context):
     with log_capture() as logs:
         asset, _ = create_txd_asset(txd)
 
-    logs.assert_warning(match="Texture 'tex' is duplicated in texture dictionary 'test_txd'")
+    logs.assert_warning(match="'tex' dokusu 'test_txd' doku sözlüğünde yinelenmiş")
     assert list(asset.textures.keys()) == ["tex"]
 
 
@@ -447,7 +447,7 @@ def test_txd_export_warns_different_images_with_same_texture_name(context):
     with log_capture() as logs:
         asset, _ = create_txd_asset(txd)
 
-    logs.assert_warning(match="Images 'tex.dds' and 'tex_other' have the same texture name 'tex'")
+    logs.assert_warning(match="'tex.dds' ve 'tex_other' görselleri 'test_txd' doku sözlüğünde aynı 'tex' doku adına sahip")
     assert list(asset.textures.keys()) == ["tex"]
     assert asset.textures["tex"].width == 4
 

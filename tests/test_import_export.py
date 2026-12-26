@@ -803,9 +803,9 @@ def test_export_vehicle_shattermaps_with_no_painted_edges(tmp_path: Path):
         )
 
         logs.assert_no_errors()
-        logs.assert_warning(match="Mesh 'window_lf_high.001'.*no blue channel data.*", num=3)
-        logs.assert_warning(match="Mesh 'window_rf_high.001'.*no blue channel data.*", num=3)
-        logs.assert_warning(match="Mesh 'windscreen_high.001'.*no blue channel data.*", num=3)
+        logs.assert_warning(match="'window_lf_high.001'.*mavi kanal verisi boş.*", num=3)
+        logs.assert_warning(match="'window_rf_high.001'.*mavi kanal verisi boş.*", num=3)
+        logs.assert_warning(match="'windscreen_high.001'.*mavi kanal verisi boş.*", num=3)
 
     tree = ET.ElementTree()
     tree.parse(tmp_path / "gen8" / "test_shattermaps_no_edges.yft.xml")
