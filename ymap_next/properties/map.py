@@ -70,7 +70,7 @@ class MapLodLevel(Enum):
             case MapLodLevel.SLOD4:
                 return None
             case _:
-                raise AssertionError(f"Unknown LOD level '{self}'")
+                raise AssertionError(f"Bilinmeyen LOD seviyesi '{self}'")
 
     @property
     def child_level(self) -> "MapLodLevel | None":
@@ -88,7 +88,7 @@ class MapLodLevel(Enum):
             case MapLodLevel.SLOD4:
                 return MapLodLevel.SLOD3
             case _:
-                raise AssertionError(f"Unknown LOD level '{self}'")
+                raise AssertionError(f"Bilinmeyen LOD seviyesi '{self}'")
 
 
 MapLodLevelEnumItems = tuple((enum.name, enum.name, "", enum.value) for enum in MapLodLevel)
@@ -114,8 +114,8 @@ class MapPartitionMode(Enum):
 
 
 MapPartitionModeEnumItems = (
-    (MapPartitionMode.NONE.name, "Manual", "Items export in this map data as-is"),
-    (MapPartitionMode.AUTO.name, "Auto", "Items are classified into auto-generated child map datas"),
+    (MapPartitionMode.NONE.name, "Manual", "Öğeler bu harita verisinde olduğu gibi dışa aktarılır"),
+    (MapPartitionMode.AUTO.name, "Auto", "Öğeler otomatik oluşturulan alt harita verilerine sınıflandırılır"),
 )
 
 
@@ -129,22 +129,21 @@ MapOccluderExportModeEnumItems = (
     (
         MapOccluderExportMode.AUTO.name,
         "Automatic",
-        "Box-shaped mesh islands (upright boxes or planes) export as box occluders, "
-        "everything else as model occluders",
+        "Kutu şeklindeki ağ adaları (dik kutular veya düzlemler) kutu kapatıcı olarak, diğerleri model kapatıcı olarak dışa aktarılır",
         "PREFERENCES",
         0,
     ),
     (
         MapOccluderExportMode.BOXES_ONLY.name,
         "Boxes Only",
-        "All mesh islands must be box-shaped. Non-box islands are skipped with a warning",
+        "Tüm ağ adaları kutu şeklinde olmalıdır. Kutu olmayan adalar uyarı ile atlanır",
         "CUBE",
         1,
     ),
     (
         MapOccluderExportMode.MODELS_ONLY.name,
         "Models Only",
-        "Export the mesh as-is as model occluders, without attempting box conversion",
+        "Ağı kutu dönüştürmeye çalışmadan olduğu gibi model kapatıcı olarak dışa aktar",
         "MESH_DATA",
         2,
     ),
@@ -171,8 +170,7 @@ class MapData(PropertyGroup):
     incomplete_lod_hierarchy_lock: BoolProperty(
         name="Incomplete LOD Hierarchy",
         description=(
-            "This container was imported without some related YMAP files. Its entity list and LOD hierarchy "
-            "values are preserved as-is on export and editing is limited"
+            "Bu konteyner bazı ilgili YMAP dosyaları olmadan içe aktarıldı. Varlık listesi ve LOD hiyerarşisi dışa aktarımda korunur ve düzenleme sınırlıdır"
         ),
         default=False,
     )
@@ -184,15 +182,14 @@ class MapData(PropertyGroup):
     extents_manual: BoolProperty(
         name="Manual Extents",
         description=(
-            "Keep the stored extents as-is. When disabled, extents are recalculated from the items assigned "
-            "to this container during export"
+            "Kayıtlı sınırları olduğu gibi koru. Devre dışıyken sınırlar dışa aktarım sırasında bu konteynere atanan öğelerden yeniden hesaplanır"
         ),
         default=False,
     )
 
     desc_enabled: BoolProperty(
         name="Has Description",
-        description="Write a block description when exporting this map",
+        description="Bu harita dışa aktarılırken blok açıklaması yaz",
         default=False,
     )
     desc_name: StringProperty(name="Name")
@@ -409,7 +406,7 @@ class MapMultiItemMixin(MapItemMixin):
 
     new_map_data_name: StringProperty(
         name="Container",
-        description="Add a new container reference",
+        description="Yeni konteyner referansı ekle",
         get=lambda c: "",
         set=add_new_map_data_by_name,
         search=MapDataRefMixin.search_map_datas,
@@ -463,7 +460,7 @@ class MapMultiObjectMixin:
     new_linked_object: PointerProperty(
         type=Object,
         name="Linked Object",
-        description="Add a new linked object",
+        description="Yeni bağlı nesne ekle",
         update=_on_new_linked_object_update,
     )
 
@@ -485,8 +482,7 @@ class MapGrassTemplate(PropertyGroup):
     scale_range: FloatVectorProperty(
         name="Scale Range",
         description=(
-            "Defines the minimum and maximum scale applied to instances.\n\n"
-            "An instance's scale factor of 0 maps to the Min and 1 maps to the Max, with values in between interpolated. Set both equal to give every instance the same scale."
+            "Örneklere uygulanan minimum ve maksimum ölçeği tanımlar.\n\n0 ölçek faktörü Min'e, 1 ise Maks'a karşılık gelir. Her örneğe aynı ölçeği vermek için ikisini eşit ayarlayın."
         ),
         default=(0.7, 1.0),
         size=2,
@@ -496,9 +492,7 @@ class MapGrassTemplate(PropertyGroup):
     scale_randomness: FloatProperty(
         name="Scale Randomness",
         description=(
-            "Adds random size variation to each instance on top of the scale range. Each instance is randomly scaled "
-            "up or down by up to this fraction of the Scale Range Max (e.g. 0.2 = ±20% of the maximum).\n\n"
-            "Set to 0 for no random variation (each instance still uses its assigned scale factor)."
+            "Ölçek aralığına ek olarak her örneğe rastgele boyut çeşitliliği ekler. Her örnek, Ölçek Aralığı Maksimumunun bu oranı kadar rastgele büyütülür veya küçültülür (ör. 0.2 = maksimumun ±%20'si).\n\nRastgele çeşitlilik olmaması için 0 ayarlayın."
         ),
         default=0.2,
         min=0.0,
@@ -570,113 +564,113 @@ class MapLodLightBakePropertiesBase:
     lod_levels: EnumProperty(
         items=MapLodLevelEnumFlagItems,
         name="LOD Levels",
-        description="LOD levels of entities to include in LOD lights",
+        description="LOD ışıklarına dahil edilecek varlıkların LOD seviyeleri",
         default=_defaults.lod_levels,
         options={"ENUM_FLAG"},
     )
     priority_levels: EnumProperty(
         items=MapPriorityLevelEnumFlagItems,
         name="Priority Levels",
-        description="Priority levels of entities to include in LOD lights",
+        description="LOD ışıklarına dahil edilecek varlıkların öncelik seviyeleri",
         default=_defaults.priority_levels,
         options={"ENUM_FLAG"},
     )
     is_streetlight_pattern: StringProperty(
         name="'Is Streetlight' Pattern",
-        description="Regular expression to match entities whose lights are considered 'streetlights'",
+        description="Işıkları 'sokak lambası' sayılacak varlıkları eşleştiren düzenli ifade (regex)",
         default=_defaults.is_streetlight_pattern,
     )
     skip_pattern: StringProperty(
         name="Skip Pattern",
-        description="Regular expression to match entities whose lights are excluded from LOD lights",
+        description="Işıkları LOD ışıklarından hariç tutulacak varlıkları eşleştiren düzenli ifade (regex)",
         default=_defaults.skip_pattern,
     )
     min_falloff_small: FloatProperty(
         name="Min Falloff (Small)",
-        description="Minimum falloff distance for a light to qualify as Small",
+        description="Bir ışığın Küçük sayılması için gereken minimum azalma mesafesi",
         default=_defaults.min_falloff_small,
         min=0.0,
     )
     min_intensity_small: FloatProperty(
         name="Min Intensity (Small)",
-        description="Minimum intensity for a light to qualify as Small",
+        description="Bir ışığın Küçük sayılması için gereken minimum şiddet",
         default=_defaults.min_intensity_small,
         min=0.0,
     )
     min_falloff_medium: FloatProperty(
         name="Min Falloff (Medium)",
-        description="Minimum falloff distance for a light to qualify as Medium",
+        description="Bir ışığın Orta sayılması için gereken minimum azalma mesafesi",
         default=_defaults.min_falloff_medium,
         min=0.0,
     )
     min_intensity_medium: FloatProperty(
         name="Min Intensity (Medium)",
-        description="Minimum intensity for a light to qualify as Medium",
+        description="Bir ışığın Orta sayılması için gereken minimum şiddet",
         default=_defaults.min_intensity_medium,
         min=0.0,
     )
     partition: BoolProperty(
         name="Partition",
-        description="Split LOD lights across multiple map containers",
+        description="LOD ışıklarını birden fazla harita konteynerine böl",
         default=_defaults.partition,
     )
     partition_max_lights_small: IntProperty(
         name="Partition Max Lights (Small)",
-        description="Maximum Small LOD lights per partition",
+        description="Bölüm başına maksimum Küçük LOD ışığı",
         default=_defaults.partition_max_lights_small,
         min=1,
     )
     partition_max_lights_medium: IntProperty(
         name="Partition Max Lights (Medium)",
-        description="Maximum Medium LOD lights per partition",
+        description="Bölüm başına maksimum Orta LOD ışığı",
         default=_defaults.partition_max_lights_medium,
         min=1,
     )
     partition_max_lights_large: IntProperty(
         name="Partition Max Lights (Large)",
-        description="Maximum Large LOD lights per partition",
+        description="Bölüm başına maksimum Büyük LOD ışığı",
         default=_defaults.partition_max_lights_large,
         min=1,
     )
     visibility_range_small: FloatProperty(
         name="Visibility Range (Small)",
-        description="Extra distance added to the streaming extents of Small LOD lights",
+        description="Küçük LOD ışıklarının akış sınırlarına eklenen ek mesafe",
         default=_defaults.visibility_range_small,
         min=0.0,
     )
     visibility_range_medium: FloatProperty(
         name="Visibility Range (Medium)",
-        description="Extra distance added to the streaming extents of Medium LOD lights",
+        description="Orta LOD ışıklarının akış sınırlarına eklenen ek mesafe",
         default=_defaults.visibility_range_medium,
         min=0.0,
     )
     visibility_range_large: FloatProperty(
         name="Visibility Range (Large)",
-        description="Extra distance added to the streaming extents of Large LOD lights",
+        description="Büyük LOD ışıklarının akış sınırlarına eklenen ek mesafe",
         default=_defaults.visibility_range_large,
         min=0.0,
     )
     distant_visibility_range_small: FloatProperty(
         name="Distant Visibility Range (Small)",
-        description="Extra distance added to the streaming extents of Small distant LOD lights",
+        description="Küçük uzak LOD ışıklarının akış sınırlarına eklenen ek mesafe",
         default=_defaults.distant_visibility_range_small,
         min=0.0,
     )
     distant_visibility_range_medium: FloatProperty(
         name="Distant Visibility Range (Medium)",
-        description="Extra distance added to the streaming extents of Medium distant LOD lights",
+        description="Orta uzak LOD ışıklarının akış sınırlarına eklenen ek mesafe",
         default=_defaults.distant_visibility_range_medium,
         min=0.0,
     )
     distant_visibility_range_large: FloatProperty(
         name="Distant Visibility Range (Large)",
-        description="Extra distance added to the streaming extents of Large distant LOD lights",
+        description="Büyük uzak LOD ışıklarının akış sınırlarına eklenen ek mesafe",
         default=_defaults.distant_visibility_range_large,
         min=0.0,
     )
     name_prefix: StringProperty(
         name="Name Prefix",
-        description="Name prefix for new map containers",
+        description="Yeni harita konteynerleri için ad ön eki",
         default=_defaults.name_prefix,
     )
 
@@ -811,10 +805,10 @@ class MapCarGen(MapMultiItemMixin, PropertyGroup):
 
     name: StringProperty(name="Name")
     linked_collection: PointerProperty(type=Collection, name="Linked Collection")
-    model: StringProperty(name="Model", description="Use a specific vehicle model.")
+    model: StringProperty(name="Model", description="Belirli bir araç modeli kullan.")
     model_set: StringProperty(
         name="Model Set",
-        description="Use any vehicle model found in the specified model set. Model sets are defined in vehiclemodelsets.meta",
+        description="Belirtilen model setinde bulunan herhangi bir araç modelini kullan. Model setleri vehiclemodelsets.meta içinde tanımlıdır",
     )
     body_color_remap: IntVectorProperty(name="Body Color Remap", size=4, default=(-1, -1, -1, -1))
     livery: IntProperty(name="Livery", default=-1)
@@ -953,7 +947,7 @@ class MapEntity(MapItemMixin, PropertyGroup, ExtensionsContainer):
     )
     ambient_occlusion_multiplier: IntProperty(
         name="Natural AO Multiplier",
-        description="Natural Ambient Occlusion Multiplier",
+        description="Doğal Ortam Kapatma (AO) Çarpanı",
         default=255,
         min=0,
         max=255,
@@ -961,7 +955,7 @@ class MapEntity(MapItemMixin, PropertyGroup, ExtensionsContainer):
     )
     artificial_ambient_occlusion: IntProperty(
         name="Artificial AO Multiplier",
-        description="Artificial Ambient Occlusion Multiplier",
+        description="Yapay Ortam Kapatma (AO) Çarpanı",
         default=255,
         min=0,
         max=255,
@@ -983,7 +977,7 @@ class MapEntity(MapItemMixin, PropertyGroup, ExtensionsContainer):
     is_critical: BoolProperty(name="Critical", default=False)
 
     parent_uuid: UUIDProperty(
-        name="LOD Parent UUID", description="LOD parent of this entity", update=_on_overlay_data_update
+        name="LOD Parent UUID", description="Bu varlığın LOD üst nesnesi", update=_on_overlay_data_update
     )
     # Only used with incomplete LOD hierarchies, otherwise, recalculated on export
     parent_index: IntProperty(name="LOD Parent Index", default=-1)
@@ -992,18 +986,17 @@ class MapEntity(MapItemMixin, PropertyGroup, ExtensionsContainer):
     num_children_missing: IntProperty(
         name="Number of Missing LOD Children",
         description=(
-            "Number of LOD children in YMAP files that were not imported. Added to the number of children "
-            "found in the imported containers when exporting"
+            "İçe aktarılmayan YMAP dosyalarındaki LOD alt öğe sayısı. Dışa aktarım sırasında içe aktarılan konteynerlerdeki alt öğe sayısına eklenir"
         ),
         default=0,
         min=0,
     )
 
-    is_mlo: BoolProperty(name="MLO", description="This entity is a MLO instance", default=False)
+    is_mlo: BoolProperty(name="MLO", description="Bu varlık bir MLO örneğidir", default=False)
     mlo_group_id: IntProperty(name="Group ID", default=0, min=0)
     mlo_floor_id: IntProperty(name="Floor ID", default=0, min=0)  # always 0, hidden from the UI
     mlo_default_entity_sets: StringProperty(
-        name="Default Entity Sets", description="Comma-separated list of entity sets enabled by default", default=""
+        name="Default Entity Sets", description="Varsayılan olarak etkin varlık setlerinin virgülle ayrılmış listesi", default=""
     )
     mlo_num_exit_portals: IntProperty(name="Number of Exit Portals", default=0)
     mlo_turn_on_gps: BoolProperty(name="Turn On GPS", default=False)
@@ -1467,13 +1460,13 @@ def register():
 
     Object.sz_cargen_map_data_index = IntProperty(
         name="Container Index",
-        description="Index into the owning car generator's container list (0 = primary container)",
+        description="Sahip araç oluşturucunun konteyner listesindeki indeks (0 = birincil konteyner)",
         default=0,
         min=0,
     )
     Object.sz_cargen_map_data_name = StringProperty(
         name="Container",
-        description="Map container this car generator object exports into",
+        description="Bu araç oluşturucu nesnesinin dışa aktarılacağı harita konteyneri",
         get=_cargen_obj_get_map_data_name,
         set=_cargen_obj_set_map_data_name,
         search=_cargen_obj_search_map_data_names,
@@ -1482,7 +1475,7 @@ def register():
     Object.sz_occluder_export_mode = EnumProperty(
         items=MapOccluderExportModeEnumItems,
         name="Export Mode",
-        description="How this object's mesh is converted into occluders on export",
+        description="Bu nesnenin ağının dışa aktarımda kapatıcılara nasıl dönüştürüleceği",
         default=MapOccluderExportMode.AUTO.name,
     )
 

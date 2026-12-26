@@ -107,7 +107,7 @@ def _make_op_poll(get_target_fn, label: str):
     @classmethod
     def poll(cls, context):
         if get_target_fn(context) is None:
-            cls.poll_message_set(f"Select a {label.lower()} extension.")
+            cls.poll_message_set(f"Bir {label.lower()} uzantısı seçin.")
             return False
         return True
 

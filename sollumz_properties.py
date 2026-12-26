@@ -77,9 +77,9 @@ class LightType(str, Enum):
             case LightType.CAPSULE:
                 return IOLightType.CAPSULE
             case LightType.NONE:
-                raise ValueError("Cannot to convert NONE to asset I/O format")
+                raise ValueError("NONE değeri varlık G/Ç biçimine dönüştürülemez")
             case _:
-                raise ValueError(f"Unknown light type '{self}'")
+                raise ValueError(f"Bilinmeyen ışık türü '{self}'")
 
     @staticmethod
     def from_io(light_type: IOLightType) -> "LightType":
@@ -91,7 +91,7 @@ class LightType(str, Enum):
             case IOLightType.CAPSULE:
                 return LightType.CAPSULE
             case _:
-                raise ValueError(f"Unknown light type '{light_type}'")
+                raise ValueError(f"Bilinmeyen ışık türü '{light_type}'")
 
 
 class MaterialType(str, Enum):
@@ -121,7 +121,7 @@ class LODLevel(str, Enum):
             case LODLevel.VERYHIGH:
                 return IOLodLevel.HIGH
             case _:
-                raise ValueError(f"Unknown LOD '{self}'")
+                raise ValueError(f"Bilinmeyen LOD '{self}'")
 
     @staticmethod
     def from_io(lod_level: IOLodLevel) -> "LODLevel":
@@ -135,7 +135,7 @@ class LODLevel(str, Enum):
             case IOLodLevel.VERYLOW:
                 return LODLevel.VERYLOW
             case _:
-                raise ValueError(f"Unknown LOD '{lod_level}'")
+                raise ValueError(f"Bilinmeyen LOD '{lod_level}'")
 
 
 LODLevelEnumItems = (
@@ -379,7 +379,7 @@ def items_from_enums(*enums, exclude=None):
                 continue
             if item not in SOLLUMZ_UI_NAMES:
                 raise KeyError(
-                    f"UI name mapping not found for key {item} of {enum}.")
+                    f"{enum} içindeki {item} anahtarı için arayüz adı eşlemesi bulunamadı.")
             items.append(
                 (item.value, SOLLUMZ_UI_NAMES[item], ""))
     return items
@@ -588,7 +588,7 @@ def register():
     bpy.types.Scene.sollumz_export_path = bpy.props.StringProperty(
         name="Export Path",
         default="",
-        description="The path where files will be exported. If not set, the export dialog will be opened",
+        description="Dosyaların dışa aktarılacağı yol. Ayarlanmazsa dışa aktarma penceresi açılır",
         subtype="DIR_PATH",
     )
 

@@ -181,8 +181,7 @@ def create_mlo_room(room: RoomProperties, archetype: ArchetypeProperties) -> Mlo
         num_in_room = sum(1 for e in archetype.entities if e.attached_room_id == room_id)
         if num_in_room > MAX_LIMBO_ROOM_ENTITIES:
             logger.warning(
-                f"Room 'limbo' in archetype '{archetype.name}' has {num_in_room} entities attached, "
-                f"but should have at most {MAX_LIMBO_ROOM_ENTITIES}."
+                f"'{archetype.name}' arketipindeki 'limbo' odasına {num_in_room} varlık bağlı, ancak en fazla {MAX_LIMBO_ROOM_ENTITIES} olmalıdır."
             )
 
     return MloRoom(

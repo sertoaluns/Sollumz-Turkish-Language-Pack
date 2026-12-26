@@ -22,7 +22,7 @@ from ..cable import (
 class CableEditRestrictedHelper:
     @classmethod
     def poll(cls, context: Context):
-        cls.poll_message_set("Must be in Edit mode with a cable drawable model.")
+        cls.poll_message_set("Bir kablo drawable modeliyle Düzenleme modunda olmalısınız.")
         obj = context.active_object
         return obj is not None and obj.mode == "EDIT" and is_cable_mesh_object(obj)
 
@@ -30,7 +30,7 @@ class CableEditRestrictedHelper:
 class CableRestrictedHelper:
     @classmethod
     def poll(cls, context: Context):
-        cls.poll_message_set("Must have a cable drawable model selected.")
+        cls.poll_message_set("Bir kablo drawable modeli seçili olmalıdır.")
         objs = context.selected_objects
         return any(is_cable_mesh_object(obj) for obj in objs)
 
@@ -68,9 +68,7 @@ class CableSetAttributeBase(CableEditRestrictedHelper):
 class SOLLUMZ_OT_cable_set_radius(Operator, CableSetAttributeBase):
     bl_idname = "sollumz.cable_set_radius"
     bl_label = "Set Cable Radius"
-    bl_description = (
-        "Sets the radius of the cable at the selected vertices.\n\n"
-    ) + f"{CableAttr.RADIUS.label}: {CableAttr.RADIUS.description}"
+    bl_description = f"Seçili köşelerdeki kablo yarıçapını ayarlar.\n\n{CableAttr.RADIUS.label}: {CableAttr.RADIUS.description}"
 
     attribute = CableAttr.RADIUS
     value: FloatProperty(
@@ -83,9 +81,7 @@ class SOLLUMZ_OT_cable_set_radius(Operator, CableSetAttributeBase):
 class SOLLUMZ_OT_cable_set_diffuse_factor(Operator, CableSetAttributeBase):
     bl_idname = "sollumz.cable_set_diffuse_factor"
     bl_label = "Set Cable Diffuse Factor"
-    bl_description = (
-        "Sets the diffuse factor of the cable at the selected vertices.\n\n"
-    ) + f"{CableAttr.DIFFUSE_FACTOR.label}: {CableAttr.DIFFUSE_FACTOR.description}"
+    bl_description = f"Seçili köşelerdeki kablo yayılım faktörünü ayarlar.\n\n{CableAttr.DIFFUSE_FACTOR.label}: {CableAttr.DIFFUSE_FACTOR.description}"
 
     attribute = CableAttr.DIFFUSE_FACTOR
     value: FloatProperty(
@@ -98,9 +94,7 @@ class SOLLUMZ_OT_cable_set_diffuse_factor(Operator, CableSetAttributeBase):
 class SOLLUMZ_OT_cable_set_um_scale(Operator, CableSetAttributeBase):
     bl_idname = "sollumz.cable_set_um_scale"
     bl_label = "Set Cable Micromovements Scale"
-    bl_description = (
-        "Sets the micromovements scale of the cable at the selected vertices.\n\n"
-    ) + f"{CableAttr.UM_SCALE.label}: {CableAttr.UM_SCALE.description}"
+    bl_description = f"Seçili köşelerdeki kablo mikro hareket ölçeğini ayarlar.\n\n{CableAttr.UM_SCALE.label}: {CableAttr.UM_SCALE.description}"
 
     attribute = CableAttr.UM_SCALE
     value: FloatProperty(
@@ -112,9 +106,7 @@ class SOLLUMZ_OT_cable_set_um_scale(Operator, CableSetAttributeBase):
 class SOLLUMZ_OT_cable_set_phase_offset(Operator, CableSetAttributeBase):
     bl_idname = "sollumz.cable_set_phase_offset"
     bl_label = "Set Cable Phase Offset"
-    bl_description = (
-        "Sets the phase offset of the cable at the selected vertices.\n\n"
-    ) + f"{CableAttr.PHASE_OFFSET.label}: {CableAttr.PHASE_OFFSET.description}"
+    bl_description = f"Seçili köşelerdeki kablo faz ofsetini ayarlar.\n\n{CableAttr.PHASE_OFFSET.label}: {CableAttr.PHASE_OFFSET.description}"
 
     attribute = CableAttr.PHASE_OFFSET
     value: FloatVectorProperty(
@@ -130,10 +122,7 @@ class SOLLUMZ_OT_cable_set_phase_offset(Operator, CableSetAttributeBase):
 class SOLLUMZ_OT_cable_randomize_phase_offset(Operator, CableRestrictedHelper):
     bl_idname = "sollumz.cable_randomize_phase_offset"
     bl_label = "Randomize Cable Phase Offset"
-    bl_description = (
-        "Sets the phase offset to a different random value for each cable piece (i.e. connected vertices receive the "
-        "same random value).\n\n"
-    ) + f"{CableAttr.PHASE_OFFSET.label}: {CableAttr.PHASE_OFFSET.description}"
+    bl_description = f"Her kablo parçası için faz ofsetini farklı bir rastgele değere ayarlar (bağlı köşeler aynı rastgele değeri alır).\n\n{CableAttr.PHASE_OFFSET.label}: {CableAttr.PHASE_OFFSET.description}"
     bl_options = {"REGISTER", "UNDO"}
 
     def execute(self, context: Context):
@@ -164,10 +153,7 @@ class SOLLUMZ_OT_cable_randomize_phase_offset(Operator, CableRestrictedHelper):
 class SOLLUMZ_OT_cable_set_material_index(Operator, CableSetAttributeBase):
     bl_idname = "sollumz.cable_set_material_index"
     bl_label = "Set Cable Material"
-    bl_description = (
-        "Sets the material slot index of the cable at the selected vertices. Only required if the cable uses multiple "
-        "materials.\n\n"
-    ) + f"{CableAttr.MATERIAL_INDEX.label}: {CableAttr.MATERIAL_INDEX.description}"
+    bl_description = f"Seçili köşelerdeki kablo malzeme yuvası indeksini ayarlar. Yalnızca kablo birden fazla malzeme kullanıyorsa gereklidir.\n\n{CableAttr.MATERIAL_INDEX.label}: {CableAttr.MATERIAL_INDEX.description}"
 
     attribute = CableAttr.MATERIAL_INDEX
     value: IntProperty(

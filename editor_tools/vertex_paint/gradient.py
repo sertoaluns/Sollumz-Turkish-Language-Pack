@@ -96,7 +96,7 @@ def _np_hsv_to_rgb(h, s, v):
 class SOLLUMZ_OT_vertex_paint_gradient(Operator):
     bl_idname = "sollumz.vertex_paint_gradient"
     bl_label = "Vertex Paint Gradient"
-    bl_description = "Draw a line to paint a color gradient to the selected vertices"
+    bl_description = "Seçili köşelere renk gradyanı boyamak için bir çizgi çizin"
     bl_options = {"REGISTER", "UNDO", "DEPENDS_ON_CURSOR"}
     bl_cursor_pending = "PICK_AREA"
 
@@ -104,7 +104,7 @@ class SOLLUMZ_OT_vertex_paint_gradient(Operator):
         name="Start Color",
         subtype="COLOR_GAMMA",
         default=[1.0, 0.0, 0.0],
-        description="Start color of the gradient",
+        description="Gradyanın başlangıç rengi",
         size=3,
         min=0.0,
         max=1.0,
@@ -115,7 +115,7 @@ class SOLLUMZ_OT_vertex_paint_gradient(Operator):
         name="End Color",
         subtype="COLOR_GAMMA",
         default=[0.0, 1.0, 0.0],
-        description="End color of the gradient",
+        description="Gradyanın bitiş rengi",
         size=3,
         min=0.0,
         max=1.0,
@@ -136,13 +136,13 @@ class SOLLUMZ_OT_vertex_paint_gradient(Operator):
     )
     use_hue_blend: BoolProperty(
         name="Use Hue Blend",
-        description="Gradually blend start and end colors using full hue range instead of simple blend",
+        description="Basit karışım yerine tam renk tonu aralığını kullanarak başlangıç ve bitiş renklerini yumuşakça karıştır",
         default=False,
         options={"SKIP_SAVE"},
     )
     truncate: BoolProperty(
         name="Truncate",
-        description="Truncate the gradient to the drag area instead of applying it to the whole mesh",
+        description="Gradyanı tüm ağ yerine yalnızca sürüklenen alana kırp",
         default=False,
         options={"SKIP_SAVE"},
     )
@@ -195,7 +195,7 @@ class SOLLUMZ_OT_vertex_paint_gradient(Operator):
                             for loop in p.loop_indices:
                                 loop_mask[loop] = face_mask[p.index]
                     case _:
-                        raise AssertionError(f"Unsupported domain '{color_attr.domain}'")
+                        raise AssertionError(f"Desteklenmeyen alan '{color_attr.domain}'")
 
                 del face_mask
 
@@ -317,7 +317,7 @@ class SOLLUMZ_OT_vertex_paint_gradient(Operator):
                     m = (t_mask[loop_vertex_index] & loop_mask) if truncate else loop_mask
                     color_data[m, :3] = colors[loop_vertex_index][m]
             case _:
-                raise AssertionError(f"Unsupported domain '{color_attr.domain}'")
+                raise AssertionError(f"Desteklenmeyen alan '{color_attr.domain}'")
 
         color_attr.data.foreach_set("color_srgb", color_data.ravel())
 
@@ -491,7 +491,7 @@ class VertexPaintGradientTool(WorkSpaceTool):
 
     bl_idname = "sollumz.vertex_paint_gradient_tool"
     bl_label = "Gradient"
-    bl_description = "Paint a gradient"
+    bl_description = "Gradyan boya"
     bl_icon = ICON_GEOM_GRADIENT
 
     bl_keymap = (

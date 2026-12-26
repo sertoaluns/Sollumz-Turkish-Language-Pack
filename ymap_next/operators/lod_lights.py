@@ -30,7 +30,7 @@ class SOLLUMZ_OT_map_bake_lod_lights(MapLodLightBakePropertiesBase, Operator):
         settings = self.get_settings()
         ll = collect_lod_lights(group, settings)
         if ll is None:
-            self.report({"WARNING"}, f"No LOD lights found in '{group.name}' map group")
+            self.report({"WARNING"}, f"'{group.name}' harita grubunda LOD ışığı bulunamadı")
             return {"CANCELLED"}
 
         build_lod_light_maps(group, ll, settings)

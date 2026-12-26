@@ -154,14 +154,14 @@ def ymap_from_object(obj):
                 rotation = box_obj.rotation_euler
                 if abs(rotation.x) > 0.01 or abs(rotation.y) > 0.01:
                     logger.error(
-                        f"Box occluders only support Z-axis rotation. Skipping {box_obj.name} due to X/Y rotation.")
+                        f"Kutu kapatıcılar yalnızca Z ekseni döndürmesini destekler. X/Y döndürmesi nedeniyle {box_obj.name} atlanıyor.")
                     continue
 
                 if box_obj.sollum_type == SollumType.DEPRECATED__YMAP_BOX_OCCLUDER:
                     ymap.box_occluders.append(box_from_obj(box_obj))
                 else:
                     logger.warning(
-                        f"Object {box_obj.name} will be skipped because it is not a {SOLLUMZ_UI_NAMES[SollumType.DEPRECATED__YMAP_BOX_OCCLUDER]} type.")
+                        f"{box_obj.name} nesnesi {SOLLUMZ_UI_NAMES[SollumType.DEPRECATED__YMAP_BOX_OCCLUDER]} türünde olmadığı için atlanacak.")
 
         # Model occluders
         if export_settings.ymap_model_occluders == False and child.sollum_type == SollumType.DEPRECATED__YMAP_MODEL_OCCLUDER_GROUP:
@@ -171,14 +171,14 @@ def ymap_from_object(obj):
                 if model_obj.sollum_type == SollumType.DEPRECATED__YMAP_MODEL_OCCLUDER:
                     if len(model_obj.data.vertices) > 256:
                         logger.warning(
-                            f"Object {model_obj.name} has too many vertices and will be skipped. It can not have more than 256 vertices.")
+                            f"{model_obj.name} nesnesinde çok fazla köşe var ve atlanacak. 256'dan fazla köşeye sahip olamaz.")
                         continue
 
                     ymap.occlude_models.append(
                         model_from_obj(model_obj))
                 else:
                     logger.warning(
-                        f"Object {model_obj.name} will be skipped because it is not a {SOLLUMZ_UI_NAMES[SollumType.DEPRECATED__YMAP_MODEL_OCCLUDER]} type.")
+                        f"{model_obj.name} nesnesi {SOLLUMZ_UI_NAMES[SollumType.DEPRECATED__YMAP_MODEL_OCCLUDER]} türünde olmadığı için atlanacak.")
 
         # TODO: physics_dictionaries
 
@@ -190,13 +190,13 @@ def ymap_from_object(obj):
                 rotation = cargen_obj.rotation_euler
                 if abs(rotation.x) > 0.01 or abs(rotation.y) > 0.01:
                     logger.error(
-                        f"Car generators only support Z-axis rotation. Skipping {cargen_obj.name} due to X/Y rotation.")
+                        f"Araç oluşturucular yalnızca Z ekseni döndürmesini destekler. X/Y döndürmesi nedeniyle {cargen_obj.name} atlanıyor.")
                     continue
                 if cargen_obj.sollum_type == SollumType.DEPRECATED__YMAP_CAR_GENERATOR:
                     ymap.car_generators.append(cargen_from_obj(cargen_obj))
                 else:
                     logger.warning(
-                        f"Object {cargen_obj.name} will be skipped because it is not a {SOLLUMZ_UI_NAMES[SollumType.DEPRECATED__YMAP_CAR_GENERATOR]} type.")
+                        f"{cargen_obj.name} nesnesi {SOLLUMZ_UI_NAMES[SollumType.DEPRECATED__YMAP_CAR_GENERATOR]} türünde olmadığı için atlanacak.")
 
         # TODO: lod ligths
 

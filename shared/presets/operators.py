@@ -20,7 +20,7 @@ class PresetSaveOperatorBase:
     category: PresetCategory = None  # override in subclass
     get_target = None  # optional classvar override; if set, replaces category.get_target
 
-    name: StringProperty(name="Name", description="Preset name")
+    name: StringProperty(name="Name", description="Ön ayar adı")
 
     @classmethod
     def poll(cls, context):
@@ -38,19 +38,19 @@ class PresetSaveOperatorBase:
         category = self.category
         name = (self.name or "").strip()
         if not name:
-            self.report({"WARNING"}, f"Please specify a name for the new {category.label.lower()} preset.")
+            self.report({"WARNING"}, f"Lütfen yeni {category.label.lower()} ön ayarı için bir ad belirtin.")
             return {"CANCELLED"}
 
         getter = type(self).get_target or category.get_target
         target = getter(context)
         if target is None:
-            self.report({"WARNING"}, f"No {category.label.lower()} target available.")
+            self.report({"WARNING"}, f"Kullanılabilir {category.label.lower()} hedefi yok.")
             return {"CANCELLED"}
 
         data = category.capture(target)
         is_new = store.add_preset(category, name, data)
         action = "Saved" if is_new else "Updated"
-        self.report({"INFO"}, f"{action} {category.label.lower()} preset '{name}'.")
+        self.report({"INFO"}, f"{action} {category.label.lower()} ön ayarı '{name}'.")
         _tag_redraw(context)
         return {"FINISHED"}
 
@@ -65,7 +65,7 @@ class PresetLoadOperatorBase:
     get_target = None  # optional classvar override; if set, replaces category.get_target
     get_targets = None  # optional classvar override; if set, replaces category.get_targets
 
-    name: StringProperty(name="Preset", description="Preset name to apply")
+    name: StringProperty(name="Preset", description="Uygulanacak ön ayar adı")
 
     @classmethod
     def poll(cls, context):
@@ -80,7 +80,7 @@ class PresetLoadOperatorBase:
         category = self.category
         preset = store.find_preset(category, self.name)
         if preset is None:
-            self.report({"WARNING"}, f"{category.label} preset '{self.name}' not found.")
+            self.report({"WARNING"}, f"{category.label} ön ayarı '{self.name}' bulunamadı.")
             return {"CANCELLED"}
 
         targets = category.iter_targets(
@@ -89,7 +89,7 @@ class PresetLoadOperatorBase:
             get_targets_override=type(self).get_targets,
         )
         if not targets:
-            self.report({"WARNING"}, f"No {category.label.lower()} target available.")
+            self.report({"WARNING"}, f"Kullanılabilir {category.label.lower()} hedefi yok.")
             return {"CANCELLED"}
 
         # Subclasses may extend by passing extra apply options as kwargs.
@@ -99,8 +99,8 @@ class PresetLoadOperatorBase:
             category.apply(target, data, **opts)
 
         count = len(targets)
-        suffix = f" to {count} targets." if count > 1 else "."
-        self.report({"INFO"}, f"Applied {category.label.lower()} preset '{self.name}'{suffix}")
+        suffix = f" ({count} hedefe)." if count > 1 else "."
+        self.report({"INFO"}, f"{category.label.lower()} ön ayarı '{self.name}' uygulandı{suffix}")
         _tag_redraw(context)
         return {"FINISHED"}
 
@@ -117,19 +117,19 @@ class PresetDeleteOperatorBase:
 
     category: PresetCategory = None
 
-    name: StringProperty(name="Preset", description="Preset name to delete")
+    name: StringProperty(name="Preset", description="Silinecek ön ayar adı")
 
     def execute(self, context):
         category = self.category
         if self.name in category.blacklist:
-            self.report({"WARNING"}, f"Cannot delete bundled {category.label.lower()} preset '{self.name}'.")
+            self.report({"WARNING"}, f"Dahili {category.label.lower()} ön ayarı '{self.name}' silinemez.")
             return {"CANCELLED"}
 
         if not store.delete_preset(category, self.name):
-            self.report({"WARNING"}, f"{category.label} preset '{self.name}' not found.")
+            self.report({"WARNING"}, f"{category.label} ön ayarı '{self.name}' bulunamadı.")
             return {"CANCELLED"}
 
-        self.report({"INFO"}, f"Deleted {category.label.lower()} preset '{self.name}'.")
+        self.report({"INFO"}, f"{category.label.lower()} ön ayarı '{self.name}' silindi.")
         _tag_redraw(context)
         return {"FINISHED"}
 

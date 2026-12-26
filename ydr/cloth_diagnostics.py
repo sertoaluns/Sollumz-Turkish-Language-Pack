@@ -198,7 +198,7 @@ class ClothExportContext:
     @contextmanager
     def enter_drawable_context(self, drawable_obj: Object) -> Iterator[ClothDiagnostics]:
         if self._current_diagnostics is not None:
-            raise Exception("Not in cloth drawable context!")
+            raise Exception("Kumaş drawable bağlamında değil!")
         self._current_diagnostics = self._diagnostics[drawable_obj.name]
         try:
             yield self._current_diagnostics
@@ -212,7 +212,7 @@ class ClothExportContext:
     @property
     def diagnostics(self) -> ClothDiagnostics:
         if self._current_diagnostics is None:
-            raise Exception("Not in cloth drawable context!")
+            raise Exception("Kumaş drawable bağlamında değil!")
         return self._current_diagnostics
 
     @property
@@ -228,7 +228,7 @@ _last_export_contexts: dict[str, ClothExportContext] = {}
 def cloth_enter_export_context(root_obj: Object) -> Iterator[ClothExportContext]:
     global _current_export_context
     if _current_export_context is not None:
-        raise Exception("Already in cloth export context!")
+        raise Exception("Zaten kumaş dışa aktarma bağlamında!")
 
     _current_export_context = ClothExportContext(root_obj)
     try:
@@ -240,7 +240,7 @@ def cloth_enter_export_context(root_obj: Object) -> Iterator[ClothExportContext]
 
 def cloth_export_context() -> ClothExportContext:
     if _current_export_context is None:
-        raise Exception("Not in cloth export context!")
+        raise Exception("Kumaş dışa aktarma bağlamında değil!")
     return _current_export_context
 
 

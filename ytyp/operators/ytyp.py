@@ -275,7 +275,7 @@ class SOLLUMZ_OT_create_archetype_from_selected(SOLLUMZ_OT_base, bpy.types.Opera
             archetype_type = context.scene.create_archetype_type
             if archetype_type == ArchetypeType.MLO:
                 if obj.sollum_type != SollumType.BOUND_COMPOSITE:
-                    self.message(f"MLO asset '{obj.name}' must be a {SOLLUMZ_UI_NAMES[SollumType.BOUND_COMPOSITE]}!")
+                    self.message(f"MLO varlığı '{obj.name}' bir {SOLLUMZ_UI_NAMES[SollumType.BOUND_COMPOSITE]} olmalıdır!")
                     continue
             found = True
             item = selected_ytyp.new_archetype(archetype_type)
@@ -304,7 +304,7 @@ class SOLLUMZ_OT_create_archetype_from_selected(SOLLUMZ_OT_base, bpy.types.Opera
             allowed_types = (SollumType.DRAWABLE, SollumType.BOUND_COMPOSITE, SollumType.FRAGMENT)
             allowed_types_str = ",".join([SOLLUMZ_UI_NAMES[type] for type in allowed_types])
             self.message(
-                f"No asset of type '{allowed_types_str}' found!"
+                f"'{allowed_types_str}' türünde hiçbir varlık bulunamadı!"
             )
             return False
         return True

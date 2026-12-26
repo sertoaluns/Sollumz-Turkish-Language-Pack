@@ -302,48 +302,38 @@ ParticleFxTypeEnumItems = tuple(label and (enum.name, f"{label} ({enum.value})",
     (
         ParticleFxType.AMBIENT,
         "Ambient",
-        "Ambient effect. Valid FX names and specific trigger conditions are defined in the ENTITYFX_AMBIENT_PTFX block "
-        "within entityfx.dat"
+        "Ortam efekti. Geçerli FX adları ve tetikleme koşulları entityfx.dat içindeki ENTITYFX_AMBIENT_PTFX bloğunda tanımlıdır"
     ),
     (
         ParticleFxType.COLLISION,
         "Collision",
-        "Trigger when this object collides with something. Valid FX names are defined in the ENTITYFX_COLLISION_PTFX "
-        "block within entityfx.dat"
+        "Bu nesne bir şeyle çarpıştığında tetiklenir. Geçerli FX adları entityfx.dat içindeki ENTITYFX_COLLISION_PTFX bloğunda tanımlıdır"
     ),
     (
         ParticleFxType.SHOT,
         "Shot",
-        "Trigger when this object is shot at. If no bone is set (or bone tag is -1), the effect triggers on any shot "
-        "bone; otherwise, only on the specified bone. Valid FX names are defined in the ENTITYFX_SHOT_PTFX block within "
-        "entityfx.dat"
+        "Bu nesneye ateş edildiğinde tetiklenir. Kemik seçilmemişse (veya -1 ise) vurulan herhangi bir kemikte; aksi halde belirtilen kemikte tetiklenir. Geçerli FX adları entityfx.dat içindeki ENTITYFX_SHOT_PTFX bloğunda tanımlıdır"
     ),
     (
         ParticleFxType.BREAK,
         "Break",
-        "Fragments only, trigger when this fragment breaks apart. If no bone is set (or bone tag is -1), the effect "
-        "triggers on any broken bone; otherwise, only on the specified bone. Valid FX names are defined in the "
-        "FRAGMENTFX_BREAK_PTFX block within entityfx.dat"
+        "Yalnızca Fragment'ler: parçalandığında tetiklenir. Kemik seçilmemişse (veya -1 ise) kırılan herhangi bir kemikte; aksi halde belirtilen kemikte tetiklenir. Geçerli FX adları entityfx.dat içindeki FRAGMENTFX_BREAK_PTFX bloğunda tanımlıdır"
     ),
     (
         ParticleFxType.DESTROY,
         "Destroy",
-        "Fragments only, trigger when this fragment is destroyed. If no bone is set (or bone tag is -1), the effect "
-        "triggers on any destroyed bone; otherwise, only on the specified bone. Valid FX names are defined in the "
-        "FRAGMENTFX_DESTROY_PTFX block within entityfx.dat"
+        "Yalnızca Fragment'ler: yok edildiğinde tetiklenir. Kemik seçilmemişse (veya -1 ise) yok edilen herhangi bir kemikte; aksi halde belirtilen kemikte tetiklenir. Geçerli FX adları entityfx.dat içindeki FRAGMENTFX_DESTROY_PTFX bloğunda tanımlıdır"
 
     ),
     (
         ParticleFxType.RAYFIRE,
         "RayFire",
-        "Trigger during RayFire animation. Valid FX names are defined in the ENTITYFX_RAYFIRE_PTFX block within "
-        "entityfx.dat"
+        "RayFire animasyonu sırasında tetiklenir. Geçerli FX adları entityfx.dat içindeki ENTITYFX_RAYFIRE_PTFX bloğunda tanımlıdır"
     ),
     (
         ParticleFxType.IN_WATER,
         "In Water",
-        "Trigger when this object is in water. Valid FX names are defined in the ENTITYFX_INWATER_PTFX block within "
-        "entityfx.dat"
+        "Bu nesne sudayken tetiklenir. Geçerli FX adları entityfx.dat içindeki ENTITYFX_INWATER_PTFX bloğunda tanımlıdır"
     ),
     (None, None, None),
     (ParticleFxType.ANIM, "Animation (Unused)", ""),
@@ -395,38 +385,37 @@ class ParticleExtensionProperties(ExtensionWithBoneTagMixin, BaseExtensionProper
 
     flag_has_tint: BoolProperty(
         name="Enable Tint",
-        description="Tint the particle effect with the specified color",
+        description="Parçacık efektini belirtilen renkle tonla",
         get=flag_get(0), set=flag_set(0)
     )
     flag_ignore_damaged_model: BoolProperty(
         name="Ignore Damaged Model",
-        description="For fragments, do not trigger when using the damaged model. Used by Collision and Shot FX types",
+        description="Fragment'ler için hasarlı model kullanıldığında tetiklenmez. Çarpışma ve Atış FX türlerinde kullanılır",
         get=flag_get(1), set=flag_set(1)
     )
     flag_play_on_parent: BoolProperty(
         name="Play on Parent",
         description=(
-            "For fragments when breaking, attach the particle to the parent instead of the broken apart piece. Used by "
-            "Break FX type"
+            "Fragment'ler kırılırken parçacığı kırılan parça yerine üst nesneye bağla. Kırılma FX türünde kullanılır"
         ),
         get=flag_get(2), set=flag_set(2)
     )
     flag_only_on_damaged_model: BoolProperty(
         name="Only on Damaged Model",
-        description="For fragments, only trigger when using the damaged model. Used by Ambient FX type",
+        description="Fragment'ler için yalnızca hasarlı model kullanıldığında tetiklenir. Ortam FX türünde kullanılır",
         get=flag_get(3), set=flag_set(3)
     )
     flag_allow_rubber_bullet_shot_fx: BoolProperty(
         name="Allow Rubber Bullet Shot",
         description=(
-            "When shot at, trigger even if the damage type of the weapon used is BULLET_RUBBER. Used by Shot FX type"
+            "Ateş edildiğinde silahın hasar türü BULLET_RUBBER olsa bile tetiklenir. Atış FX türünde kullanılır"
         ),
         get=flag_get(4), set=flag_set(4)
     )
     flag_allow_electric_bullet_shot_fx: BoolProperty(
         name="Allow Electric Bullet Shot",
         description=(
-            "When shot at, trigger even if the damage type of the weapon used is ELECTRIC. Used by Shot FX type"
+            "Ateş edildiğinde silahın hasar türü ELEKTRİK olsa bile tetiklenir. Atış FX türünde kullanılır"
         ),
         get=flag_get(5), set=flag_set(5)
     )
@@ -493,29 +482,23 @@ ExplosionFxTypeEnumItems = tuple(label and (enum.name, f"{label} ({enum.value})"
     (
         ExplosionFxType.SHOT_POINT,
         "Shot (at impact point)",
-        "Trigger when this object is shot at. The explosion will be created at the point where the object was shot. If "
-        "no bone is set (or bone tag is -1), the explosion triggers on any shot bone; otherwise, only on the specified "
-        "bone"
+        "Bu nesneye ateş edildiğinde tetiklenir. Patlama nesnenin vurulduğu noktada oluşur. Kemik seçilmemişse (veya -1 ise) vurulan herhangi bir kemikte; aksi halde belirtilen kemikte tetiklenir"
     ),
     (
         ExplosionFxType.SHOT_OFFSET,
         "Shot (at offset position)",
-        "Trigger when this object is shot at. The explosion will be created at the extension offset position. If no "
-        "bone is set (or bone tag is -1), the explosion triggers on any shot bone; otherwise, only on the specified "
-        "bone"
+        "Bu nesneye ateş edildiğinde tetiklenir. Patlama uzantı ofset konumunda oluşur. Kemik seçilmemişse (veya -1 ise) vurulan herhangi bir kemikte; aksi halde belirtilen kemikte tetiklenir"
 
     ),
     (
         ExplosionFxType.BREAK,
         "Break",
-        "Fragments only, trigger when this fragment breaks apart. If no bone is set (or bone tag is -1), the explosion "
-        "triggers on any broken bone; otherwise, only on the specified bone"
+        "Yalnızca Fragment'ler: parçalandığında tetiklenir. Kemik seçilmemişse (veya kemik etiketi -1 ise) kırılan herhangi bir kemikte; aksi halde belirtilen kemikte tetiklenir"
     ),
     (
         ExplosionFxType.DESTROY,
         "Destroy",
-        "Fragments only, trigger when this fragment is destroyed. If no bone is set (or bone tag is -1), the explosion "
-        "triggers on any destroyed bone; otherwise, only on the specified bone"
+        "Yalnızca Fragment'ler: yok edildiğinde tetiklenir. Kemik seçilmemişse (veya kemik etiketi -1 ise) yok edilen herhangi bir kemikte; aksi halde belirtilen kemikte tetiklenir"
     ),
 ))
 
@@ -612,9 +595,7 @@ class ExplosionExtensionProperties(ExtensionWithBoneTagMixin, BaseExtensionPrope
     explosion_name: StringProperty(
         name="Explosion Name",
         description=(
-            "Name of the explosion to use, as defined in explosion.ymt or explosion.meta. If the explosion is marked "
-            "as 'minorExplosion', it will trigger each time the conditions are met (e.g. each time the object is shot "
-            "when using the Shot explosion type); otherwise, only once"
+            "explosion.ymt veya explosion.meta içinde tanımlanan patlama adı. Patlama 'minorExplosion' olarak işaretliyse koşullar her sağlandığında tetiklenir; aksi halde yalnızca bir kez tetiklenir"
         ),
         search=lambda s, c, v: KNOWN_EXPLOSION_NAMES,
         search_options={"SUGGESTION"}
@@ -656,28 +637,27 @@ class ExplosionExtensionProperties(ExtensionWithBoneTagMixin, BaseExtensionPrope
 
     flag_ignore_damaged_model: BoolProperty(
         name="Ignore Damaged Model",
-        description="For fragments, do not trigger when using the damaged model. Used by Shot explosion type",
+        description="Fragment'ler için hasarlı model kullanıldığında tetiklenmez. Atış patlama türünde kullanılır",
         get=flag_get(1), set=flag_set(1)
     )
     flag_play_on_parent: BoolProperty(
         name="Play on Parent",
         description=(
-            "For fragments when breaking, attach the explosion to the parent instead of the broken apart piece. Used by "
-            "Break explosion type"
+            "Fragment'ler kırılırken patlamayı kırılan parça yerine üst nesneye bağla. Kırılma patlama türünde kullanılır"
         ),
         get=flag_get(2), set=flag_set(2)
     )
     flag_allow_rubber_bullet_shot_fx: BoolProperty(
         name="Allow Rubber Bullet Shot",
         description=(
-            "When shot at, trigger even if the damage type of the weapon used is BULLET_RUBBER. Used by Shot explosion type"
+            "Ateş edildiğinde silahın hasar türü BULLET_RUBBER olsa bile tetiklenir. Atış patlama türünde kullanılır"
         ),
         get=flag_get(4), set=flag_set(4)
     )
     flag_allow_electric_bullet_shot_fx: BoolProperty(
         name="Allow Electric Bullet Shot",
         description=(
-            "When shot at, trigger even if the damage type of the weapon used is ELECTRIC. Used by Shot explosion type"
+            "Ateş edildiğinde silahın hasar türü ELEKTRİK olsa bile tetiklenir. Atış patlama türünde kullanılır"
         ),
         get=flag_get(5), set=flag_set(5)
     )

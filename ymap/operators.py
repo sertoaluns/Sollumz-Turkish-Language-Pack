@@ -9,7 +9,7 @@ class SOLLUMZ_OT_create_ymap(SOLLUMZ_OT_base, bpy.types.Operator):
     """Create a sollumz YMAP object"""
     bl_idname = "sollumz.createymap"
     bl_label = f"Create YMAP"
-    bl_description = "Create a YMAP"
+    bl_description = "Bir YMAP oluştur"
 
     def run(self, context):
         ymap_obj = create_ymap()
@@ -24,7 +24,7 @@ class SOLLUMZ_OT_create_entity_group(SOLLUMZ_OT_base, bpy.types.Operator):
     """Create a sollumz 'Entities' group object"""
     bl_idname = "sollumz.create_entity_group"
     bl_label = f"Entities"
-    bl_description = "Create 'Entities' group.\n\nOnly 1 per YMAP maximum.\nYou can't create 'Entities' group if the current YMAP already includes occlusions"
+    bl_description = "'Varlıklar' grubu oluştur.\n\nYMAP başına en fazla 1 adet.\nMevcut YMAP kapatıcı içeriyorsa 'Varlıklar' grubu oluşturulamaz"
 
     @classmethod
     def poll(cls, context):
@@ -52,7 +52,7 @@ class SOLLUMZ_OT_create_model_occluder_group(SOLLUMZ_OT_base, bpy.types.Operator
     """Create a sollumz 'Model Occluders' group object"""
     bl_idname = "sollumz.create_model_occluder_group"
     bl_label = f"Model Occluders"
-    bl_description = "Create 'Model Occluders' group.\n\nOnly 1 per YMAP maximum.\nYou can't create 'Model Occluders' group if the current YMAP already includes an 'Entities' group"
+    bl_description = "'Model Kapatıcılar' grubu oluştur.\n\nYMAP başına en fazla 1 adet.\nMevcut YMAP bir 'Varlıklar' grubu içeriyorsa 'Model Kapatıcılar' grubu oluşturulamaz"
 
     @classmethod
     def poll(cls, context):
@@ -79,7 +79,7 @@ class SOLLUMZ_OT_create_box_occluder_group(SOLLUMZ_OT_base, bpy.types.Operator):
     """Create a sollumz 'Box Occluders' group object"""
     bl_idname = "sollumz.create_box_occluder_group"
     bl_label = f"Box Occluders"
-    bl_description = "Create 'Box Occluders' group.\n\nOnly 1 per YMAP maximum.\nYou can't create 'Box Occluders' group if the current YMAP already includes an 'Entities' group"
+    bl_description = "'Kutu Kapatıcılar' grubu oluştur.\n\nYMAP başına en fazla 1 adet.\nMevcut YMAP bir 'Varlıklar' grubu içeriyorsa 'Kutu Kapatıcılar' grubu oluşturulamaz"
 
     @classmethod
     def poll(cls, context):
@@ -106,7 +106,7 @@ class SOLLUMZ_OT_create_car_generator_group(SOLLUMZ_OT_base, bpy.types.Operator)
     """Create a sollumz 'Car Generators' group object"""
     bl_idname = "sollumz.create_car_generator_group"
     bl_label = f"Car Generators"
-    bl_description = "Create 'Car Generators' group.\n\nOnly 1 per YMAP maximum"
+    bl_description = "'Araç Oluşturucular' grubu oluştur.\n\nYMAP başına en fazla 1 adet"
 
     @classmethod
     def poll(cls, context):
@@ -132,7 +132,7 @@ class SOLLUMZ_OT_create_box_occluder(SOLLUMZ_OT_base, bpy.types.Operator):
     """Create a sollumz 'Box Occluder' object"""
     bl_idname = "sollumz.create_box_occluder"
     bl_label = "Create Box Occluder"
-    bl_description = "Create a 'Box Occluder' object"
+    bl_description = "Bir 'Kutu Kapatıcı' nesnesi oluştur"
 
     def run(self, context):
         group_obj = context.active_object
@@ -154,7 +154,7 @@ class SOLLUMZ_OT_create_model_occluder(SOLLUMZ_OT_base, bpy.types.Operator):
     """Create a sollumz 'Model Occluder' object"""
     bl_idname = "sollumz.create_model_occluder"
     bl_label = "Create Model Occluder"
-    bl_description = "Create a 'Model Occluder' object"
+    bl_description = "Bir 'Model Kapatıcı' nesnesi oluştur"
 
     def run(self, context):
         group_obj = context.active_object
@@ -175,7 +175,7 @@ class SOLLUMZ_OT_create_car_generator(SOLLUMZ_OT_base, bpy.types.Operator):
     """Create a sollumz 'Car Generator' object"""
     bl_idname = "sollumz.create_car_generator"
     bl_label = "Create Car Generator"
-    bl_description = "Create a 'Car Generator' object"
+    bl_description = "Bir 'Araç Oluşturucu' nesnesi oluştur"
 
     def run(self, context):
         group_obj = context.active_object
@@ -211,7 +211,7 @@ class SOLLUMZ_OT_create_car_generator(SOLLUMZ_OT_base, bpy.types.Operator):
 class SOLLUMZ_OT_generate_ymap_extents(bpy.types.Operator):
     bl_idname = "sollumz.generate_ymap_extents"
     bl_label = "Generate Ymap Extents"
-    bl_description = "Generate the YMAP's streaming and entity extents (using YMAP and YTYP entities data)"
+    bl_description = "YMAP'in akış ve varlık sınırlarını oluştur (YMAP ve YTYP varlık verilerini kullanarak)"
 
     def execute(self, context):
         generate_ymap_extents(selected_ymap=context.active_object)

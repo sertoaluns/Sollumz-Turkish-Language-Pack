@@ -209,7 +209,7 @@ def import_context() -> ImportContext:
     """Gets the current import context. Raises an error if not in import context."""
     if g_import_context is None:
         raise RuntimeError(
-            "No import context! Make sure to use `import_context_scope` before calling import functions."
+            "İçe aktarma bağlamı yok! İşlevleri çağırmadan önce `import_context_scope` kullandığınızdan emin olun."
         )
     return g_import_context
 
@@ -219,7 +219,7 @@ def import_context_scope(ctx: ImportContext):
     """Starts an import context. Returns a context manager."""
     global g_import_context
     if g_import_context is not None:
-        raise RuntimeError("Already in import context!")
+        raise RuntimeError("Zaten içe aktarma bağlamında!")
     g_import_context = ctx
     try:
         yield
@@ -231,7 +231,7 @@ def export_context() -> ExportContext:
     """Gets the current export context. Raises an error if not in export context."""
     if g_export_context is None:
         raise RuntimeError(
-            "No export context! Make sure to use `export_context_scope` before calling import functions."
+            "Dışa aktarma bağlamı yok! İşlevleri çağırmadan önce `export_context_scope` kullandığınızdan emin olun."
         )
     return g_export_context
 
@@ -241,7 +241,7 @@ def export_context_scope(ctx: ExportContext):
     """Starts an export context. Returns a context manager."""
     global g_export_context
     if g_export_context is not None:
-        raise RuntimeError("Already in export context!")
+        raise RuntimeError("Zaten dışa aktarma bağlamında!")
     g_export_context = ctx
     try:
         yield

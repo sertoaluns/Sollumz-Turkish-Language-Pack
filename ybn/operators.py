@@ -40,33 +40,33 @@ class SOLLUMZ_OT_create_polygon_box_from_verts(bpy.types.Operator):
 
     parent_name: bpy.props.StringProperty(
         name="Parent",
-        description="Parent for the new box object. If not set, the parent of the active object is used."
+        description="Yeni kutu nesnesinin üst nesnesi. Ayarlanmazsa aktif nesnenin üst nesnesi kullanılır."
     )
     num_samples: bpy.props.IntProperty(
         name="Number of Samples",
-        description="Number of samples to use to find the best orientation for the bounding box",
+        description="Sınır kutusu için en iyi yönelimi bulmada kullanılacak örnek sayısı",
         default=100,
         min=1,
         max=1000
     )
     angle_step: bpy.props.IntProperty(
         name="Range Precision",
-        description="Amount of angle steps to skip, this can be useful in situations where number of samples alone doesn't give a precise result. Lower values mean higher precision",
+        description="Atlanacak açı adımı sayısı; tek başına örnek sayısının hassas sonuç vermediği durumlarda yararlıdır. Düşük değer daha yüksek hassasiyet demektir",
         default=2,
         min=1,
         max=10
     )
     sollum_type: bpy.props.EnumProperty(
         items=[
-            (SollumType.BOUND_POLY_BOX.value, SOLLUMZ_UI_NAMES[SollumType.BOUND_POLY_BOX], "Create a bound polygon box object"),
-            (SollumType.BOUND_BOX.value, SOLLUMZ_UI_NAMES[SollumType.BOUND_BOX], "Create a bound box object")],
+            (SollumType.BOUND_POLY_BOX.value, SOLLUMZ_UI_NAMES[SollumType.BOUND_POLY_BOX], "Bir sınır çokgen kutu nesnesi oluştur"),
+            (SollumType.BOUND_BOX.value, SOLLUMZ_UI_NAMES[SollumType.BOUND_BOX], "Bir sınır kutusu nesnesi oluştur")],
         name="Type",
         default=None
     )
 
     @classmethod
     def poll(self, context):
-        self.poll_message_set("Must be in Edit Mode.")
+        self.poll_message_set("Düzenleme Modu'nda olmalısınız.")
         return context.mode == "EDIT_MESH"
 
     def execute(self, context):
@@ -85,7 +85,7 @@ class SOLLUMZ_OT_create_polygon_box_from_verts(bpy.types.Operator):
             parent = objects[0].parent
 
         if len(verts) < 3:
-            self.report({"INFO"}, "Please select at least three vertices.")
+            self.report({"INFO"}, "Lütfen en az üç köşe (vertex) seçin.")
             return {"CANCELLED"}
 
         pobj = create_blender_object(self.sollum_type)
@@ -117,7 +117,7 @@ class SOLLUMZ_OT_convert_to_composite(bpy.types.Operator):
             obj for obj in context.selected_objects if obj.type == "MESH"]
 
         if not selected_meshes:
-            self.report({"INFO"}, f"No mesh objects selected!")
+            self.report({"INFO"}, "Hiçbir ağ (mesh) nesnesi seçilmedi!")
             return {"CANCELLED"}
 
         bound_child_type = context.scene.bound_child_type
@@ -133,7 +133,7 @@ class SOLLUMZ_OT_convert_to_composite(bpy.types.Operator):
             if do_center:
                 center_composite_to_children(composite_obj)
 
-        self.report({"INFO"}, f"Successfully converted all selected objects to a Composite.")
+        self.report({"INFO"}, "Seçili tüm nesneler başarıyla Composite'e dönüştürüldü.")
 
         return {"FINISHED"}
 
@@ -172,13 +172,13 @@ class CreateCollisionMatHelper:
         obj.data.materials.append(mat)
 
         self.report(
-            {"INFO"}, f"Successfully added {mat.name} material to {obj.name}")
+            {"INFO"}, f"{mat.name} malzemesi {obj.name} nesnesine başarıyla eklendi")
 
     def execute(self, context):
         selected = context.selected_objects
 
         if len(selected) < 1:
-            self.report({"WARNING"}, "No objects selected")
+            self.report({"WARNING"}, "Hiçbir nesne seçilmedi")
 
             return {"CANCELLED"}
 
@@ -230,12 +230,12 @@ class SOLLUMZ_OT_convert_to_collision_material(SOLLUMZ_OT_base, bpy.types.Operat
     def run(self, context):
         aobj = context.active_object
         if not aobj:
-            self.message("No object selected!")
+            self.message("Hiçbir nesne seçilmedi!")
             return False
 
         active_mat = aobj.active_material
         if not active_mat:
-            self.message("No material selected!")
+            self.message("Hiçbir malzeme seçilmedi!")
             return False
 
         mat = create_collision_material_from_index(context.window_manager.sz_collision_material_index)
@@ -253,7 +253,7 @@ class SOLLUMZ_OT_clear_col_flags(SOLLUMZ_OT_base, bpy.types.Operator):
 
         aobj = context.active_object
         if aobj is None:
-            self.message("Please select an object.")
+            self.message("Lütfen bir nesne seçin.")
             return False
 
         if aobj.sollum_type in BOUND_TYPES:

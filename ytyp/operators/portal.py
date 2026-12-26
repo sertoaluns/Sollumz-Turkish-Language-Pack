@@ -67,7 +67,7 @@ class PortalCreatorHelper:
         selected_verts = self.get_selected_portal_verts(context)
 
         if len(selected_verts) != 4:
-            self.report({"INFO"}, "You must select exactly 4 vertices.")
+            self.report({"INFO"}, "Tam olarak 4 köşe (vertex) seçmelisiniz.")
             return False
 
         sort_order = PortalCreatorHelper.sort_coords_2d_winding(selected_verts)

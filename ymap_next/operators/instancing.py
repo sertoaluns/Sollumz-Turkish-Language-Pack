@@ -13,14 +13,13 @@ class SOLLUMZ_OT_map_instance_entities(Operator):
     bl_idname = "sollumz.map_instance_entities"
     bl_label = "Instance Entities"
     bl_description = (
-        "Create editable Blender objects for the entities of the active map group, linked from the shared asset "
-        "library. Entities already linked to an object are skipped"
+        "Aktif harita grubundaki varlıklar için paylaşılan varlık kütüphanesinden bağlı düzenlenebilir Blender nesneleri oluştur. Zaten bağlı olanlar atlanır"
     )
     bl_options = {"REGISTER", "UNDO"}
 
     lod_levels: EnumProperty(
         name="LOD Levels",
-        description="Only instance entities of the selected LOD levels",
+        description="Yalnızca seçili LOD seviyelerindeki varlıkları örnekle",
         items=MapLodLevelEnumFlagItems,
         options={"ENUM_FLAG"},
         default={item[0] for item in MapLodLevelEnumFlagItems},  # all levels
@@ -43,13 +42,13 @@ class SOLLUMZ_OT_map_instance_entities(Operator):
         if not get_addon_preferences(context).shared_assets_directories:
             self.report(
                 {"WARNING"},
-                "No shared asset directories configured. Set them up and build the asset library first",
+                "Paylaşılan varlık dizinleri yapılandırılmamış. Önce ayarlayın ve varlık kütüphanesini oluşturun",
             )
             return {"CANCELLED"}
 
         selected = set(self.lod_levels)
         if not selected:
-            self.report({"WARNING"}, "No LOD levels selected")
+            self.report({"WARNING"}, "LOD seviyesi seçilmedi")
             return {"CANCELLED"}
 
         group = active_group(context)
@@ -58,11 +57,11 @@ class SOLLUMZ_OT_map_instance_entities(Operator):
         )
         MAP_INDEX.invalidate_and_rebuild()
 
-        parts = [f"Instanced {num_linked} object(s)"]
+        parts = [f"{num_linked} nesne örneklendi"]
         if num_missing:
-            parts.append(f"{num_missing} archetype(s) not found in asset library")
+            parts.append(f"{num_missing} arketip varlık kütüphanesinde bulunamadı")
         if num_skipped:
-            parts.append(f"{num_skipped} already instanced")
+            parts.append(f"{num_skipped} zaten örneklenmiş")
         self.report({"INFO"} if num_linked else {"WARNING"}, ", ".join(parts))
         return {"FINISHED"}
 
@@ -71,8 +70,7 @@ class SOLLUMZ_OT_map_remove_entity_instances(Operator):
     bl_idname = "sollumz.map_remove_entity_instances"
     bl_label = "Remove Instances"
     bl_description = (
-        "Remove the linked Blender objects of the active map group's entities, saving each object's current "
-        "transform back into the entity data"
+        "Aktif harita grubundaki varlıkların bağlı Blender nesnelerini kaldırır ve mevcut dönüşümlerini varlık verisine geri kaydeder"
     )
     bl_options = {"UNDO"}
 
@@ -95,10 +93,10 @@ class SOLLUMZ_OT_map_remove_entity_instances(Operator):
         MAP_INDEX.invalidate_and_rebuild()
 
         if num_removed == 0:
-            self.report({"INFO"}, "No instanced entities to remove")
+            self.report({"INFO"}, "Kaldırılacak örneklenmiş varlık yok")
             return {"CANCELLED"}
 
-        self.report({"INFO"}, f"Removed {num_removed} entity instance(s)")
+        self.report({"INFO"}, f"{num_removed} varlık örneği kaldırıldı")
         return {"FINISHED"}
 
 
@@ -107,8 +105,7 @@ class SOLLUMZ_OT_map_import_entity_objects_from_game_installation(
 ):
     bl_idname = "sollumz.map_import_entity_objects_from_game_installation"
     bl_description = (
-        "Replace the objects linked to the selected entities, from the game asset library, with the import of their "
-        "models from the game installation with all their data (LODs, collisions, lights, etc.)"
+        "Seçili varlıklara oyun varlık kütüphanesinden bağlı nesneleri, oyun kurulumundan tüm verileriyle (LOD, çarpışma, ışık vb.) içe aktarılan modellerle değiştir"
     )
 
     @classmethod

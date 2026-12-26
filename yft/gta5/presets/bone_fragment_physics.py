@@ -76,21 +76,21 @@ register_preset_category(BONE_FRAGMENT_PHYSICS_PRESET_CATEGORY)
 class SOLLUMZ_OT_save_bone_fragment_physics_preset(PresetSaveOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.save_bone_fragment_physics_preset"
     bl_label = "Save Bone Physics Preset"
-    bl_description = "Save current bone group physics properties as a named preset"
+    bl_description = "Mevcut kemik grubu fizik özelliklerini adlandırılmış ön ayar olarak kaydet"
     category = BONE_FRAGMENT_PHYSICS_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_load_bone_fragment_physics_preset(PresetLoadOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.load_bone_fragment_physics_preset"
     bl_label = "Apply Bone Physics Preset"
-    bl_description = "Apply a saved bone physics preset to the active bone"
+    bl_description = "Kayıtlı kemik fiziği ön ayarını aktif kemiğe uygula"
     category = BONE_FRAGMENT_PHYSICS_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_delete_bone_fragment_physics_preset(PresetDeleteOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.delete_bone_fragment_physics_preset"
     bl_label = "Delete Bone Physics Preset"
-    bl_description = "Remove a saved bone physics preset"
+    bl_description = "Kayıtlı kemik fiziği ön ayarını kaldır"
     category = BONE_FRAGMENT_PHYSICS_PRESET_CATEGORY
 
 

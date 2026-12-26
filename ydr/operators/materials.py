@@ -109,12 +109,12 @@ class MaterialConverter:
         self.bsdf, _ = find_bsdf_and_material_output(self.material)
 
         if self.bsdf is None:
-            raise Exception("Failed to convert material: Node tree must contain a Princpled BSDF node.")
+            raise Exception("Malzeme dönüştürülemedi: Düğüm ağacı bir Principled BSDF düğümü içermelidir.")
 
         self.diffuse_node = self._get_diffuse_node()
 
         if self.diffuse_node is not None and not isinstance(self.diffuse_node, bpy.types.ShaderNodeTexImage):
-            raise Exception("Failed to convert material: Base color node is not an image node.")
+            raise Exception("Malzeme dönüştürülemedi: Temel renk düğümü bir görsel düğümü değil.")
 
         self.specular_node = self._get_specular_node()
         self.normal_node = self._get_normal_node()
@@ -124,7 +124,7 @@ class MaterialConverter:
 
     def _set_new_node_images(self):
         if self.new_material is None:
-            raise Exception("Failed to set images: Sollumz material has not been created yet!")
+            raise Exception("Görseller ayarlanamadı: Sollumz malzemesi henüz oluşturulmadı!")
 
         for node, name in {self.diffuse_node: "DiffuseSampler", self.specular_node: "SpecSampler", self.normal_node: "BumpSampler"}.items():
             new_node: bpy.types.ShaderNodeTexImage = try_get_node(
@@ -143,7 +143,7 @@ class MaterialConverter:
     def _replace_material(self):
         if self.new_material is None:
             raise Exception(
-                "Failed to replace material: Sollumz material has not been created yet!")
+                "Malzeme değiştirilemedi: Sollumz malzemesi henüz oluşturulmadı!")
 
         mat_name = f"{self.material.name}_{self.new_material.name}"
 
@@ -159,10 +159,10 @@ class MaterialConverter:
         has_normal_node = self.normal_node is not None
 
         if has_specular_node and not isinstance(self.specular_node, bpy.types.ShaderNodeTexImage):
-            raise Exception("Failed to convert material: Specular node is not an image node.")
+            raise Exception("Malzeme dönüştürülemedi: Parlama (Specular) düğümü bir görsel düğümü değil.")
 
         if has_normal_node and not isinstance(self.normal_node, bpy.types.ShaderNodeTexImage):
-            raise Exception("Failed to convert material: Normal map color input is not an image node.")
+            raise Exception("Malzeme dönüştürülemedi: Normal haritası renk girişi bir görsel düğümü değil.")
 
         if has_normal_node and has_specular_node:
             return "normal_spec.sps"
@@ -203,7 +203,7 @@ class MaterialConverterHelper:
         materials = obj.data.materials
 
         if len(materials) == 0:
-            self.report({"INFO"}, f"{obj.name} has no materials to convert!")
+            self.report({"INFO"}, f"{obj.name} nesnesinin dönüştürülecek malzemesi yok!")
 
         return materials
 
@@ -230,7 +230,7 @@ class MaterialConverterHelper:
                     continue
 
                 self.report(
-                    {"INFO"}, f"Successfully converted material '{new_material.name}'.")
+                    {"INFO"}, f"'{new_material.name}' malzemesi başarıyla dönüştürüldü.")
 
         return {"FINISHED"}
 
@@ -248,7 +248,7 @@ class SOLLUMZ_OT_convert_material_to_selected(bpy.types.Operator, MaterialConver
 
     def get_materials(self, obj: bpy.types.Object):
         if obj.active_material is None:
-            self.report({"INFO"}, f"{obj.name} has no active material!")
+            self.report({"INFO"}, f"{obj.name} nesnesinin aktif malzemesi yok!")
             return []
 
         return [obj.active_material]
@@ -275,10 +275,10 @@ class SOLLUMZ_OT_convert_active_material_to_selected(bpy.types.Operator):
         new_material = MaterialConverter(aobj, mat).convert(shader_name)
 
         if new_material is None:
-            self.report({"ERROR"}, f"Failed to convert material '{mat.name}'!")
+            self.report({"ERROR"}, f"'{mat.name}' malzemesi dönüştürülemedi!")
             return {"CANCELLED"}
 
-        self.report({"INFO"}, f"Successfully converted material '{new_material.name}' to {shader_name}")
+        self.report({"INFO"}, f"'{new_material.name}' malzemesi başarıyla {shader_name} olarak dönüştürüldü")
         return {"FINISHED"}
 
 
@@ -314,10 +314,10 @@ class SOLLUMZ_OT_auto_convert_current_material(bpy.types.Operator):
         new_material = MaterialConverter(aobj, mat).auto_convert()
 
         if new_material is None:
-            self.report({"ERROR"}, f"Failed to auto-convert material '{mat.name}'!")
+            self.report({"ERROR"}, f"'{mat.name}' malzemesi otomatik dönüştürülemedi!")
             return {"CANCELLED"}
 
-        self.report({"INFO"}, f"Successfully auto-converted material '{new_material.name}'")
+        self.report({"INFO"}, f"'{new_material.name}' malzemesi başarıyla otomatik dönüştürüldü")
         return {"FINISHED"}
 
 
@@ -355,7 +355,7 @@ class SOLLUMZ_OT_create_shader_material(SOLLUMZ_OT_base, bpy.types.Operator):
 
     def create_material(self, context, obj, shader_filename):
         if obj.type != "MESH":
-            self.warning(f"Object {obj.name} is not a mesh and will be skipped.")
+            self.warning(f"{obj.name} nesnesi bir ağ (mesh) değil ve atlanacak.")
             return
 
         mesh = obj.data
@@ -363,12 +363,12 @@ class SOLLUMZ_OT_create_shader_material(SOLLUMZ_OT_base, bpy.types.Operator):
         mesh.materials.append(mat)
         post_create_shader_add_default_images(mat)
         post_create_shader_update_object(obj, mat)
-        self.message(f"Added a {shader_filename} shader to {obj.name}.")
+        self.message(f"{obj.name} nesnesine {shader_filename} shader'ı eklendi.")
 
     def run(self, context):
         objs = bpy.context.selected_objects
         if len(objs) == 0:
-            self.warning("Please select a object to add a shader material to.")
+            self.warning("Lütfen shader malzemesi eklenecek bir nesne seçin.")
             return False
 
         shader_filename = shadermats[self.shader_index].value
@@ -376,7 +376,7 @@ class SOLLUMZ_OT_create_shader_material(SOLLUMZ_OT_base, bpy.types.Operator):
             try:
                 self.create_material(context, obj, shader_filename)
             except:
-                self.message(f"Failed adding {shader_filename} to {obj.name} because : \n {traceback.format_exc()}")
+                self.message(f"{shader_filename} shader'ı {obj.name} nesnesine eklenemedi, neden: \n {traceback.format_exc()}")
 
         return True
 
@@ -414,7 +414,7 @@ class SOLLUMZ_OT_change_shader(SOLLUMZ_OT_base, bpy.types.Operator):
             if obj.type == "MESH" and mat.name in obj.data.materials:
                 post_create_shader_update_object(obj, mat)
 
-        self.message(f"Changed {old_shader_filename} shader to {new_shader_filename}.")
+        self.message(f"{old_shader_filename} shader'ı {new_shader_filename} olarak değiştirildi.")
         return True
 
 
@@ -427,7 +427,7 @@ class SOLLUMZ_OT_set_all_textures_embedded(SOLLUMZ_OT_base, bpy.types.Operator):
     def set_textures_embedded(self, obj):
         mat = obj.active_material
         if mat is None:
-            self.message(f"No active material on {obj.name} will be skipped")
+            self.message(f"{obj.name} nesnesinde aktif malzeme yok, atlanacak")
             return
 
         if mat.sollum_type == MaterialType.SHADER:
@@ -435,16 +435,16 @@ class SOLLUMZ_OT_set_all_textures_embedded(SOLLUMZ_OT_base, bpy.types.Operator):
                 if isinstance(node, bpy.types.ShaderNodeTexImage):
                     node.texture_properties.embedded = True
             self.message(
-                f"Set {obj.name}s material {mat.name} textures to embedded.")
+                f"{obj.name} nesnesinin {mat.name} malzemesindeki dokular gömülü yapıldı.")
         else:
             self.message(
-                f"Skipping object {obj.name} because it does not have a sollumz shader active.")
+                f"{obj.name} nesnesi aktif bir Sollumz shader'ına sahip olmadığı için atlanıyor.")
 
     def run(self, context):
         objs = [obj for obj in context.selected_objects if obj.type == "MESH"]
         if len(objs) == 0:
             self.message(
-                f"No mesh objects selected!")
+                "Hiçbir ağ (mesh) nesnesi seçilmedi!")
             return False
 
         for obj in objs:
@@ -466,16 +466,16 @@ class SOLLUMZ_OT_set_all_materials_embedded(SOLLUMZ_OT_base, bpy.types.Operator)
                     if isinstance(node, bpy.types.ShaderNodeTexImage):
                         node.texture_properties.embedded = True
                 self.message(
-                    f"Set {obj.name}s material {mat.name} textures to embedded.")
+                    f"{obj.name} nesnesinin {mat.name} malzemesindeki dokular gömülü yapıldı.")
             else:
                 self.message(
-                    f"Skipping object {obj.name} because it does not have a sollumz shader active.")
+                    f"{obj.name} nesnesi aktif bir Sollumz shader'ına sahip olmadığı için atlanıyor.")
 
     def run(self, context):
         objs = [obj for obj in context.selected_objects if obj.type == "MESH"]
         if len(objs) == 0:
             self.message(
-                f"No mesh objects selected!")
+                "Hiçbir ağ (mesh) nesnesi seçilmedi!")
             return False
 
         for obj in objs:
@@ -493,7 +493,7 @@ class SOLLUMZ_OT_remove_all_textures_embedded(SOLLUMZ_OT_base, bpy.types.Operato
     def set_textures_unembedded(self, obj):
         mat = obj.active_material
         if mat == None:
-            self.message(f"No active material on {obj.name} will be skipped")
+            self.message(f"{obj.name} nesnesinde aktif malzeme yok, atlanacak")
             return
 
         if mat.sollum_type == MaterialType.SHADER:
@@ -501,16 +501,16 @@ class SOLLUMZ_OT_remove_all_textures_embedded(SOLLUMZ_OT_base, bpy.types.Operato
                 if (isinstance(node, bpy.types.ShaderNodeTexImage)):
                     node.texture_properties.embedded = False
             self.message(
-                f"Set {obj.name}s material {mat.name} textures to unembedded.")
+                f"{obj.name} nesnesinin {mat.name} malzemesindeki dokular gömülmemiş yapıldı.")
         else:
             self.message(
-                f"Skipping object {obj.name} because it does not have a sollumz shader active.")
+                f"{obj.name} nesnesi aktif bir Sollumz shader'ına sahip olmadığı için atlanıyor.")
 
     def run(self, context):
         objs = [obj for obj in context.selected_objects if obj.type == "MESH"]
         if len(objs) == 0:
             self.message(
-                f"No mesh objects selected!")
+                "Hiçbir ağ (mesh) nesnesi seçilmedi!")
             return False
 
         for obj in objs:
@@ -532,16 +532,16 @@ class SOLLUMZ_OT_unset_all_materials_embedded(SOLLUMZ_OT_base, bpy.types.Operato
                     if (isinstance(node, bpy.types.ShaderNodeTexImage)):
                         node.texture_properties.embedded = False
                 self.message(
-                    f"Set {obj.name}s materials to unembedded.")
+                    f"{obj.name} nesnesinin malzemeleri gömülmemiş yapıldı.")
             else:
                 self.message(
-                    f"Skipping object {obj.name} because it does not have a sollumz shader active.")
+                    f"{obj.name} nesnesi aktif bir Sollumz shader'ına sahip olmadığı için atlanıyor.")
 
     def run(self, context):
         objs = [obj for obj in context.selected_objects if obj.type == "MESH"]
         if len(objs) == 0:
             self.message(
-                f"No mesh objects selected!")
+                "Hiçbir ağ (mesh) nesnesi seçilmedi!")
             return False
 
         for obj in objs:
@@ -560,7 +560,7 @@ class SOLLUMZ_OT_update_tinted_shader_graph(SOLLUMZ_OT_base, bpy.types.Operator)
         objs = [obj for obj in context.selected_objects if obj.type == "MESH"]
         if len(objs) == 0:
             self.message(
-                f"No mesh objects selected!")
+                "Hiçbir ağ (mesh) nesnesi seçilmedi!")
             return False
 
         for obj in objs:

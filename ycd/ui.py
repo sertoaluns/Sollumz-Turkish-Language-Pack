@@ -401,7 +401,7 @@ class SOLLUMZ_PT_CLIP_ANIMATIONS(bpy.types.Panel):
 
 class SOLLUMZ_PT_CLIP_TAGS(bpy.types.Panel):
     bl_label = "Tags"
-    bl_description = "Tags are used to mark specific points in time (events) in a clip."
+    bl_description = "Etiketler bir klipteki belirli zaman noktalarını (olayları) işaretlemek için kullanılır."
     bl_idname = "SOLLUMZ_PT_CLIP_TAGS"
     bl_space_type = "PROPERTIES"
     bl_region_type = "WINDOW"

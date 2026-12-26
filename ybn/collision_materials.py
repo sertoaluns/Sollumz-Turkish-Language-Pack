@@ -225,7 +225,7 @@ def create_collision_material_from_index(index: int) -> Material:
     try:
         matinfo = collisionmats[index]
     except IndexError:
-        logger.warning(f"Invalid material index '{index}'! Setting to default...")
+        logger.warning(f"Geçersiz malzeme indeksi '{index}'! Varsayılana ayarlanıyor...")
 
     r, g, b = matinfo.color
     r /= 255

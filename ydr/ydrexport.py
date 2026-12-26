@@ -115,7 +115,7 @@ def create_drawable_asset(
         shader_group = create_shader_group(materials, out_hd_textures=out_hd_textures)
         if not shader_group.shaders:
             logger.warning(
-                f"{drawable_obj.name} has no Sollumz materials! Aborting..."
+                f"{drawable_obj.name} nesnesinde Sollumz malzemesi yok! İptal ediliyor..."
             )
             return None
 
@@ -318,12 +318,12 @@ def create_geometries(
 ) -> list[Geometry]:
     is_cable = is_cable_mesh(mesh_eval)
     if len(mesh_eval.loops) == 0 and not is_cable:  # cable mesh don't have faces, so no loops either
-        logger.warning(f"Drawable Model '{mesh_eval.original.name}' has no Geometry! Skipping...")
+        logger.warning(f"Drawable Modeli '{mesh_eval.original.name}' geometri içermiyor! Atlanıyor...")
         return []
 
     if not mesh_eval.materials:
         logger.warning(
-            f"Could not create geometries for Drawable Model '{mesh_eval.original.name}': Mesh has no Sollumz materials!")
+            f"Drawable Modeli '{mesh_eval.original.name}' için geometri oluşturulamadı: Ağda Sollumz malzemesi yok!")
         return []
 
     if is_cable:
@@ -353,8 +353,7 @@ def create_geometries(
     if texcoords_missing:
         texcoords_missing_str = ", ".join(name for _, name in texcoords_missing)
         logger.warning(
-            f"Mesh '{mesh_eval.name}' is missing UV maps used by Sollumz shaders: {texcoords_missing_str}. "
-            "Please add them to avoid rendering issues in-game."
+            f"'{mesh_eval.name}' ağında Sollumz shader'larının kullandığı UV haritaları eksik: {texcoords_missing_str}. Oyun içi çizim sorunlarını önlemek için lütfen ekleyin."
         )
 
     colors = [(c, get_color_attr_name(c)) for c in get_mesh_used_colors_indices(mesh_eval)]
@@ -362,8 +361,7 @@ def create_geometries(
     if colors_missing:
         colors_missing_str = ", ".join(c[1] for c in colors_missing)
         logger.warning(
-            f"Mesh '{mesh_eval.name}' is missing color attributes used by Sollumz shaders: {colors_missing_str}. "
-            "Please add them to avoid rendering issues in-game."
+            f"'{mesh_eval.name}' ağında Sollumz shader'larının kullandığı renk öznitelikleri eksik: {colors_missing_str}. Oyun içi çizim sorunlarını önlemek için lütfen ekleyin."
         )
 
     colors_incorrect_format = [
@@ -374,8 +372,7 @@ def create_geometries(
     if colors_incorrect_format:
         colors_incorrect_format_str = ", ".join(name for _, name in colors_incorrect_format)
         logger.warning(
-            f"Mesh '{mesh_eval.name}' has color attributes with the incorrect format: {colors_incorrect_format_str}. "
-            "Their format must be 'Face Corner ▶ Byte Color'. Please convert them to avoid rendering issues in-game."
+            f"'{mesh_eval.name}' ağında hatalı biçimde renk öznitelikleri var: {colors_incorrect_format_str}. Biçimleri 'Yüz Köşesi ▶ Bayt Rengi' olmalıdır. Oyun içi çizim sorunlarını önlemek için dönüştürün."
         )
 
     del texcoords
@@ -507,10 +504,7 @@ def fix_vehglass_geometry_for_shattermap_generation(
 
     if any_bad_geometry:
         logger.warning(
-            f"Mesh '{mesh_eval.name}' using VEHICLE VEHGLASS shader has color attribute 'Color 1' with no blue channel "
-            "data (all values are black). The blue channel is used to mark where vehicle glass borders connect to the "
-            "frame for shattermap generation. Please paint the blue channel on connected border vertices for correct "
-            "shattering behavior. Defaulting to treating the entire mesh as connected (blue = 255)."
+            f"VEHICLE VEHGLASS shader'ı kullanan '{mesh_eval.name}' ağında 'Color 1' renk özniteliğinin mavi kanal verisi boş (tümü siyah). Mavi kanal, kırılma haritası oluşturmada cam kenarlarının çerçeveye nerede bağlandığını işaretlemek için kullanılır. Doğru kırılma için bağlı kenar köşelerinde mavi kanalı boyayın. Varsayılan olarak tüm ağ bağlı kabul ediliyor (mavi = 255)."
         )
 
 
@@ -617,7 +611,7 @@ def split_models_by_vert_count(models: list[Model]) -> list[Model]:
 def split_geom_by_vert_count(geom: Geometry) -> list[Geometry]:
     if geom.vertex_buffer is None or geom.index_buffer is None:
         raise ValueError(
-            "Failed to split Geometry by vertex count. Vertex buffer and index buffer cannot be None!")
+            "Geometri köşe sayısına göre bölünemedi. Köşe ve indeks tamponları None olamaz!")
 
     vert_buffers, ind_buffers = split_vert_buffers(geom.vertex_buffer, geom.index_buffer)
 
@@ -953,9 +947,7 @@ def create_embedded_bounds_asset(drawable_obj: Object) -> Optional[AssetBound]:
         other_bound_objs_names = [f"'{o.name}'" for o in other_bound_objs]
         other_bound_objs_names = ", ".join(other_bound_objs_names)
         logger.warning(
-            f"Drawable '{drawable_obj.name}' has multiple root embedded bounds! "
-            f"Only a single root bound is supported. Use a Bound Composite if you need multiple bounds.\n"
-            f"Only '{bound_obj.name}' will be exported. The following bounds will be ignored: {other_bound_objs_names}."
+            f"Drawable '{drawable_obj.name}' birden fazla kök gömülü sınıra sahip! Yalnızca tek kök sınır desteklenir. Birden fazla sınır için Bileşik Sınır kullanın.\nYalnızca '{bound_obj.name}' dışa aktarılacak. Yoksayılanlar: {other_bound_objs_names}."
         )
 
     bound = None
@@ -966,8 +958,7 @@ def create_embedded_bounds_asset(drawable_obj: Object) -> Optional[AssetBound]:
 
         if not bound.composite_transform.is_identity:
             logger.warning(
-                f"Embedded bound '{bound_obj.name}' has transforms (rotation, scale) but is not parented to a Bound "
-                f"Composite. Parent the collision to a Bound Composite in order for the transforms to work in-game."
+                f"Gömülü sınır '{bound_obj.name}' dönüşümlere (döndürme, ölçek) sahip ancak bir Bileşik Sınıra bağlı değil. Dönüşümlerin oyunda çalışması için çarpışmayı bir Bileşik Sınıra bağlayın."
             )
 
     return bound

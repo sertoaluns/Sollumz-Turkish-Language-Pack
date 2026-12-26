@@ -30,8 +30,7 @@ class CollisionMatFlags(bpy.types.PropertyGroup):
     no_ragdoll: bpy.props.BoolProperty(name="NO RAGDOLL", default=False)
     vehicle_wheel: bpy.props.BoolProperty(
         name="VEHICLE WHEEL",
-        description="Runtime-only flag, cleared on export. The game sets it itself during shape tests and asserts "
-                    "that it is not present in resources",
+        description="Çalışma zamanına özel bayrak, dışa aktarımda temizlenir. Oyun bunu şekil testleri sırasında kendisi ayarlar ve kaynaklarda olmaması gerekir",
         default=False)
     no_ptfx: bpy.props.BoolProperty(name="NO PTFX", default=False)
     too_steep_for_player: bpy.props.BoolProperty(name="TOO STEEP FOR PLAYER", default=False)
@@ -510,7 +509,7 @@ def register():
 
     bpy.types.Scene.sz_default_flag_preset_name = bpy.props.StringProperty(
         name="Default Flag Preset",
-        description="Flag preset applied to new bounds and to bounds auto-created during drawable conversion",
+        description="Yeni sınırlara ve Drawable dönüştürmesi sırasında otomatik oluşturulan sınırlara uygulanan bayrak ön ayarı",
         default="General (Default)",
         search=_flag_preset_name_search,
     )
@@ -524,13 +523,13 @@ def register():
     bpy.types.Scene.create_poly_bound_type = bpy.props.EnumProperty(
         items=[
             (SollumType.BOUND_POLY_BOX.value,
-             SOLLUMZ_UI_NAMES[SollumType.BOUND_POLY_BOX], "Create a bound poly box object"),
+             SOLLUMZ_UI_NAMES[SollumType.BOUND_POLY_BOX], "Bir sınır poli kutusu nesnesi oluştur"),
             (SollumType.BOUND_POLY_SPHERE.value,
-             SOLLUMZ_UI_NAMES[SollumType.BOUND_POLY_SPHERE], "Create a bound poly sphere object"),
+             SOLLUMZ_UI_NAMES[SollumType.BOUND_POLY_SPHERE], "Bir sınır poli küresi nesnesi oluştur"),
             (SollumType.BOUND_POLY_CAPSULE.value,
-             SOLLUMZ_UI_NAMES[SollumType.BOUND_POLY_CAPSULE], "Create a bound poly capsule object"),
+             SOLLUMZ_UI_NAMES[SollumType.BOUND_POLY_CAPSULE], "Bir sınır poli kapsülü nesnesi oluştur"),
             (SollumType.BOUND_POLY_CYLINDER.value,
-             SOLLUMZ_UI_NAMES[SollumType.BOUND_POLY_CYLINDER], "Create a bound poly cylinder object"),
+             SOLLUMZ_UI_NAMES[SollumType.BOUND_POLY_CYLINDER], "Bir sınır poli silindiri nesnesi oluştur"),
         ],
         name="Type",
         default=SollumType.BOUND_POLY_BOX.value
@@ -539,23 +538,22 @@ def register():
     bpy.types.Scene.create_bound_type = bpy.props.EnumProperty(
         items=[
             (SollumType.BOUND_COMPOSITE.value,
-             SOLLUMZ_UI_NAMES[SollumType.BOUND_COMPOSITE], "Create a bound composite object"),
+             SOLLUMZ_UI_NAMES[SollumType.BOUND_COMPOSITE], "Bir bileşik sınır nesnesi oluştur"),
             (SollumType.BOUND_GEOMETRYBVH.value,
-             SOLLUMZ_UI_NAMES[SollumType.BOUND_GEOMETRYBVH], "Create a bound geometrybvh object"),
+             SOLLUMZ_UI_NAMES[SollumType.BOUND_GEOMETRYBVH], "Bir sınır geometri BVH nesnesi oluştur"),
             (SollumType.BOUND_BOX.value,
-             SOLLUMZ_UI_NAMES[SollumType.BOUND_BOX], "Create a bound box object"),
+             SOLLUMZ_UI_NAMES[SollumType.BOUND_BOX], "Bir sınır kutusu nesnesi oluştur"),
             (SollumType.BOUND_SPHERE.value,
-             SOLLUMZ_UI_NAMES[SollumType.BOUND_SPHERE], "Create a bound sphere object"),
+             SOLLUMZ_UI_NAMES[SollumType.BOUND_SPHERE], "Bir sınır küresi nesnesi oluştur"),
             (SollumType.BOUND_CAPSULE.value,
-             SOLLUMZ_UI_NAMES[SollumType.BOUND_CAPSULE], "Create a bound capsule object"),
+             SOLLUMZ_UI_NAMES[SollumType.BOUND_CAPSULE], "Bir sınır kapsülü nesnesi oluştur"),
             (SollumType.BOUND_CYLINDER.value,
-             SOLLUMZ_UI_NAMES[SollumType.BOUND_CYLINDER], "Create a bound cylinder object"),
+             SOLLUMZ_UI_NAMES[SollumType.BOUND_CYLINDER], "Bir sınır silindiri nesnesi oluştur"),
             (SollumType.BOUND_DISC.value,
-             SOLLUMZ_UI_NAMES[SollumType.BOUND_DISC], "Create a bound disc object"),
+             SOLLUMZ_UI_NAMES[SollumType.BOUND_DISC], "Bir sınır diski nesnesi oluştur"),
             (SollumType.BOUND_PLANE.value,
              SOLLUMZ_UI_NAMES[SollumType.BOUND_PLANE] + " (for cloth only)",
-             "Create a bound plane object. This is an infinite plane that can only be used as part of a fragment cloth "
-             "world bounds"
+             "Bir sınır düzlemi nesnesi oluştur. Bu sonsuz düzlem yalnızca Fragment kumaş dünya sınırlarının parçası olarak kullanılabilir"
              ),
         ],
         name="Type",
@@ -565,32 +563,32 @@ def register():
     bpy.types.Scene.poly_bound_type_verts = bpy.props.EnumProperty(
         items=[
             (SollumType.BOUND_POLY_BOX.value,
-             SOLLUMZ_UI_NAMES[SollumType.BOUND_POLY_BOX], "Create a bound polygon box object"),
-            (SollumType.BOUND_BOX.value, SOLLUMZ_UI_NAMES[SollumType.BOUND_BOX], "Create a bound box object")],
+             SOLLUMZ_UI_NAMES[SollumType.BOUND_POLY_BOX], "Bir sınır çokgen kutu nesnesi oluştur"),
+            (SollumType.BOUND_BOX.value, SOLLUMZ_UI_NAMES[SollumType.BOUND_BOX], "Bir sınır kutusu nesnesi oluştur")],
         name="Type",
         default=SollumType.BOUND_POLY_BOX.value
     )
 
-    bpy.types.Scene.poly_edge = bpy.props.EnumProperty(name="Edge", items=[("long", "Long Edge", "Create along the long edge"),
-                                                                           ("short", "Short Edge", "Create along the short edge")])
+    bpy.types.Scene.poly_edge = bpy.props.EnumProperty(name="Edge", items=[("long", "Long Edge", "Uzun kenar boyunca oluştur"),
+                                                                           ("short", "Short Edge", "Kısa kenar boyunca oluştur")])
     bpy.types.Scene.bound_child_type = bpy.props.EnumProperty(
         items=[
             (SollumType.BOUND_GEOMETRY.value,
-             SOLLUMZ_UI_NAMES[SollumType.BOUND_GEOMETRY], "Create bound geometry children."),
+             SOLLUMZ_UI_NAMES[SollumType.BOUND_GEOMETRY], "Sınır geometrisi alt öğeleri oluştur."),
             (SollumType.BOUND_GEOMETRYBVH.value,
-             SOLLUMZ_UI_NAMES[SollumType.BOUND_GEOMETRYBVH], "Create bound geometrybvh children.")
+             SOLLUMZ_UI_NAMES[SollumType.BOUND_GEOMETRYBVH], "Sınır geometri BVH alt öğeleri oluştur.")
         ],
         name="Child Type",
-        description="The bound type of the Composite Children",
+        description="Bileşik Alt Öğelerin sınır türü",
         default=SollumType.BOUND_GEOMETRYBVH.value)
     bpy.types.Scene.create_seperate_composites = bpy.props.BoolProperty(
-        name="Separate Objects", description="Create a separate Composite for each selected object")
+        name="Separate Objects", description="Her seçili nesne için ayrı bir Composite oluştur")
 
     bpy.types.Scene.center_composite_to_selection = bpy.props.BoolProperty(
-        name="Center to Selection", description="Center the Bound Composite to all selected objects", default=True)
+        name="Center to Selection", description="Bileşik Sınırı tüm seçili nesnelere ortala", default=True)
 
     bpy.types.WindowManager.sz_create_bound_box_parent = bpy.props.PointerProperty(
-        name="Parent", description="Parent for the new box object. If not set, the parent of the active object is used.",
+        name="Parent", description="Yeni kutu nesnesinin üst nesnesi. Ayarlanmazsa aktif nesnenin üst nesnesi kullanılır.",
         type=bpy.types.Object
     )
 

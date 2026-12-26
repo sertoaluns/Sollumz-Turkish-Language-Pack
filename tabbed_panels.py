@@ -44,7 +44,7 @@ class TabbedPanelHelper:
                 case int():
                     icon_str, icon_value = "NONE", icon
                 case _:
-                    raise ValueError(f"Invalid item icon. Only str or int supported, got '{icon}'")
+                    raise ValueError(f"Geçersiz öğe simgesi. Yalnızca str veya int desteklenir, alınan: '{icon}'")
 
             layout.operator(op_cls.bl_idname, text=tab_panel.get_label(context),
                             depress=is_active, icon=icon_str, icon_value=icon_value)
@@ -112,7 +112,7 @@ class TabPanel:
     def register(cls):
         if not hasattr(cls, "parent_tab_panel"):
             raise NotImplementedError(
-                f"Panel tab '{cls.__name__}' has no ``parent_tab_panel`` defined!")
+                f"Panel sekmesi '{cls.__name__}' için ``parent_tab_panel`` tanımlanmamış!")
 
         tabbed_panel = cls.parent_tab_panel
         active_tab_prop_name = cls._get_active_tab_propname()
@@ -151,7 +151,7 @@ class TabPanel:
         """Dynamically create a tab toggle operator class"""
         class SOLLUMZ_OT_toggle_tab(bpy.types.Operator):
             bl_idname = f"sollumz.toggletab_{_tab_id.lower()}"
-            bl_description = f"Toggle the {cls.bl_label} tab"
+            bl_description = f"{cls.bl_label} sekmesini aç/kapat"
             bl_label = _tab_id
             tab_id = _tab_id
 

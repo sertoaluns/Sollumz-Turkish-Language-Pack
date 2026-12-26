@@ -185,14 +185,14 @@ migration.register_legacy_migration(SHADER_PRESET_CATEGORY, _convert_legacy_xml)
 class SOLLUMZ_OT_save_shader_preset(PresetSaveOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.save_shader_preset"
     bl_label = "Save Shader Preset"
-    bl_description = "Save current shader parameters as a named preset"
+    bl_description = "Mevcut shader parametrelerini adlandırılmış ön ayar olarak kaydet"
     category = SHADER_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_load_shader_preset(PresetLoadOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.load_shader_preset"
     bl_label = "Apply Shader Preset"
-    bl_description = "Apply a saved shader preset to the active material"
+    bl_description = "Kayıtlı shader ön ayarını aktif malzemeye uygula"
     category = SHADER_PRESET_CATEGORY
 
     apply_textures: BoolProperty(name="Apply Textures", default=True)
@@ -204,7 +204,7 @@ class SOLLUMZ_OT_load_shader_preset(PresetLoadOperatorBase, bpy.types.Operator):
 class SOLLUMZ_OT_delete_shader_preset(PresetDeleteOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.delete_shader_preset"
     bl_label = "Delete Shader Preset"
-    bl_description = "Remove a saved shader preset"
+    bl_description = "Kayıtlı shader ön ayarını kaldır"
     category = SHADER_PRESET_CATEGORY
 
 

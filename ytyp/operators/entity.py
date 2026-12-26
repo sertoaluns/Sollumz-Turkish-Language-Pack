@@ -46,7 +46,7 @@ class SOLLUMZ_OT_create_mlo_entity(SOLLUMZ_OT_base, bpy.types.Operator):
 class SOLLUMZ_OT_add_obj_as_entity(bpy.types.Operator):
     bl_idname = "sollumz.addobjasentity"
     bl_label = "Add Object(s) as Entity"
-    bl_description = "Create Entities from selected objects (auto-sets linked object)"
+    bl_description = "Seçili nesnelerden Varlıklar oluştur (bağlı nesneyi otomatik ayarlar)"
 
     @classmethod
     def poll(cls, context):
@@ -62,7 +62,7 @@ class SOLLUMZ_OT_add_obj_as_entity(bpy.types.Operator):
 
             if existing_entity is not None:
                 self.report(
-                    {"INFO"}, f"Object '{obj.name}' already linked to entity '{existing_entity.archetype_name}'! Skipping...")
+                    {"INFO"}, f"'{obj.name}' nesnesi zaten '{existing_entity.archetype_name}' varlığına bağlı! Atlanıyor...")
                 continue
 
             entity = selected_archetype.new_entity()
@@ -172,8 +172,7 @@ class SOLLUMZ_OT_mlo_import_entity_objects_from_game_installation(
 ):
     bl_idname = "sollumz.mlo_import_entity_objects_from_game_installation"
     bl_description = (
-        "Replace the objects linked to the selected entities, from the game asset library, with the import of their "
-        "models from the game installation with all their data (LODs, collisions, lights, etc.)"
+        "Seçili varlıklara oyun varlık kütüphanesinden bağlı nesneleri, oyun kurulumundan tüm verileriyle (LOD, çarpışma, ışık vb.) içe aktarılan modellerle değiştir"
     )
 
     @classmethod

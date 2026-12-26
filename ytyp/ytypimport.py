@@ -203,9 +203,9 @@ def batch_instance_mlo_entities(
     num_linked, num_missing = batch_create_objects_from_library(entities_to_instance, _link_obj)
 
     if num_missing > 0:
-        logger.info(f"Game asset linking: {num_linked} entities linked, {num_missing} assets not found in library")
+        logger.info(f"Oyun varlığı bağlama: {num_linked} varlık bağlandı, {num_missing} varlık kütüphanede bulunamadı")
     elif num_linked > 0:
-        logger.info(f"Game asset linking: {num_linked} entities linked")
+        logger.info(f"Oyun varlığı bağlama: {num_linked} varlık bağlandı")
 
 
 def create_mlo_room(room: MloRoom, archetype: ArchetypeProperties) -> RoomProperties:

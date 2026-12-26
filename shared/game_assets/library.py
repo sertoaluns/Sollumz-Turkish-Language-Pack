@@ -146,9 +146,7 @@ def link_objects_from_library(object_names: list[str]) -> tuple[list[BlendData],
 
     if not db_path.exists():
         logger.warning(
-            f"Asset cache not found at '{db_path}'. "
-            f"Run 'Build Asset Library' or 'Rebuild Asset Cache' first. "
-            f"Skipping game asset linking."
+            f"'{db_path}' konumunda varlık önbelleği bulunamadı. Önce 'Varlık Kütüphanesi Oluştur' veya 'Varlık Önbelleğini Yeniden Oluştur' çalıştırın."
         )
         return None
 
@@ -156,7 +154,7 @@ def link_objects_from_library(object_names: list[str]) -> tuple[list[BlendData],
     try:
         results = find_library_blends_with_objects(con, object_names)
     except sqlite3.OperationalError as e:
-        logger.warning(f"Asset cache is corrupted or has wrong schema: {e}. Skipping game asset linking.")
+        logger.warning(f"Varlık önbelleği bozuk veya şema hatalı: {e}. Oyun varlığı bağlama atlanıyor.")
         return None
     finally:
         con.close()
@@ -171,7 +169,7 @@ def link_objects_from_library(object_names: list[str]) -> tuple[list[BlendData],
 
         blend_filepath = Path(blend_file)
         if not blend_filepath.exists():
-            logger.warning(f"Asset library file not found: '{blend_filepath}'. Skipping {len(names)} objects.")
+            logger.warning(f"Varlık kütüphanesi dosyası bulunamadı: '{blend_filepath}'. {len(names)} nesne atlanıyor.")
             num_missing += len(names)
             continue
 
@@ -421,7 +419,7 @@ def build_library(
                     )
 
         if not cmds:
-            logger.warning(f"No .ytyp files found in '{source_directory}'")
+            logger.warning(f"'{source_directory}' dizininde .ytyp dosyası bulunamadı")
             yield 0.01
             return
 

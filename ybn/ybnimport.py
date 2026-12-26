@@ -73,7 +73,7 @@ def create_bound_object(bound: AssetBound) -> Object:
         case BoundType.BVH:
             return create_bound_bvh(bound)
         case _:
-            raise ValueError(f"Unsupported bound type '{bound.bound_type.name}'")
+            raise ValueError(f"Desteklenmeyen sınır türü '{bound.bound_type.name}'")
 
 
 def create_bound_child_mesh(bound: AssetBound, sollum_type: SollumType, mesh: Optional[bpy.types.Mesh] = None) -> Object:

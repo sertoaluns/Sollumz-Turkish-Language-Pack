@@ -75,12 +75,12 @@ class SOLLUMZ_OT_map_lod_overlay_interact(Operator):
 
     bl_idname = "sollumz.map_lod_overlay_interact"
     bl_label = "LOD Overlay Interact"
-    bl_description = "Click to select entities, drag to link child to parent"
+    bl_description = "Varlık seçmek için tıklayın, bağlamak için sürükleyin"
     bl_options = {"UNDO"}
 
     toggle: bpy.props.BoolProperty(
         name="Toggle",
-        description="Toggle selection instead of replacing it",
+        description="Seçimi değiştirmek yerine aç/kapat",
         default=False,
     )
 
@@ -367,7 +367,7 @@ class SOLLUMZ_OT_map_lod_overlay_interact(Operator):
 class SOLLUMZ_OT_map_lod_overlay_unlink(Operator):
     bl_idname = "sollumz.map_lod_overlay_unlink"
     bl_label = "Unlink Entity"
-    bl_description = "Unlink the selected entity from its parent"
+    bl_description = "Seçili varlığın üst nesnesiyle bağını kes"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -377,7 +377,7 @@ class SOLLUMZ_OT_map_lod_overlay_unlink(Operator):
             return False
         group = active_group(context)
         if group is not None and group.is_map_locked(entity.map_data_uuid):
-            cls.poll_message_set("Entity's container has an incomplete LOD hierarchy. Cannot unlink it!")
+            cls.poll_message_set("Varlığın konteyneri eksik LOD hiyerarşisine sahip. Bağı kesilemez!")
             return False
         return True
 

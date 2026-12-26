@@ -28,7 +28,7 @@ class CatalogDefinitionFile:
 
     def add_catalog(self, path: str) -> Catalog:
         if self.get_catalog(path) is not None:
-            raise ValueError(f"Catalog with path '{path}' already exists")
+            raise ValueError(f"'{path}' yoluna sahip katalog zaten mevcut")
 
         c = Catalog(uuid.uuid4(), path, path.replace("/", "-"))
         self.catalogs.append(c)

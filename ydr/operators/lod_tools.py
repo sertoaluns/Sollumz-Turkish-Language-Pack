@@ -26,31 +26,31 @@ from ...tools.meshhelper import get_mesh_tri_count
 class MaterialMergeSettingsMixin:
     texture_size: EnumProperty(
         name="Texture Size",
-        description="Resolution of the baked texture",
+        description="Fırınlanan dokunun çözünürlüğü",
         items=[
-            ("256", "256", "256x256 pixels"),
-            ("512", "512", "512x512 pixels"),
-            ("1024", "1024", "1024x1024 pixels"),
-            ("2048", "2048", "2048x2048 pixels"),
-            ("4096", "4096", "4096x4096 pixels"),
-            ("8192", "8192", "8192x8192 pixels"),
+            ("256", "256", "256x256 piksel"),
+            ("512", "512", "512x512 piksel"),
+            ("1024", "1024", "1024x1024 piksel"),
+            ("2048", "2048", "2048x2048 piksel"),
+            ("4096", "4096", "4096x4096 piksel"),
+            ("8192", "8192", "8192x8192 piksel"),
         ],
         default="1024",
     )
 
     bake_type: EnumProperty(
         name="Bake Type",
-        description="Type of texture to bake",
+        description="Fırınlanacak doku türü",
         items=[
-            ("DIFFUSE", "Diffuse", "Diffuse color only"),
-            ("NORMAL", "Normal", "Normal map"),
+            ("DIFFUSE", "Diffuse", "Yalnızca yayılım (diffuse) rengi"),
+            ("NORMAL", "Normal", "Normal Haritası"),
         ],
         default="DIFFUSE",
     )
 
     uv_margin: FloatProperty(
         name="UV Margin",
-        description="Margin between UV islands to reduce bleed from adjacent islands",
+        description="Komşu adalardan taşmayı azaltmak için UV adaları arasındaki boşluk",
         default=0.0,
         min=0.0,
         max=0.1,
@@ -58,7 +58,7 @@ class MaterialMergeSettingsMixin:
     )
 
     samples: IntProperty(
-        name="Samples", description="Number of render samples for baking", default=128, min=1, max=2048
+        name="Samples", description="Fırınlama için işleme örnek sayısı", default=128, min=1, max=2048
     )
 
 
@@ -136,10 +136,10 @@ class SOLLUMZ_OT_material_merge_bake(MaterialMergeSettingsMixin, Operator):
             obj.data.materials.clear()
             obj.data.materials.append(merged_mat)
 
-            self.report({"INFO"}, f"Successfully baked {len(original_nodes)} materials into '{merged_mat.name}'")
+            self.report({"INFO"}, f"{len(original_nodes)} malzeme '{merged_mat.name}' içine başarıyla fırınlandı")
 
         except Exception as e:
-            self.report({"ERROR"}, f"Baking failed: {str(e)}")
+            self.report({"ERROR"}, f"Fırınlama başarısız: {str(e)}")
             return {"CANCELLED"}
 
         finally:
@@ -261,25 +261,25 @@ class AutoLODSettingsMixin:
 
     ref_mesh_name: StringProperty(
         name="Reference Mesh",
-        description="The mesh to copy and decimate for each LOD level. Usually the highest quality LOD",
+        description="Her LOD seviyesi için kopyalanıp azaltılacak ağ. Genellikle en yüksek kaliteli LOD",
     )
 
     levels: lod_level_enum_flag_prop_factory()
 
     decimate_method: EnumProperty(
         name="Method",
-        description="Decimation method to use",
+        description="Kullanılacak azaltma yöntemi",
         items=[
-            ("COLLAPSE", "Collapse", "Edge collapse decimation - best general-purpose method"),
-            ("UNSUBDIV", "Un-Subdivide", "Reverse subdivision - best for meshes created via subdivision"),
-            ("DISSOLVE", "Planar", "Planar decimation - dissolves geometry on flat surfaces"),
+            ("COLLAPSE", "Collapse", "Kenar birleştirme azaltması - en iyi genel amaçlı yöntem"),
+            ("UNSUBDIV", "Un-Subdivide", "Ters alt bölme - alt bölme ile oluşturulan ağlar için en iyisi"),
+            ("DISSOLVE", "Planar", "Düzlemsel azaltma - düz yüzeylerdeki geometriyi eritir"),
         ],
         default="COLLAPSE",
     )
 
     decimate_step: FloatProperty(
         name="Decimate Step",
-        description="Uniform decimation step applied for each LOD level",
+        description="Her LOD seviyesi için uygulanan eşit azaltma adımı",
         min=0.0,
         max=0.99,
         default=0.6,
@@ -287,20 +287,20 @@ class AutoLODSettingsMixin:
 
     decimate_from_original: BoolProperty(
         name="Decimate from Original",
-        description="Always decimate from the reference mesh instead of cascading from the previous LOD",
+        description="Önceki LOD'dan kademeli gitmek yerine her zaman referans ağdan azalt",
         default=False,
     )
 
     use_per_lod_ratios: BoolProperty(
         name="Per-LOD Ratios",
-        description="Use individual settings for each LOD level instead of a uniform step",
+        description="Eşit adım yerine her LOD seviyesi için ayrı ayarlar kullan",
         default=False,
     )
 
     per_lod_ratio: FloatVectorProperty(
         size=len(LODLevel),
         name="Ratio",
-        description="Decimation ratio for this LOD level (1.0 = no reduction, 0.0 = maximum reduction)",
+        description="Bu LOD seviyesi için azaltma oranı (1.0 = azaltma yok, 0.0 = maksimum azaltma)",
         min=0.01,
         max=1.0,
         default=(0.90, 0.70, 0.50, 0.30, 0.15),
@@ -309,21 +309,21 @@ class AutoLODSettingsMixin:
     per_lod_use_target_tri_count: BoolVectorProperty(
         size=len(LODLevel),
         name="Use Target Tri Count",
-        description="Use a target triangle count instead of a ratio",
+        description="Oran yerine hedef üçgen sayısı kullan",
         default=(False,) * len(LODLevel),
     )
 
     per_lod_target_tri_count: IntVectorProperty(
         size=len(LODLevel),
         name="Target Tris",
-        description="Target number of triangles for this LOD level",
+        description="Bu LOD seviyesi için hedef üçgen sayısı",
         min=4,
         default=(1000,) * len(LODLevel),
     )
 
     planar_angle_limit: FloatProperty(
         name="Angle Limit",
-        description="Maximum angle between face normals for planar decimation",
+        description="Düzlemsel azaltma için yüz normalleri arasındaki maksimum açı",
         min=0.0,
         max=3.14159,
         default=0.087266,
@@ -331,18 +331,18 @@ class AutoLODSettingsMixin:
     )
 
     unsubdiv_iterations: IntProperty(
-        name="Iterations", description="Number of un-subdivide iterations", min=1, max=10, default=2
+        name="Iterations", description="Alt bölmeyi geri alma yineleme sayısı", min=1, max=10, default=2
     )
 
     auto_set_distances: BoolProperty(
         name="Auto-Set LOD Distances",
-        description="Automatically calculate and set LOD distances on the parent Drawable based on mesh size",
+        description="Ağ boyutuna göre üst Drawable üzerinde LOD mesafelerini otomatik hesapla ve ayarla",
         default=False,
     )
 
     auto_merge_materials: BoolProperty(
         name="Merge Materials",
-        description="Automatically bake and merge all materials into a single material for each generated LOD, using the Material Merge settings",
+        description="Malzeme Birleştirme ayarlarını kullanarak oluşturulan her LOD için tüm malzemeleri otomatik fırınlayıp tek malzemede birleştir",
         default=False,
     )
 
@@ -434,7 +434,7 @@ class AutoLODSettings(AutoLODSettingsMixin, PropertyGroup):
     ref_mesh: PointerProperty(
         type=bpy.types.Mesh,
         name="Reference Mesh",
-        description="The mesh to copy and decimate for each LOD level. Usually the highest quality LOD",
+        description="Her LOD seviyesi için kopyalanıp azaltılacak ağ. Genellikle en yüksek kaliteli LOD",
         update=_on_ref_mesh_update,
     )
 
@@ -455,8 +455,7 @@ class SOLLUMZ_OT_auto_lod(AutoLODSettingsMixin, Operator):
     bl_label = "Generate LODs"
     bl_options = {"REGISTER", "UNDO"}
     bl_description = (
-        "Generate drawable model LODs via decimation. Supports multiple methods, per-LOD ratios, "
-        "and automatic LOD distance calculation"
+        "Azaltma yoluyla drawable model LOD'ları oluştur. Birden fazla yöntem, LOD başına oran ve otomatik mesafe hesaplama destekler"
     )
 
     @classmethod
@@ -476,19 +475,19 @@ class SOLLUMZ_OT_auto_lod(AutoLODSettingsMixin, Operator):
 
         if not self.ref_mesh_name:
             self.report(
-                {"INFO"}, "No reference mesh specified! You must specify a mesh to use as the highest LOD level!"
+                {"INFO"}, "Referans ağ belirtilmedi! En yüksek LOD seviyesi olarak kullanılacak bir ağ belirtmelisiniz!"
             )
             return {"CANCELLED"}
 
         ref_mesh = bpy.data.meshes.get(self.ref_mesh_name, None)
         if ref_mesh is None:
-            self.report({"INFO"}, f"Reference mesh '{self.ref_mesh_name}' does not exist!")
+            self.report({"INFO"}, f"Referans ağ '{self.ref_mesh_name}' mevcut değil!")
             return {"CANCELLED"}
 
         lods = self._get_selected_lods_sorted()
 
         if not lods:
-            self.report({"INFO"}, "No LOD levels selected!")
+            self.report({"INFO"}, "LOD seviyesi seçilmedi!")
             return {"CANCELLED"}
 
         obj_lods: LODLevels = aobj.sz_lods
@@ -535,7 +534,7 @@ class SOLLUMZ_OT_auto_lod(AutoLODSettingsMixin, Operator):
 
         result = bpy.ops.sollumz.material_merge_bake(bake_type="DIFFUSE")
         if result == {"CANCELLED"}:
-            self.report({"WARNING"}, f"Material merge failed for {SOLLUMZ_UI_NAMES[lod_level]}")
+            self.report({"WARNING"}, f"{SOLLUMZ_UI_NAMES[lod_level]} için malzeme birleştirme başarısız oldu")
             return
 
         # Rename the baked image and material to be unique per LOD level,
@@ -573,7 +572,7 @@ class SOLLUMZ_OT_auto_lod(AutoLODSettingsMixin, Operator):
         try:
             bpy.ops.object.modifier_apply(modifier=mod.name)
         except RuntimeError as e:
-            self.report({"WARNING"}, f"Modifier apply failed for {SOLLUMZ_UI_NAMES[lod_level]}: {e}")
+            self.report({"WARNING"}, f"{SOLLUMZ_UI_NAMES[lod_level]} için değiştirici uygulanamadı: {e}")
             if mod.name in obj.modifiers:
                 obj.modifiers.remove(mod)
 
@@ -646,7 +645,7 @@ class SOLLUMZ_OT_auto_lod(AutoLODSettingsMixin, Operator):
                 stats.append(f"{SOLLUMZ_UI_NAMES[lod_level]}: {tri_count} tris, {len(mesh.vertices)} verts")
 
         if stats:
-            self.report({"INFO"}, "LODs generated - " + " | ".join(stats))
+            self.report({"INFO"}, "Oluşturulan LOD'lar - " + " | ".join(stats))
 
     def _get_lod_mesh_name(self, obj_name: str, lod_level: LODLevel):
         return f"{obj_name}.{SOLLUMZ_UI_NAMES[lod_level].lower()}"

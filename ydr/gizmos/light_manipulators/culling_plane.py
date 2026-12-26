@@ -29,7 +29,7 @@ class LightCullingPlaneTool(WorkSpaceTool):
 
     bl_idname = "sollumz.light_culling_planes"
     bl_label = "Edit Light Culling Planes"
-    bl_description = "Edit culling planes of light objects"
+    bl_description = "Işık nesnelerinin kırpma düzlemlerini düzenle"
     bl_icon = ICON_GEOM_TOOL
 
     def draw_settings(context, layout, tool):
@@ -73,7 +73,7 @@ class SOLLUMZ_OT_light_culling_plane_set_normal(Operator):
 
     @classmethod
     def description(cls, context: Context, properties) -> str:
-        return f"Sets the culling plane normal of the selected lights to {tuple(properties.normal)}"
+        return f"Seçili ışıkların kırpma düzlemi normalini {tuple(properties.normal)} olarak ayarlar"
 
     def execute(self, context: Context):
         for obj in context.selected_objects:
@@ -91,7 +91,7 @@ class SOLLUMZ_OT_light_culling_plane_set_normal(Operator):
 class SOLLUMZ_OT_light_culling_plane_flip(Operator):
     bl_idname = "sollumz.light_culling_plane_flip"
     bl_label = "Flip Culling Plane"
-    bl_description = "Flip the culling plane of the selected lights, changing on which side the light is visible"
+    bl_description = "Seçili ışıkların kırpma düzlemini çevirerek ışığın hangi taraftan görüneceğini değiştir"
     bl_options = {"UNDO"}
 
     def execute(self, context: Context):

@@ -17,14 +17,14 @@ from ...utils import get_selected_tcm, get_selected_tcms_collection
 class SOLLUMZ_OT_save_mlo_timecycle_modifier_preset(PresetSaveOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.save_mlo_timecycle_modifier_preset"
     bl_label = "Save Timecycle Modifier Preset"
-    bl_description = "Save current timecycle modifier properties as a named preset"
+    bl_description = "Mevcut zaman döngüsü değiştirici özelliklerini adlandırılmış ön ayar olarak kaydet"
     category = TIMECYCLE_MODIFIER_PRESET_CATEGORY
     get_target = get_selected_tcm
 
     @classmethod
     def poll(cls, context):
         if get_selected_tcm(context) is None:
-            cls.poll_message_set("Select a timecycle modifier.")
+            cls.poll_message_set("Bir zaman döngüsü değiştirici seçin.")
             return False
         return True
 
@@ -32,7 +32,7 @@ class SOLLUMZ_OT_save_mlo_timecycle_modifier_preset(PresetSaveOperatorBase, bpy.
 class SOLLUMZ_OT_load_mlo_timecycle_modifier_preset(PresetLoadOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.load_mlo_timecycle_modifier_preset"
     bl_label = "Apply Timecycle Modifier Preset"
-    bl_description = "Apply a saved timecycle modifier preset"
+    bl_description = "Kayıtlı zaman döngüsü ön ayarını uygula"
     category = TIMECYCLE_MODIFIER_PRESET_CATEGORY
     get_target = get_selected_tcm
     get_targets = make_get_targets_from_collection(get_selected_tcms_collection)
@@ -40,7 +40,7 @@ class SOLLUMZ_OT_load_mlo_timecycle_modifier_preset(PresetLoadOperatorBase, bpy.
     @classmethod
     def poll(cls, context):
         if get_selected_tcm(context) is None:
-            cls.poll_message_set("Select a timecycle modifier.")
+            cls.poll_message_set("Bir zaman döngüsü değiştirici seçin.")
             return False
         return True
 
@@ -48,7 +48,7 @@ class SOLLUMZ_OT_load_mlo_timecycle_modifier_preset(PresetLoadOperatorBase, bpy.
 class SOLLUMZ_OT_delete_mlo_timecycle_modifier_preset(PresetDeleteOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.delete_mlo_timecycle_modifier_preset"
     bl_label = "Delete Timecycle Modifier Preset"
-    bl_description = "Remove a saved timecycle modifier preset"
+    bl_description = "Kayıtlı zaman döngüsü ön ayarını kaldır"
     category = TIMECYCLE_MODIFIER_PRESET_CATEGORY
 
 

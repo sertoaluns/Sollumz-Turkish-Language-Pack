@@ -54,11 +54,11 @@ class SOLLUMZ_OT_CREATE_BONES_AT_OBJECTS(bpy.types.Operator):
         # parent_bone: bpy.types.Bone | None = context.scene.create_bones_parent_bone
 
         if not selected:
-            self.report({"INFO"}, "No objects selected!")
+            self.report({"INFO"}, "Hiçbir nesne seçilmedi!")
             return {"CANCELLED"}
 
         if armature_obj.type != "ARMATURE":
-            self.report({"INFO"}, f"{armature_obj.name} is not an armature!")
+            self.report({"INFO"}, f"{armature_obj.name} bir iskelet (armature) değil!")
             return {"CANCELLED"}
 
         armature: bpy.types.Armature = armature_obj.data
@@ -158,7 +158,7 @@ class SOLLUMZ_OT_COPY_FRAG_BONE_PHYSICS(bpy.types.Operator):
             num_dst_bones += 1
 
         self.report({'INFO'},
-                    f"Physics properties of '{src_pose_bone.name}' copied to {num_dst_bones} bones successfully")
+                    f"'{src_pose_bone.name}' fizik özellikleri {num_dst_bones} kemiğe başarıyla kopyalandı")
         return {'FINISHED'}
 
 
@@ -167,14 +167,12 @@ class SOLLUMZ_OT_SET_LIGHT_ID(bpy.types.Operator):
     bl_label = "Set Light ID"
     bl_options = {"UNDO"}
     bl_description = (
-        "Set the vehicle light ID of the selected vertices (must be in edit mode).\n\n"
-        "This determines which action causes the emissive shader to activate, and is stored in the alpha channel of "
-        "the vertex colors"
+        "Seçili köşelerin araç ışık kimliğini ayarla (Düzenleme Modu gerekir).\n\nHangi eylemin yayıcı shader'ı etkinleştireceğini belirler ve köşe renklerinin alfa kanalında saklanır"
     )
 
     @classmethod
     def poll(cls, context):
-        cls.poll_message_set("Must be in Edit Mode > Face Selection")
+        cls.poll_message_set("Düzenleme Modu > Yüz Seçimi modunda olmalısınız")
 
         selected_mesh_objs = [obj for obj in context.selected_objects if obj.type == "MESH"]
 
@@ -200,7 +198,7 @@ class SOLLUMZ_OT_SET_LIGHT_ID(bpy.types.Operator):
             try:
                 if not bm.loops.layers.color:
                     self.report(
-                        {"INFO"}, f"'{obj.name}' has no 'Face Corner > Byte Color' color attribute layers! Skipping...")
+                        {"INFO"}, f"'{obj.name}' nesnesinde 'Yüz Köşesi > Bayt Rengi' öznitelik katmanı yok! Atlanıyor...")
                     continue
 
                 color_layer = bm.loops.layers.color[0]
@@ -225,7 +223,7 @@ class SOLLUMZ_OT_SELECT_LIGHT_ID(bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
-        cls.poll_message_set("Must be in Edit Mode > Face Selection")
+        cls.poll_message_set("Düzenleme Modu > Yüz Seçimi modunda olmalısınız")
 
         selected_mesh_objs = [obj for obj in context.selected_objects if obj.type == "MESH"]
 
@@ -304,7 +302,7 @@ class SOLLUMZ_OT_GENERATE_WHEEL_INSTANCES(bpy.types.Operator):
             (obj for obj in hierarchy.get_children(frag_obj) if obj.sollum_type == SollumType.DRAWABLE), None
         )
         if drawable_obj is None:
-            self.report({"WARNING"}, "This fragment object is missing the drawable object!")
+            self.report({"WARNING"}, "Bu Fragment nesnesinde drawable nesnesi eksik!")
             return {"CANCELLED"}
 
         wheel_bones_front = {
@@ -328,7 +326,7 @@ class SOLLUMZ_OT_GENERATE_WHEEL_INSTANCES(bpy.types.Operator):
                 wheel_rear_obj = model_obj
 
         if wheel_front_obj is None and wheel_rear_obj is None:
-            self.report({"WARNING"}, "No wheel meshes found in this fragment object!")
+            self.report({"WARNING"}, "Bu Fragment nesnesinde tekerlek ağı bulunamadı!")
             return {"CANCELLED"}
 
         if wheel_front_obj is None:
@@ -378,12 +376,12 @@ class SOLLUMZ_OT_CALCULATE_MASS(bpy.types.Operator):
         for obj in context.selected_objects:
             if obj.sollum_type in BOUND_POLYGON_TYPES:
                 self.report(
-                    {"INFO"}, f"{obj.name} is a Bound Polygon! Select the Bound Geometry BVH instead! Skipping...")
+                    {"INFO"}, f"{obj.name} bir Sınır Çokgeni! Bunun yerine Sınır Geometri BVH seçin! Atlanıyor...")
                 continue
 
             if obj.sollum_type not in BOUND_TYPES or obj.sollum_type == SollumType.BOUND_COMPOSITE:
                 self.report(
-                    {"INFO"}, f"{obj.name} not a Sollumz bound type! Skipping...")
+                    {"INFO"}, f"{obj.name} bir Sollumz sınır türü değil! Atlanıyor...")
                 continue
 
             if obj.sollum_type == SollumType.BOUND_GEOMETRYBVH:
@@ -395,14 +393,14 @@ class SOLLUMZ_OT_CALCULATE_MASS(bpy.types.Operator):
 
             if mat is None:
                 self.report(
-                    {"INFO"}, f"{obj.name} has no collision materials! Skipping...")
+                    {"INFO"}, f"{obj.name} nesnesinde çarpışma malzemesi yok! Atlanıyor...")
                 continue
 
             mass = self.calculate_mass(obj, mat)
 
             obj.child_properties.mass = mass
 
-        self.report({"INFO"}, "Mass successfully calculated.")
+        self.report({"INFO"}, "Kütle başarıyla hesaplandı.")
 
         return {"FINISHED"}
 
@@ -440,13 +438,13 @@ class SOLLUMZ_OT_vehicle_preview_generated_windows(bpy.types.Operator):
     bl_idname = "sollumz.vehicle_preview_generated_windows"
     bl_label = "Preview Vehicle Windows"
     bl_action = "Preview Vehicle Windows"
-    bl_description = "Preview the automatically generated window shattermaps for this vehicle"
+    bl_description = "Bu araç için otomatik oluşturulan cam kırılma haritalarını önizle"
 
     @classmethod
     def poll(cls, context):
         if not IS_SZIO_NATIVE_AVAILABLE:
             cls.poll_message_set(
-                "PyMateria is not available. Cannot automatically generate vehicle window shattermaps."
+                "PyMateria kullanılamıyor. Araç camı kırılma haritaları otomatik oluşturulamaz."
             )
             return False
 
@@ -477,7 +475,7 @@ class SOLLUMZ_OT_vehicle_preview_generated_windows(bpy.types.Operator):
             context.window_manager.modal_handler_add(self)
             return {"RUNNING_MODAL"}
         else:
-            self.report({"WARNING"}, "View3D not found, cannot run operator")
+            self.report({"WARNING"}, "View3D bulunamadı, operatör çalıştırılamıyor")
             return {"CANCELLED"}
 
     def _generate_vehicle_windows(
@@ -494,12 +492,12 @@ class SOLLUMZ_OT_vehicle_preview_generated_windows(bpy.types.Operator):
             frag_bundle = export_yft(frag_obj)
 
         if not frag_bundle:
-            self.report({"WARNING"}, "Found errors on fragment. Check Info Log for details.")
+            self.report({"WARNING"}, "Fragment üzerinde hatalar bulundu. Ayrıntılar için Bilgi Günlüğü'ne bakın.")
             return {"CANCELLED"}
 
         frag = frag_bundle.main_asset
         vw: list[FragVehicleWindow] = frag.vehicle_windows
-        self.report({"INFO"}, f"Generated {len(vw)} windows!")
+        self.report({"INFO"}, f"{len(vw)} cam oluşturuldu!")
 
         vw_bone_names = []
         vw_textures = []

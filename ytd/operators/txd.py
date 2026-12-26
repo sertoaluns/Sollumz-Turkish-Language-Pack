@@ -93,7 +93,7 @@ class SOLLUMZ_OT_txd_add_textures_from_dds(Operator, ImportHelper):
         txd = get_selected_txd(context)
 
         if not self.directory or len(self.files) == 0 or self.files[0].name == "":
-            self.report({"ERROR"}, "No DDS file selected.")
+            self.report({"ERROR"}, "Hiçbir DDS dosyası seçilmedi.")
             return {"CANCELLED"}
 
         directory = Path(bpy.path.abspath(self.directory))
@@ -101,7 +101,7 @@ class SOLLUMZ_OT_txd_add_textures_from_dds(Operator, ImportHelper):
         for f in sorted(self.files, key=lambda f: f.name):
             filepath = directory / f.name
             if not filepath.is_file():
-                logger.warning(f"DDS file does not exist: {filepath}")
+                logger.warning(f"DDS dosyası mevcut değil: {filepath}")
                 continue
 
             img = bpy.data.images.load(str(filepath), check_existing=True)
@@ -110,7 +110,7 @@ class SOLLUMZ_OT_txd_add_textures_from_dds(Operator, ImportHelper):
             txd.new_texture(img)
             added += 1
 
-        self.report({"INFO"}, f"Added {added} texture(s) to '{txd.name}'.")
+        self.report({"INFO"}, f"'{txd.name}' sözlüğüne {added} doku eklendi.")
         return {"FINISHED"}
 
 
@@ -232,7 +232,7 @@ class SOLLUMZ_OT_txd_find_missing(Operator):
             try:
                 image.user_remap(new_image)
             except Exception as e:
-                logger.warning(f"Failed to update texture '{image.name}': {e}")
+                logger.warning(f"'{image.name}' dokusu güncellenemedi: {e}")
                 continue
 
             replaced.append(image)
@@ -243,7 +243,7 @@ class SOLLUMZ_OT_txd_find_missing(Operator):
         if unused:
             bpy.data.batch_remove(unused)
 
-        self.report({"INFO"}, f"Found {len(replaced)} missing texture(s).")
+        self.report({"INFO"}, f"{len(replaced)} eksik doku bulundu.")
         return {"FINISHED"}
 
     def _has_missing_file(self, image: bpy.types.Image) -> bool:

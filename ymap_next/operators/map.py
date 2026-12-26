@@ -49,7 +49,7 @@ def _parents_locked_map_entities(group, entity_uuids: set[bytes]) -> bool:
 class SOLLUMZ_OT_maps_new_group(Operator):
     bl_idname = "sollumz.maps_new_group"
     bl_label = "Create Map Group"
-    bl_description = "Create a map group"
+    bl_description = "Harita grubu oluştur"
     bl_options = {"REGISTER", "UNDO"}
 
     name: StringProperty(name="Name")
@@ -71,7 +71,7 @@ class SOLLUMZ_OT_maps_new_group(Operator):
 class SOLLUMZ_OT_maps_delete_group(Operator):
     bl_idname = "sollumz.maps_delete_group"
     bl_label = "Delete Map Group"
-    bl_description = "Delete selected map group(s)"
+    bl_description = "Seçili harita grubunu/gruplarını sil"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -108,7 +108,7 @@ class SOLLUMZ_OT_maps_delete_group(Operator):
 class SOLLUMZ_OT_map_group_new_map_data(Operator):
     bl_idname = "sollumz.map_group_new_map_data"
     bl_label = "Create Map Data"
-    bl_description = "Create a map data container in the active map group"
+    bl_description = "Aktif harita grubunda harita verisi konteyneri oluştur"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -137,7 +137,7 @@ class SOLLUMZ_OT_map_group_new_map_data(Operator):
 class SOLLUMZ_OT_map_group_delete_map_data(Operator):
     bl_idname = "sollumz.map_group_delete_map_data"
     bl_label = "Delete Map Data"
-    bl_description = "Delete the selected map data container"
+    bl_description = "Seçili harita verisi konteynerini sil"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -146,7 +146,7 @@ class SOLLUMZ_OT_map_group_delete_map_data(Operator):
         if md is None:
             return False
         if md.incomplete_lod_hierarchy_lock:
-            cls.poll_message_set("Container's LOD hierarchy is incomplete. Cannot delete it!")
+            cls.poll_message_set("Konteynerin LOD hiyerarşisi eksik. Silinemez!")
             return False
         return True
 
@@ -157,7 +157,7 @@ class SOLLUMZ_OT_map_group_delete_map_data(Operator):
 
         # The multiselection may include locked containers beyond the active one checked in poll
         if any(md.incomplete_lod_hierarchy_lock for md in group.maps.iter_selected_items()):
-            self.report({"ERROR"}, "A selected container has an incomplete LOD hierarchy. Cannot delete it!")
+            self.report({"ERROR"}, "Seçili bir konteyner eksik LOD hiyerarşisine sahip. Silinemez!")
             return {"CANCELLED"}
 
         # Deleting these containers unassigns their entities; entities in locked containers must
@@ -166,8 +166,7 @@ class SOLLUMZ_OT_map_group_delete_map_data(Operator):
         if _parents_locked_map_entities(group, deleted_entity_uuids):
             self.report(
                 {"ERROR"},
-                "Entities in a container with an incomplete LOD hierarchy have their LOD parent in the "
-                "selected container(s). Cannot delete them!",
+                "Eksik LOD hiyerarşisine sahip bir konteynerdeki varlıkların LOD üst nesnesi seçili konteyner(ler)de. Silinemezler!",
             )
             return {"CANCELLED"}
 
@@ -211,9 +210,7 @@ class SOLLUMZ_OT_map_data_unlock_lod_hierarchy(Operator):
     bl_idname = "sollumz.map_data_unlock_lod_hierarchy"
     bl_label = "Unlock Incomplete LOD Hierarchy"
     bl_description = (
-        "Unlock the selected container(s) so their entities can be edited again.\n\nThis can cause data loss. LOD "
-        "hierarchy values are recomputed on export: entities whose LOD parent is in a YMAP file that was not imported"
-        "become orphans.\n\nOnly unlock if the related YMAP files are no longer needed"
+        "Seçili konteyner(ler)in kilidini açarak varlıklarının yeniden düzenlenmesini sağlar.\n\nBu veri kaybına yol açabilir. İçe aktarılmamış bir YMAP dosyasındaki LOD üst nesnelerine bağlı varlıklar yetim kalır.\n\nYalnızca ilgili YMAP dosyaları artık gerekmiyorsa kilidi açın"
     )
     bl_options = {"UNDO"}
 
@@ -238,7 +235,7 @@ class SOLLUMZ_OT_map_data_unlock_lod_hierarchy(Operator):
 class SOLLUMZ_OT_map_group_new_entity(Operator):
     bl_idname = "sollumz.map_group_new_entity"
     bl_label = "Create Map Entity"
-    bl_description = "Create a map entity in the active map group"
+    bl_description = "Aktif harita grubunda harita varlığı oluştur"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -255,7 +252,7 @@ class SOLLUMZ_OT_map_group_new_entity(Operator):
 class SOLLUMZ_OT_map_group_delete_entity(Operator):
     bl_idname = "sollumz.map_group_delete_entity"
     bl_label = "Delete Map Entity"
-    bl_description = "Delete selected map entity(s)"
+    bl_description = "Seçili harita varlıklarını sil"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -266,7 +263,7 @@ class SOLLUMZ_OT_map_group_delete_entity(Operator):
 
         entity = group.entities.active_item
         if entity is not None and group.is_map_locked(entity.map_data_uuid):
-            cls.poll_message_set("Entity's container has an incomplete LOD hierarchy. Cannot delete it!")
+            cls.poll_message_set("Varlığın konteyneri eksik LOD hiyerarşisine sahip. Silinemez!")
             return False
 
         return True
@@ -276,15 +273,14 @@ class SOLLUMZ_OT_map_group_delete_entity(Operator):
 
         selected = list(group.entities.iter_selected_items())
         if any(group.is_map_locked(e.map_data_uuid) for e in selected):
-            self.report({"ERROR"}, "A selected entity's container has an incomplete LOD hierarchy. Cannot delete it!")
+            self.report({"ERROR"}, "Seçili bir varlığın konteyneri eksik LOD hiyerarşisine sahip. Silinemez!")
             return {"CANCELLED"}
 
         # Entities in locked containers must not be left with dangling LOD parent links
         if _parents_locked_map_entities(group, {e.uuid for e in selected}):
             self.report(
                 {"ERROR"},
-                "Entities in a container with an incomplete LOD hierarchy have their LOD parent in the "
-                "selection. Cannot delete it!",
+                "Eksik LOD hiyerarşisine sahip bir konteynerdeki varlıkların LOD üst nesnesi seçimde. Silinemez!",
             )
             return {"CANCELLED"}
 
@@ -298,7 +294,7 @@ class SOLLUMZ_OT_map_group_delete_entity(Operator):
 class SOLLUMZ_OT_map_group_new_cargen(Operator):
     bl_idname = "sollumz.map_group_new_cargen"
     bl_label = "Create Map Car Generator"
-    bl_description = "Create a car generator in the active map group"
+    bl_description = "Aktif harita grubunda araç oluşturucu oluştur"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -315,7 +311,7 @@ class SOLLUMZ_OT_map_group_new_cargen(Operator):
 class SOLLUMZ_OT_map_group_delete_cargen(Operator):
     bl_idname = "sollumz.map_group_delete_cargen"
     bl_label = "Delete Map Car Generator"
-    bl_description = "Delete selected car generator(s)"
+    bl_description = "Seçili araç oluşturucu(ları) sil"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -333,7 +329,7 @@ class SOLLUMZ_OT_map_group_delete_cargen(Operator):
 class SOLLUMZ_OT_map_group_new_tcm(Operator):
     bl_idname = "sollumz.map_group_new_tcm"
     bl_label = "Create Map Timecycle Modifier"
-    bl_description = "Create a timecycle modifier in the active map group"
+    bl_description = "Aktif harita grubunda zaman döngüsü değiştirici oluştur"
     bl_options = {"REGISTER", "UNDO"}
 
     location: FloatVectorProperty(name="Location", default=(0.0, 0.0, 0.0), size=3, subtype="XYZ")
@@ -359,7 +355,7 @@ class SOLLUMZ_OT_map_group_new_tcm(Operator):
 class SOLLUMZ_OT_map_group_delete_tcm(Operator):
     bl_idname = "sollumz.map_group_delete_tcm"
     bl_label = "Delete Map Timecycle Modifier"
-    bl_description = "Delete selected timecycle modifier(s)"
+    bl_description = "Seçili zaman döngüsü değiştiricilerini sil"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -376,7 +372,7 @@ class SOLLUMZ_OT_map_group_delete_tcm(Operator):
 class SOLLUMZ_OT_map_group_new_grass_batch(Operator):
     bl_idname = "sollumz.map_group_new_grass_batch"
     bl_label = "Create Map Grass Batch"
-    bl_description = "Create a grass batch in the active map group"
+    bl_description = "Aktif harita grubunda çim kümesi oluştur"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -393,7 +389,7 @@ class SOLLUMZ_OT_map_group_new_grass_batch(Operator):
 class SOLLUMZ_OT_map_group_delete_grass_batch(Operator):
     bl_idname = "sollumz.map_group_delete_grass_batch"
     bl_label = "Delete Map Grass Batch"
-    bl_description = "Delete selected grass batch(es)"
+    bl_description = "Seçili çim kümesini/kümelerini sil"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -411,7 +407,7 @@ class SOLLUMZ_OT_map_group_delete_grass_batch(Operator):
 class SOLLUMZ_OT_map_group_new_grass_template(Operator):
     bl_idname = "sollumz.map_group_new_grass_template"
     bl_label = "Create Map Grass Template"
-    bl_description = "Create a grass template in the active grass batch"
+    bl_description = "Aktif çim kümesinde çim şablonu oluştur"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -428,7 +424,7 @@ class SOLLUMZ_OT_map_group_new_grass_template(Operator):
 class SOLLUMZ_OT_map_group_delete_grass_template(Operator):
     bl_idname = "sollumz.map_group_delete_grass_template"
     bl_label = "Delete Map Grass Template"
-    bl_description = "Delete selected grass template(s)"
+    bl_description = "Seçili çim şablonu/şablonlarını sil"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -444,7 +440,7 @@ class SOLLUMZ_OT_map_group_delete_grass_template(Operator):
 class SOLLUMZ_OT_map_group_new_occluder(Operator):
     bl_idname = "sollumz.map_group_new_occluder"
     bl_label = "Create Map Occluder"
-    bl_description = "Create an occluder in the active map group"
+    bl_description = "Aktif harita grubunda kapatıcı oluştur"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -461,7 +457,7 @@ class SOLLUMZ_OT_map_group_new_occluder(Operator):
 class SOLLUMZ_OT_map_group_delete_occluder(Operator):
     bl_idname = "sollumz.map_group_delete_occluder"
     bl_label = "Delete Map Occluder"
-    bl_description = "Delete selected occluder(s)"
+    bl_description = "Seçili kapatıcı(ları) sil"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -479,7 +475,7 @@ class SOLLUMZ_OT_map_group_delete_occluder(Operator):
 class SOLLUMZ_OT_map_occluder_remove_extra_linked_object(Operator):
     bl_idname = "sollumz.map_occluder_remove_extra_linked_object"
     bl_label = "Remove Linked Object"
-    bl_description = "Remove this extra linked object"
+    bl_description = "Bu ek bağlı nesneyi kaldır"
     bl_options = {"UNDO"}
 
     index: IntProperty(name="Index", min=0, options={"HIDDEN"})
@@ -502,7 +498,7 @@ class SOLLUMZ_OT_map_occluder_remove_extra_linked_object(Operator):
 class SOLLUMZ_OT_map_group_new_lod_lights(Operator):
     bl_idname = "sollumz.map_group_new_lod_lights"
     bl_label = "Create Map LOD Lights"
-    bl_description = "Create LOD lights in the active map group"
+    bl_description = "Aktif harita grubunda LOD ışıkları oluştur"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -519,7 +515,7 @@ class SOLLUMZ_OT_map_group_new_lod_lights(Operator):
 class SOLLUMZ_OT_map_group_delete_lod_lights(Operator):
     bl_idname = "sollumz.map_group_delete_lod_lights"
     bl_label = "Delete Map LOD Lights"
-    bl_description = "Delete selected LOD lights(s)"
+    bl_description = "Seçili LOD ışıklarını sil"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -537,7 +533,7 @@ class SOLLUMZ_OT_map_group_delete_lod_lights(Operator):
 class SOLLUMZ_OT_map_generate_partitions(Operator):
     bl_idname = "sollumz.map_generate_partitions"
     bl_label = "Generate Partitions"
-    bl_description = "Generate or regenerate auto-partitioned leaf map datas for the selected map"
+    bl_description = "Seçili harita için otomatik bölümlenmiş yaprak harita verilerini oluştur veya yenile"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -546,7 +542,7 @@ class SOLLUMZ_OT_map_generate_partitions(Operator):
         if md is None or md.partition_mode != MapPartitionMode.AUTO.name:
             return False
         if md.incomplete_lod_hierarchy_lock:
-            cls.poll_message_set("Container's LOD hierarchy is incomplete. Partitioning is disabled!")
+            cls.poll_message_set("Konteynerin LOD hiyerarşisi eksik. Bölümleme devre dışı bırakıldı!")
             return False
         return True
 
@@ -564,7 +560,7 @@ class SOLLUMZ_OT_map_generate_partitions(Operator):
 class SOLLUMZ_OT_map_collapse_to_auto(Operator):
     bl_idname = "sollumz.map_collapse_to_auto"
     bl_label = "Collapse to Auto"
-    bl_description = "Merge items from leaf children back into this map data and switch to auto-partition mode"
+    bl_description = "Yaprak alt öğelerdeki öğeleri bu harita verisine geri birleştir ve otomatik bölümleme moduna geç"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -573,7 +569,7 @@ class SOLLUMZ_OT_map_collapse_to_auto(Operator):
         if md is None or md.partition_mode != MapPartitionMode.NONE.name:
             return False
         if md.incomplete_lod_hierarchy_lock:
-            cls.poll_message_set("Container's LOD hierarchy is incomplete. Partitioning is disabled!")
+            cls.poll_message_set("Konteynerin LOD hiyerarşisi eksik. Bölümleme devre dışı bırakıldı!")
             return False
         group = active_group(context)
         if group is not None:
@@ -583,7 +579,7 @@ class SOLLUMZ_OT_map_collapse_to_auto(Operator):
             md_uuid = md.uuid
             for m in group.maps:
                 if m.parent_uuid == md_uuid and m.uuid not in parent_uuids and m.incomplete_lod_hierarchy_lock:
-                    cls.poll_message_set(f"Container '{m.name}' has an incomplete LOD hierarchy. Cannot collapse it!")
+                    cls.poll_message_set(f"Konteyner '{m.name}' eksik LOD hiyerarşisine sahip. Birleştirilemez!")
                     return False
         return True
 
@@ -599,7 +595,7 @@ class SOLLUMZ_OT_map_collapse_to_auto(Operator):
 class SOLLUMZ_OT_map_convert_to_manual(Operator):
     bl_idname = "sollumz.map_convert_to_manual"
     bl_label = "Convert to Manual"
-    bl_description = "Switch to manual mode. Auto-generated leaves become regular map datas"
+    bl_description = "Manuel moda geç. Otomatik oluşturulan yapraklar normal harita verisi olur"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -608,7 +604,7 @@ class SOLLUMZ_OT_map_convert_to_manual(Operator):
         if md is None or md.partition_mode != MapPartitionMode.AUTO.name:
             return False
         if md.incomplete_lod_hierarchy_lock:
-            cls.poll_message_set("Container's LOD hierarchy is incomplete. Partitioning is disabled!")
+            cls.poll_message_set("Konteynerin LOD hiyerarşisi eksik. Bölümleme devre dışı bırakıldı!")
             return False
         return True
 
@@ -625,7 +621,7 @@ class SOLLUMZ_OT_map_convert_to_manual(Operator):
 class SOLLUMZ_OT_map_auto_assign_unassigned(Operator):
     bl_idname = "sollumz.map_auto_assign_unassigned"
     bl_label = "Auto-Assign Unassigned Items"
-    bl_description = "Assign items without a map data to the nearest existing leaf map data by spatial proximity"
+    bl_description = "Harita verisi olmayan öğeleri konumsal yakınlığa göre en yakın yaprak harita verisine ata"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -646,7 +642,7 @@ class SOLLUMZ_OT_map_auto_assign_unassigned(Operator):
 class SOLLUMZ_OT_map_calculate_extents(Operator):
     bl_idname = "sollumz.map_calculate_extents"
     bl_label = "Calculate Extents"
-    bl_description = "Recalculate entities and streaming extents of the selected container(s) from their assigned items"
+    bl_description = "Seçili konteyner(ler)in atanmış öğelerinden varlık ve akış sınırlarını yeniden hesapla"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -660,14 +656,14 @@ class SOLLUMZ_OT_map_calculate_extents(Operator):
         map_uuids = [md.uuid for md in group.maps.iter_selected_items()]
         num_updated = update_maps_extents(group, map_uuids)
         if num_updated == 0:
-            self.report({"WARNING"}, "Selected container(s) have no assigned items. Extents unchanged")
+            self.report({"WARNING"}, "Seçili konteyner(ler)e atanmış öğe yok. Sınırlar değiştirilmedi")
         return {"FINISHED"}
 
 
 class SOLLUMZ_OT_map_add_obj_as_entity(Operator):
     bl_idname = "sollumz.map_add_obj_as_entity"
     bl_label = "Add Object(s) as Entity"
-    bl_description = "Create Map Entities from selected objects (auto-sets linked object)"
+    bl_description = "Seçili nesnelerden Harita Varlıkları oluştur (bağlı nesneyi otomatik ayarlar)"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -686,7 +682,7 @@ class SOLLUMZ_OT_map_add_obj_as_entity(Operator):
             if existing_entity is not None:
                 self.report(
                     {"INFO"},
-                    f"Object '{obj.name}' already linked to entity '{existing_entity.archetype_name}'! Skipping...",
+                    f"'{obj.name}' nesnesi zaten '{existing_entity.archetype_name}' varlığına bağlı! Atlanıyor...",
                 )
                 continue
 
@@ -728,7 +724,7 @@ class SOLLUMZ_OT_map_add_obj_as_entity(Operator):
 class SOLLUMZ_OT_map_mlo_instance_calc_num_exit_portals(Operator):
     bl_idname = "sollumz.map_mlo_instance_calc_num_exit_portals"
     bl_label = "Calculate Number of Exit Portals"
-    bl_description = "Calculate the number of exit portals of this MLO instance"
+    bl_description = "Bu MLO örneğinin çıkış portalı sayısını hesapla"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -757,7 +753,7 @@ class SOLLUMZ_OT_map_mlo_instance_calc_num_exit_portals(Operator):
 class SOLLUMZ_OT_map_highlight_map_data_entities(Operator):
     bl_idname = "sollumz.map_highlight_map_data_entities"
     bl_label = "Highlight Entities"
-    bl_description = "Temporarily highlight all entities belonging to the selected container in the viewport"
+    bl_description = "Seçili konteynere ait tüm varlıkları görünüm alanında geçici olarak vurgula"
 
     @classmethod
     def poll(cls, context):
@@ -769,7 +765,7 @@ class SOLLUMZ_OT_map_highlight_map_data_entities(Operator):
         group = active_group(context)
         md = active_map(context)
         if md is None or _handler is None:
-            self.report({"WARNING"}, "No map data selected")
+            self.report({"WARNING"}, "Harita verisi seçilmedi")
             return {"CANCELLED"}
 
         md_uuid = md.uuid
@@ -781,7 +777,7 @@ class SOLLUMZ_OT_map_highlight_map_data_entities(Operator):
                 positions.append(pos)
 
         if not positions:
-            self.report({"INFO"}, "No entities found for this container")
+            self.report({"INFO"}, "Bu konteyner için varlık bulunamadı")
             return {"CANCELLED"}
 
         _handler.start_flash(positions)
@@ -791,7 +787,7 @@ class SOLLUMZ_OT_map_highlight_map_data_entities(Operator):
 class SOLLUMZ_OT_map_go_to_entity(Operator):
     bl_idname = "sollumz.map_go_to_entity"
     bl_label = "Go To Entity"
-    bl_description = "Go to the active entity and select the linked objects of all selected entities"
+    bl_description = "Aktif varlığa git ve tüm seçili varlıkların bağlı nesnelerini seç"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -826,8 +822,8 @@ class SOLLUMZ_OT_map_go_to_entity(Operator):
 
 MapEntityLodCategoryEnumFlagItems = (("ORPHAN_HD", "Orphan HD", "", 1),) + MapLodLevelEnumFlagItems
 MapEntityVisibilityScopeEnumItems = (
-    ("ACTIVE", "Active Map Group", "Only affect entities of the active map group"),
-    ("ALL", "All Map Groups", "Affect entities of all map groups"),
+    ("ACTIVE", "Active Map Group", "Yalnızca aktif harita grubundaki varlıkları etkile"),
+    ("ALL", "All Map Groups", "Tüm harita gruplarındaki varlıkları etkile"),
 )
 
 
@@ -866,19 +862,19 @@ def _apply_entities_visibility(context, groups, lod_categories: set[str], hide: 
 class SOLLUMZ_OT_map_hide_entities(Operator):
     bl_idname = "sollumz.map_hide_entities"
     bl_label = "Hide Entities"
-    bl_description = "Hide the linked objects of map entities of the selected LOD levels"
+    bl_description = "Seçili LOD seviyelerindeki harita varlıklarının bağlı nesnelerini gizle"
     bl_options = {"REGISTER", "UNDO"}
 
     lod_levels: EnumProperty(
         name="LOD Levels",
-        description="Only hide entities of the selected LOD levels",
+        description="Yalnızca seçili LOD seviyelerindeki varlıkları gizle",
         items=MapEntityLodCategoryEnumFlagItems,
         options={"ENUM_FLAG"},
         default={item[0] for item in MapEntityLodCategoryEnumFlagItems},  # all levels
     )
     scope: EnumProperty(
         name="Scope",
-        description="Map groups whose entities are affected",
+        description="Varlıkları etkilenecek harita grupları",
         items=MapEntityVisibilityScopeEnumItems,
         default="ACTIVE",
     )
@@ -901,32 +897,32 @@ class SOLLUMZ_OT_map_hide_entities(Operator):
     def execute(self, context):
         selected = set(self.lod_levels)
         if not self.options.is_repeat and not selected:
-            self.report({"WARNING"}, "No LOD levels selected")
+            self.report({"WARNING"}, "LOD seviyesi seçilmedi")
             return {"CANCELLED"}
 
         groups = list(get_maps(context).groups) if self.scope == "ALL" else [active_group(context)]
         num_hidden = _apply_entities_visibility(context, groups, selected, hide=True)
 
-        self.report({"INFO"} if num_hidden else {"WARNING"}, f"Hid {num_hidden} entity object(s)")
+        self.report({"INFO"} if num_hidden else {"WARNING"}, f"{num_hidden} varlık nesnesi gizlendi")
         return {"FINISHED"}
 
 
 class SOLLUMZ_OT_map_show_entities(Operator):
     bl_idname = "sollumz.map_show_entities"
     bl_label = "Show Entities"
-    bl_description = "Show the linked objects of map entities of the selected LOD levels"
+    bl_description = "Seçili LOD seviyelerindeki harita varlıklarının bağlı nesnelerini göster"
     bl_options = {"REGISTER", "UNDO"}
 
     lod_levels: EnumProperty(
         name="LOD Levels",
-        description="Only show entities of the selected LOD levels",
+        description="Yalnızca seçili LOD seviyelerindeki varlıkları göster",
         items=MapEntityLodCategoryEnumFlagItems,
         options={"ENUM_FLAG"},
         default={item[0] for item in MapEntityLodCategoryEnumFlagItems},  # all levels
     )
     scope: EnumProperty(
         name="Scope",
-        description="Map groups whose entities are affected",
+        description="Varlıkları etkilenecek harita grupları",
         items=MapEntityVisibilityScopeEnumItems,
         default="ACTIVE",
     )
@@ -949,13 +945,13 @@ class SOLLUMZ_OT_map_show_entities(Operator):
     def execute(self, context):
         selected = set(self.lod_levels)
         if not self.options.is_repeat and not selected:
-            self.report({"WARNING"}, "No LOD levels selected")
+            self.report({"WARNING"}, "LOD seviyesi seçilmedi")
             return {"CANCELLED"}
 
         groups = list(get_maps(context).groups) if self.scope == "ALL" else [active_group(context)]
         num_shown = _apply_entities_visibility(context, groups, selected, hide=False)
 
-        self.report({"INFO"} if num_shown else {"WARNING"}, f"Showed {num_shown} entity object(s)")
+        self.report({"INFO"} if num_shown else {"WARNING"}, f"{num_shown} varlık nesnesi gösterildi")
         return {"FINISHED"}
 
 
@@ -985,7 +981,7 @@ class SOLLUMZ_OT_map_view_object_in_sidebar(Operator):
         aobj = context.active_object
         active_cache = self._lookup_cache(aobj)
         if active_cache is None:
-            self.report({"WARNING"}, f"Object '{aobj.name}' not used in any map.")
+            self.report({"WARNING"}, f"'{aobj.name}' nesnesi hiçbir haritada kullanılmıyor.")
             return {"CANCELLED"}
 
         selected_cache = [

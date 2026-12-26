@@ -50,7 +50,7 @@ class SOLLUMZ_OT_map_cargen_create_object(Operator):
             # TODO(ymap): Need some consistent way to lookup collections related to the active map group so we can create new ones and link them to the existing ones
             # coll = bpy.data.collections.new(f"{map_data.name}.cargen.{g.ui_label}")
             # cargen.linked_collection = coll
-            self.report({"WARNING"}, "No linked collection in active car generator")
+            self.report({"WARNING"}, "Aktif araç oluşturucuda bağlı koleksiyon yok")
             return {"CANCELLED"}
 
         cargen_ref_mesh = MapCarGen.get_cargen_mesh()
@@ -92,7 +92,7 @@ class SOLLUMZ_OT_map_cargen_select_all_objects(Operator):
         for cargen in cargens.iter_selected_items():
             coll = cargen.linked_collection
             if coll is None:
-                self.report({"WARNING"}, f"No linked collection in '{cargen.ui_label}' car generator")
+                self.report({"WARNING"}, f"'{cargen.ui_label}' araç oluşturucusunda bağlı koleksiyon yok")
                 continue
 
             for obj in coll.objects:
@@ -107,8 +107,7 @@ class SOLLUMZ_OT_map_cargen_move_to_new_collection(Operator):
     bl_idname = "sollumz.map_cargen_move_to_new_collection"
     bl_label = "Move to New Collection"
     bl_description = (
-        "Split the selected cargen objects off into a new car generator entry with its own collection. "
-        "The new entry copies all settings from the source car generator"
+        "Seçili araç oluşturucu nesnelerini kendi koleksiyonuna sahip yeni bir kayda ayır. Yeni kayıt kaynak araç oluşturucunun tüm ayarlarını kopyalar"
     )
     bl_options = {"UNDO"}
 
@@ -123,17 +122,17 @@ class SOLLUMZ_OT_map_cargen_move_to_new_collection(Operator):
     def execute(self, context):
         result = _find_cargen_from_object(context.active_object)
         if result is CACHE_NOT_READY:
-            self.report({"INFO"}, "Map index is still building, try again in a moment")
+            self.report({"INFO"}, "Harita indeksi hala oluşturuluyor, birazdan tekrar deneyin")
             return {"CANCELLED"}
         if result is None:
-            self.report({"WARNING"}, "Active object is not in a car generator collection")
+            self.report({"WARNING"}, "Aktif nesne bir araç oluşturucu koleksiyonunda değil")
             return {"CANCELLED"}
 
         src_collection, map_group, source_cargen = result
 
         objs_to_move = [obj for obj in context.selected_objects if src_collection in obj.users_collection]
         if not objs_to_move:
-            self.report({"WARNING"}, "No selected objects are in the active car generator's collection")
+            self.report({"WARNING"}, "Seçili nesnelerin hiçbiri aktif araç oluşturucunun koleksiyonunda değil")
             return {"CANCELLED"}
 
         # Snapshot source settings, group.new_cargen() calls cargens.add() which invalidates source_cargen.
@@ -179,14 +178,14 @@ class SOLLUMZ_OT_map_cargen_move_to_new_collection(Operator):
 
         MAP_INDEX.invalidate_and_rebuild()
 
-        self.report({"INFO"}, f"Moved {len(objs_to_move)} object(s) to new car generator '{new_cargen.ui_label}'")
+        self.report({"INFO"}, f"{len(objs_to_move)} nesne yeni araç oluşturucu '{new_cargen.ui_label}' içine taşındı")
         return {"FINISHED"}
 
 
 class SOLLUMZ_OT_map_cargen_remove_extra_map_data(Operator):
     bl_idname = "sollumz.map_cargen_remove_extra_map_data"
     bl_label = "Remove Container"
-    bl_description = "Remove this extra container"
+    bl_description = "Bu ek konteyneri kaldır"
     bl_options = {"UNDO"}
 
     index: IntProperty(name="Index", min=0, options={"HIDDEN"})

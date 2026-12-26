@@ -154,7 +154,7 @@ def isolate_exit(context: Context):
 class SOLLUMZ_OT_vertex_paint_isolate_toggle_channel(Operator):
     bl_idname = "sollumz.vertex_paint_isolate_toggle_channel"
     bl_label = "Isolate Channel"
-    bl_description = "Isolate a channel of the active color attribute"
+    bl_description = "Aktif renk özniteliğinin bir kanalını yalıt"
     bl_options = {"UNDO"}
 
     channel: IntProperty(name="Channel", min=0, max=3, default=0)
@@ -164,13 +164,13 @@ class SOLLUMZ_OT_vertex_paint_isolate_toggle_channel(Operator):
     def description(cls, context, properties) -> str:
         match Channel(properties.channel):
             case Channel.RED:
-                return "Isolate the red channel of the active color attribute"
+                return "Aktif renk özniteliğinin kırmızı kanalını yalıt"
             case Channel.GREEN:
-                return "Isolate the green channel of the active color attribute"
+                return "Aktif renk özniteliğinin yeşil kanalını yalıt"
             case Channel.BLUE:
-                return "Isolate the blue channel of the active color attribute"
+                return "Aktif renk özniteliğinin mavi kanalını yalıt"
             case Channel.ALPHA:
-                return "Isolate the alpha channel of the active color attribute"
+                return "Aktif renk özniteliğinin alfa kanalını yalıt"
 
         return cls.bl_description
 

@@ -53,7 +53,7 @@ def attr_domain_size(mesh, attr) -> int:
         case "CORNER":
             return len(mesh.loops)
         case _:
-            raise AssertionError(f"Unsupported domain '{attr.domain}'")
+            raise AssertionError(f"Desteklenmeyen alan '{attr.domain}'")
 
 def vertex_paint_unified_settings(context) -> UnifiedPaintSettings:
     ts = context.tool_settings

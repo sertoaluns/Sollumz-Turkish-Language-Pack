@@ -25,7 +25,7 @@ class SOLLUMZ_OT_find_missing_textures(Operator):
         start = perf_counter()
         directory = bpy.path.abspath(self.directory)
         if not self.directory or not os.path.isdir(directory):
-            self.report({"ERROR"}, "Select an existing texture folder.")
+            self.report({"ERROR"}, "Var olan bir doku klasörü seçin.")
             return {"CANCELLED"}
 
         missing = {}
@@ -72,8 +72,6 @@ class SOLLUMZ_OT_find_missing_textures(Operator):
         remaining = sum(map(len, missing.values())) - found
         self.report(
             {"WARNING"} if remaining or errors else {"INFO"},
-            f"Relinked {found} texture(s) in {perf_counter() - start:.2f}s; "
-            f"{remaining} unresolved ({ambiguous} ambiguous, {failed} failed); "
-            f"{len(errors)} folder error(s).",
+            f"{found} doku {perf_counter() - start:.2f}sn içinde yeniden bağlandı; {remaining} çözümlenemedi ({ambiguous} belirsiz, {failed} başarısız); {len(errors)} klasör hatası.",
         )
         return {"FINISHED"}

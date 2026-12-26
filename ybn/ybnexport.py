@@ -53,7 +53,7 @@ def create_bound_composite_asset(
     if not child_objs:
         # We only do a simple check for children here, if there are any other issues with them it will checked and
         # reported by `create_bound_xml`
-        logger.warning(f"Bound composite '{obj.name}' has no children.")
+        logger.warning(f"Bileşik sınır '{obj.name}' hiç alt öğeye sahip değil.")
 
     children = []
     centroid = Vector()
@@ -174,15 +174,13 @@ def create_bound_asset(obj: Object, is_root: bool = False, allow_planes: bool = 
         SollumType.BOUND_GEOMETRYBVH,
     }:
         logger.warning(
-            f"'{obj.name}' is being exported as bound but has no bound Sollumz type! Please, use a bound type instead "
-            f"of '{SOLLUMZ_UI_NAMES[obj.sollum_type]}'."
+            f"'{obj.name}' sınır olarak dışa aktarılıyor ancak sınır Sollumz türüne sahip değil! Lütfen '{SOLLUMZ_UI_NAMES[obj.sollum_type]}' yerine bir sınır türü kullanın."
         )
         return None
 
     if not allow_planes and obj.sollum_type == SollumType.BOUND_PLANE:
         logger.warning(
-            f"'{obj.name}' is a {SOLLUMZ_UI_NAMES[SollumType.BOUND_PLANE]} but planes are not supported in this "
-            f"context! Only fragment cloth world bounds may use planes."
+            f"'{obj.name}' bir {SOLLUMZ_UI_NAMES[SollumType.BOUND_PLANE]} ancak düzlemler bu bağlamda desteklenmiyor! Yalnızca Fragment kumaş dünya sınırları düzlem kullanabilir."
         )
         return None
 
@@ -410,22 +408,20 @@ def validate_collision_materials(obj: Object, verbose: bool = False) -> bool:
         if verbose:
             non_col_mats_str = ", ".join(m.name for m in non_col_mats)
             logger.warning(
-                f"Bound '{obj.name}' has non-collision materials! Only collision materials are supported. "
-                f"Remove the following materials: {non_col_mats_str}."
+                f"'{obj.name}' sınırında çarpışma dışı malzemeler var! Yalnızca çarpışma malzemeleri desteklenir. Şu malzemeleri kaldırın: {non_col_mats_str}."
             )
         return False
 
     supports_multiple_materials = obj.sollum_type in {SollumType.BOUND_GEOMETRY, SollumType.BOUND_POLY_TRIANGLE}
     if not col_mats:
         if verbose:
-            logger.warning(f"Bound '{obj.name}' has no collision materials! Please, add a collision material.")
+            logger.warning(f"'{obj.name}' sınırının çarpışma malzemesi yok! Lütfen bir çarpışma malzemesi ekleyin.")
         return False
     elif len(col_mats) > 1 and not supports_multiple_materials:
         if verbose:
             col_mats_str = ", ".join(m.name for m in col_mats)
             logger.warning(
-                f"Bound '{obj.name}' has multiple materials! Only a single collision material is supported on "
-                f"{SOLLUMZ_UI_NAMES[obj.sollum_type]}. Keep only one of the following materials: {col_mats_str}."
+                f"'{obj.name}' sınırında birden fazla malzeme var! {SOLLUMZ_UI_NAMES[obj.sollum_type]} üzerinde yalnızca tek çarpışma malzemesi desteklenir. Şunlardan yalnızca birini tutun: {col_mats_str}."
             )
         return False
 
@@ -465,14 +461,12 @@ def init_bound_geometry_primitives(
 
     if not primitives:
         logger.error(
-            f"{SOLLUMZ_UI_NAMES[obj.sollum_type]} '{obj.name}' has no collision primitives! "
-            "Empty collision geometry can crash the game. Add collision geometry or remove this bound before exporting."
+            f"{SOLLUMZ_UI_NAMES[obj.sollum_type]} '{obj.name}' çarpışma ilkeli içermiyor! Boş çarpışma geometrisi oyunu çökertebilir. Dışa aktarmadan önce çarpışma ekleyin veya bu sınırı kaldırın."
         )
 
     if num_vertices > MAX_VERTICES:
         logger.warning(
-            f"{SOLLUMZ_UI_NAMES[obj.sollum_type]} '{obj.name}' exceeds maximum vertex limit of {MAX_VERTICES} "
-            f"(has {num_vertices})!"
+            f"{SOLLUMZ_UI_NAMES[obj.sollum_type]} '{obj.name}' maksimum köşe sınırını ({MAX_VERTICES}) aşıyor (mevcut: {num_vertices})!"
         )
 
     return vertices, primitives
@@ -535,8 +529,7 @@ def create_bound_geometry_vertices_and_primitives(
         for child in ObjectHierarchySnapshot.for_scene().get_children_recursive(obj):
             if child.sollum_type not in BOUND_POLYGON_TYPES:
                 logger.warning(
-                    f"'{child.name}' is being exported as bound poly but has no bound poly Sollumz type! Please, use a "
-                    f"bound poly type instead of '{SOLLUMZ_UI_NAMES[child.sollum_type]}'."
+                    f"'{child.name}' sınır çokgeni olarak dışa aktarılıyor ancak sınır çokgeni Sollumz türüne sahip değil! Lütfen '{SOLLUMZ_UI_NAMES[child.sollum_type]}' yerine bir sınır çokgeni türü kullanın."
                 )
                 continue
 
@@ -819,17 +812,16 @@ def create_primitive_capsule(
 
 def create_collision_material_data(mat: Material) -> CollisionMaterial:
     if mat is None:
-        raise ValueError("Material is None")
+        raise ValueError("Malzeme boş (None)")
     if mat.sollum_type != MaterialType.COLLISION:
-        raise ValueError(f"Material '{mat}' is not a collision material")
+        raise ValueError(f"'{mat}' malzemesi bir çarpışma malzemesi değil")
 
     col_props = mat.collision_properties
     flags_lo, flags_hi = get_collision_mat_raw_flags(mat.collision_flags)
     if flags_hi & (1 << 3):
         flags_hi &= ~(1 << 3)
         logger.warning(
-            f"Collision material '{mat.name}' has the runtime-only VEHICLE WHEEL flag set. "
-            "It has been cleared on export, as the game requires."
+            f"Çarpışma malzemesi '{mat.name}' üzerinde çalışma zamanına özel ARAÇ TEKERLEĞİ bayrağı ayarlı. Oyun gereği dışa aktarımda temizlendi."
         )
     return CollisionMaterial(
         material_index=col_props.collision_index,

@@ -56,18 +56,17 @@ class ExportSettingsBase:
 
     target_formats: bpy.props.EnumProperty(
         name="Target Formats",
-        description="Formats to output during export",
+        description="Dışa aktarım sırasında çıktı biçimleri",
         items=(
             (
                 "NATIVE", "Native",
-                "Binary resource format. The game's native format which can be used directly" +
+                "İkili kaynak biçimi. Doğrudan kullanılabilen oyunun yerel biçimi" +
                 ("" if IS_SZIO_NATIVE_AVAILABLE else ".\n\n" + PYMATERIA_REQUIRED_MSG),
                 1
             ),
             (
                 "CWXML", "CW XML",
-                "CodeWalker XML format. Human-readable text format but needs to be imported through CodeWalker before "
-                "it can be used by the game",
+                "CodeWalker XML biçimi. İnsan tarafından okunabilir metin biçimidir ancak oyunda kullanılmadan önce CodeWalker üzerinden içe aktarılmalıdır",
                 2
             ),
         ),
@@ -79,8 +78,7 @@ class ExportSettingsBase:
     target_versions: bpy.props.EnumProperty(
         name="Target Game Versions",
         description=(
-            "Game versions to export for. If both are enabled, files are placed in separate 'gen8/' and 'gen9/' "
-            "subdirectories"
+            "Dışa aktarılacak oyun sürümleri. İkisi de etkinse dosyalar ayrı 'gen8/' ve 'gen9/' alt dizinlerine yerleştirilir"
         ),
         items=(
             ("GEN8", "Gen8", "GTAV Legacy", 1),
@@ -93,71 +91,65 @@ class ExportSettingsBase:
 
     limit_to_selected: BoolProperty(
         name="Limit to Selected",
-        description="Export selected and visible objects only",
+        description="Yalnızca seçili ve görünür nesneleri dışa aktar",
         default=True,
         update=_on_update_thunk,
     )
 
     exclude_skeleton: BoolProperty(
         name="Exclude Skeleton",
-        description="Exclude skeleton from export. Usually done with mp ped components",
+        description="İskeleti dışa aktarımdan hariç tut. Genellikle MP ped bileşenlerinde kullanılır",
         default=False,
         update=_on_update_thunk,
     )
 
     ymap_exclude_entities: BoolProperty(
         name="(Deprecated) Exclude Entities",
-        description="If enabled, ignore all Entities from the selected ymap(s)",
+        description="Etkinse, seçili YMAP'lerdeki tüm Varlıkları yoksay",
         default=False,
         update=_on_update_thunk,
     )
 
     ymap_box_occluders: BoolProperty(
         name="(Deprecated) Exclude Box Occluders",
-        description="If enabled, ignore all Box occluders from the selected ymap(s)",
+        description="Etkinse, seçili YMAP'lerdeki tüm Kutu kapatıcıları yoksay",
         default=False,
         update=_on_update_thunk,
     )
 
     ymap_model_occluders: BoolProperty(
         name="(Deprecated) Exclude Model Occluders",
-        description="If enabled, ignore all Model occluders from the selected ymap(s)",
+        description="Etkinse, seçili YMAP'lerdeki tüm Model kapatıcılarını yoksay",
         default=False,
         update=_on_update_thunk,
     )
 
     ymap_car_generators: BoolProperty(
         name="(Deprecated) Exclude Car Generators",
-        description="If enabled, ignore all Car Generators from the selected ymap(s)",
+        description="Etkinse, seçili YMAP'lerdeki tüm Araç Oluşturucuları yoksay",
         default=False,
         update=_on_update_thunk,
     )
 
     apply_transforms: BoolProperty(
         name="Apply Parent Transforms",
-        description="Apply Drawable/Fragment scale and rotation",
+        description="Drawable/Fragment ölçeğini ve döndürmesini uygula",
         default=False,
         update=_on_update_thunk,
     )
 
     mesh_domain: EnumProperty(
         name="Mesh Domain",
-        description="Domain considered for exporting meshes",
+        description="Ağların dışa aktarılmasında kullanılan alan",
         default="FACE_CORNER",
         items=(
             (
                 "FACE_CORNER", "Face Corner",
-                "Mesh is exported allowing each face corner to have their own set of "
-                "attributes. Recommended default setting."
+                "Ağ, her yüz köşesinin kendi öznitelik setine sahip olmasına izin vererek dışa aktarılır. Önerilen varsayılan ayardır."
             ),
             (
                 "VERTEX", "Vertex",
-                "Mesh is exported only allowing a single set of attributes per vertex. Recommended for when it is important "
-                "that the vertex order and count remains the same during import and export, such as with MP freemode head "
-                "models.\n\n"
-                "If face corners attached to the vertex have different attributes (vertex colors, UVs, etc.), only the "
-                "attributes of one of the face corners is used. In the case of normals, the average of the face corner "
-                "normals is used."
+                "Ağ, her köşe için yalnızca tek bir öznitelik setine izin vererek dışa aktarılır. MP Freemode kafa modelleri gibi köşe sırası ve sayısının içe/dışa aktarımda aynı kalması gereken durumlar için önerilir.\n\nAynı köşeye bağlı yüz köşelerinin farklı öznitelikleri varsa yalnızca bir yüz köşesinin öznitelikleri kullanılır. Normaller için yüz köşesi normallerinin ortalaması alınır."
             )
         ),
         update=_on_update_thunk,
@@ -172,8 +164,8 @@ class ExportSettingsBase:
         name="Include YTYPs",
         default="SELECTED",
         items=(
-            ("ALL", "All", "Export all YTYPs in the scene"),
-            ("SELECTED", "Selected", "Export the selected YTYP"),
+            ("ALL", "All", "Sahnedeki tüm YTYP'leri dışa aktar"),
+            ("SELECTED", "Selected", "Seçili YTYP'yi dışa aktar"),
         ),
         update=_on_update_thunk,
     )
@@ -187,8 +179,8 @@ class ExportSettingsBase:
         name="Include Maps",
         default="SELECTED",
         items=(
-            ("ALL", "All", "Export all maps in the scene"),
-            ("SELECTED", "Selected", "Export the selected maps"),
+            ("ALL", "All", "Sahnedeki tüm haritaları dışa aktar"),
+            ("SELECTED", "Selected", "Seçili haritaları dışa aktar"),
         ),
         update=_on_update_thunk,
     )
@@ -202,8 +194,8 @@ class ExportSettingsBase:
         name="Include Texture Dictionaries",
         default="SELECTED",
         items=(
-            ("ALL", "All", "Export all texture dictionaries in the scene"),
-            ("SELECTED", "Selected", "Export the selected texture dictionaries"),
+            ("ALL", "All", "Sahnedeki tüm doku sözlüklerini dışa aktar"),
+            ("SELECTED", "Selected", "Seçili doku sözlüklerini dışa aktar"),
         ),
         update=_on_update_thunk,
     )
@@ -230,18 +222,18 @@ class ImportSettingsBase:
 
     split_by_group: BoolProperty(
         name="Split Mesh by Vertex Group",
-        description="Splits the mesh by the vertex groups",
+        description="Ağı köşe gruplarına göre böler",
         default=True,
         update=_on_update_thunk,
     )
 
     dwd_import_external_skeleton: EnumProperty(
         name="Import External Skeleton",
-        description="Import external YFT to use as skeleton when importing a YDD",
+        description="YDD içe aktarırken iskelet olarak kullanılacak harici YFT'yi içe aktar",
         items=(
-            ("NO", "No", "Do not import any external skeleton"),
-            ("FROM_DIR", "Auto", "Automatically use the first YFT found in the same directory as the imported file"),
-            ("SAVED", "Saved", "Use YFT saved in preferences"),
+            ("NO", "No", "Harici iskelet içe aktarma"),
+            ("FROM_DIR", "Auto", "İçe aktarılan dosya ile aynı dizinde bulunan ilk YFT dosyasını otomatik kullan"),
+            ("SAVED", "Saved", "Tercihlerde kayıtlı YFT'yi kullan"),
         ),
         default="NO",
         update=_on_update_thunk,
@@ -249,15 +241,14 @@ class ImportSettingsBase:
 
     dwd_import_external_skeleton_saved_path: StringProperty(
         name="Import External Skeleton Selection",
-        description="The external skeleton YFT to use, from the ones saved in the preferences",
+        description="Tercihlerde kayıtlı olanlardan kullanılacak harici iskelet YFT dosyası",
         update=_on_update_thunk,
     )
 
     frag_import_vehicle_windows: BoolProperty(
         name="Import Window Shattermaps",
         description=(
-            "Import vehicle window shattermaps as objects in the scene. If not imported, shattermaps will be "
-            "automatically generated on export (recommended)"
+            "Araç camı kırılma haritalarını sahneye nesne olarak içe aktar. İçe aktarılmazsa dışa aktarımda otomatik oluşturulur (önerilen)"
         ),
         default=False,
         update=_on_update_thunk,
@@ -265,42 +256,42 @@ class ImportSettingsBase:
 
     ymap_skip_missing_entities: BoolProperty(
         name="(Deprecated) Skip Missing Entities",
-        description="If enabled, missing entities wont be created as an empty object",
+        description="Etkinse, eksik varlıklar boş nesne olarak oluşturulmayacak",
         default=True,
         update=_on_update_thunk,
     )
 
     ymap_exclude_entities: BoolProperty(
         name="(Deprecated) Exclude Entities",
-        description="If enabled, ignore all entities from the selected ymap(s)",
+        description="Etkinse, seçili YMAP'lerdeki tüm varlıkları yoksay",
         default=False,
         update=_on_update_thunk,
     )
 
     ymap_box_occluders: BoolProperty(
         name="(Deprecated) Exclude Box Occluders",
-        description="If enabled, ignore all Box occluders from the selected ymap(s)",
+        description="Etkinse, seçili YMAP'lerdeki tüm Kutu kapatıcıları yoksay",
         default=False,
         update=_on_update_thunk,
     )
 
     ymap_model_occluders: BoolProperty(
         name="(Deprecated) Exclude Model Occluders",
-        description="If enabled, ignore all Model occluders from the selected ymap(s)",
+        description="Etkinse, seçili YMAP'lerdeki tüm Model kapatıcılarını yoksay",
         default=False,
         update=_on_update_thunk,
     )
 
     ymap_car_generators: BoolProperty(
         name="(Deprecated) Exclude Car Generators",
-        description="If enabled, ignore all Car Generators from the selected ymap(s)",
+        description="Etkinse, seçili YMAP'lerdeki tüm Araç Oluşturucuları yoksay",
         default=False,
         update=_on_update_thunk,
     )
 
     ymap_instance_entities: BoolProperty(
         name="Instance Entities",
-        description="If enabled, instance all entities from the imported ymap(s)",
+        description="Etkinse, içe aktarılan YMAP'lerdeki tüm varlıkları örnekle",
         default=True,
         update=_on_update_thunk,
     )
@@ -308,8 +299,7 @@ class ImportSettingsBase:
     ytyp_mlo_instance_entities: BoolProperty(
         name="Instance MLO Entities",
         description=(
-            "If enabled, MLO entities will be linked to a copy of the object matching the archetype name, instead of"
-            "the object itself"
+            "Etkinse, MLO varlıkları nesnenin kendisi yerine arketip adıyla eşleşen bir kopyasına bağlanır"
         ),
         default=True,
         update=_on_update_thunk,
@@ -317,11 +307,11 @@ class ImportSettingsBase:
 
     textures_mode: EnumProperty(
         name="Textures Mode",
-        description="How to handle textures during import",
+        description="İçe aktarma sırasında dokuların nasıl işleneceği",
         items=(
-            ("PACK", "Pack into Blend File (default)", "Pack textures into the .blend file (recommended)"),
-            ("IMPORT_DIR", "Extract to Import Directory", "Extract textures to a directory next to the imported file"),
-            ("CUSTOM_DIR", "Extract to Custom Directory", "Extract textures to a custom directory specified below"),
+            ("PACK", "Pack into Blend File (default)", "Dokuları .blend dosyasına paketle (önerilen)"),
+            ("IMPORT_DIR", "Extract to Import Directory", "Dokuları içe aktarılan dosyanın yanındaki bir dizine çıkar"),
+            ("CUSTOM_DIR", "Extract to Custom Directory", "Dokuları aşağıda belirtilen özel dizine çıkar"),
         ),
         default="PACK",
         update=_on_update_thunk,
@@ -330,7 +320,7 @@ class ImportSettingsBase:
     textures_extract_custom_directory: StringProperty(
         name="Custom Textures Directory",
         description=(
-            "Custom directory for extracting textures. If not set, the import directory will be used as fallback."
+            "Dokuların çıkarılacağı özel dizin. Ayarlanmazsa içe aktarma dizini kullanılır."
         ),
         subtype="DIR_PATH",
         default="",
@@ -433,7 +423,7 @@ class SollumzThemeSettings(PropertyGroup):
     map_lod_overlay_drag_no_target: RGBAProperty("Drag No Target", (1.0, 1.0, 1.0, 0.4))
     map_lod_overlay_line_alpha: FloatProperty(
         name="Line Alpha",
-        description="Opacity of connection lines",
+        description="Bağlantı çizgilerinin opaklığı",
         default=0.5,
         min=0.0,
         max=1.0,
@@ -442,7 +432,7 @@ class SollumzThemeSettings(PropertyGroup):
     )
     map_lod_overlay_outline_alpha: FloatProperty(
         name="Outline Alpha",
-        description="Opacity of entity mesh outlines",
+        description="Varlık ağ dış çizgilerinin opaklığı",
         default=0.25,
         min=0.0,
         max=1.0,
@@ -451,7 +441,7 @@ class SollumzThemeSettings(PropertyGroup):
     )
     map_lod_overlay_marker_size: FloatProperty(
         name="Marker Size",
-        description="Base size of entity markers in the viewport",
+        description="Görünüm alanındaki varlık işaretçilerinin temel boyutu",
         default=7.0,
         min=1.0,
         max=16.0,
@@ -459,7 +449,7 @@ class SollumzThemeSettings(PropertyGroup):
     )
     map_lod_overlay_marker_alpha: FloatProperty(
         name="Marker Alpha",
-        description="Opacity of entity markers",
+        description="Varlık işaretçilerinin opaklığı",
         default=0.8,
         min=0.0,
         max=1.0,
@@ -475,7 +465,7 @@ class SollumzThemeSettings(PropertyGroup):
 class SOLLUMZ_OT_prefs_theme_reset(Operator):
     bl_idname = "sollumz.prefs_theme_reset"
     bl_label = "Reset Theme"
-    bl_description = "Reset all theme settings to their default values"
+    bl_description = "Tüm tema ayarlarını varsayılan değerlere sıfırla"
 
     def execute(self, context):
         get_theme_settings(context).reset()
@@ -487,7 +477,7 @@ class SzSharedAssetsDirectory(PropertyGroup):
     name: StringProperty(name="Name")
     path: StringProperty(
         name="Path",
-        description="Path to a directory where to store the asset library",
+        description="Varlık kütüphanesinin saklanacağı dizin yolu",
         subtype="DIR_PATH",
         update=_save_preferences_on_update,
     )
@@ -506,12 +496,12 @@ class SOLLUMZ_UL_prefs_shared_assets_directories(UIList):
 class SOLLUMZ_OT_prefs_shared_assets_directory_add(Operator):
     bl_idname = "sollumz.prefs_shared_assets_directory_add"
     bl_label = "Add Shared Assets Directory"
-    bl_description = "Add a new directory to search assets in"
+    bl_description = "Varlık aranacak yeni bir dizin ekle"
 
     name: StringProperty(name="Name")
     path: StringProperty(
         name="Path",
-        description="Path to a directory where to store the asset library",
+        description="Varlık kütüphanesinin saklanacağı dizin yolu",
         subtype="DIR_PATH",
     )
 
@@ -532,7 +522,7 @@ class SOLLUMZ_OT_prefs_shared_assets_directory_add(Operator):
 class SOLLUMZ_OT_prefs_shared_assets_directory_remove(Operator):
     bl_idname = "sollumz.prefs_shared_assets_directory_remove"
     bl_label = "Remove Shared Assets Directory"
-    bl_description = "Remove the selected directory"
+    bl_description = "Seçili dizini kaldır"
 
     @classmethod
     def poll(cls, context):
@@ -550,7 +540,7 @@ class SOLLUMZ_OT_prefs_shared_assets_directory_remove(Operator):
 class SOLLUMZ_OT_prefs_shared_assets_directory_move_up(Operator):
     bl_idname = "sollumz.prefs_shared_assets_directory_move_up"
     bl_label = "Increase Shared Texture Directory Priority"
-    bl_description = "Increase search priority of this directory"
+    bl_description = "Bu dizinin arama önceliğini artır"
 
     @classmethod
     def poll(self, context):
@@ -569,7 +559,7 @@ class SOLLUMZ_OT_prefs_shared_assets_directory_move_up(Operator):
 class SOLLUMZ_OT_prefs_shared_assets_directory_move_down(Operator):
     bl_idname = "sollumz.prefs_shared_assets_directory_move_down"
     bl_label = "Decrease Shared Texture Directory Priority"
-    bl_description = "Decrease search priority of this directory"
+    bl_description = "Bu dizinin arama önceliğini azalt"
 
     @classmethod
     def poll(self, context):
@@ -588,13 +578,13 @@ class SOLLUMZ_OT_prefs_shared_assets_directory_move_down(Operator):
 class SzSharedTexturesDirectory(PropertyGroup):
     path: StringProperty(
         name="Path",
-        description="Path to a directory with textures",
+        description="Dokuların bulunduğu dizin yolu",
         subtype="DIR_PATH",
         update=_save_preferences_on_update,
     )
     recursive: BoolProperty(
         name="Recursive",
-        description="Search this directory recursively",
+        description="Bu dizini özyinelemeli olarak ara",
         default=True,
         update=_save_preferences_on_update,
     )
@@ -613,16 +603,16 @@ class SOLLUMZ_UL_prefs_shared_textures_directories(UIList):
 class SOLLUMZ_OT_prefs_shared_textures_directory_add(Operator):
     bl_idname = "sollumz.prefs_shared_textures_directory_add"
     bl_label = "Add Shared Textures Directory"
-    bl_description = "Add a new directory to search textures in"
+    bl_description = "Doku aranacak yeni bir dizin ekle"
 
     path: StringProperty(
         name="Path",
-        description="Path to a directory with textures",
+        description="Dokuların bulunduğu dizin yolu",
         subtype="DIR_PATH",
     )
     recursive: BoolProperty(
         name="Recursive",
-        description="Search this directory recursively",
+        description="Bu dizini özyinelemeli olarak ara",
         default=True,
     )
 
@@ -643,7 +633,7 @@ class SOLLUMZ_OT_prefs_shared_textures_directory_add(Operator):
 class SOLLUMZ_OT_prefs_shared_textures_directory_remove(Operator):
     bl_idname = "sollumz.prefs_shared_textures_directory_remove"
     bl_label = "Remove Shared Textures Directory"
-    bl_description = "Remove the selected directory"
+    bl_description = "Seçili dizini kaldır"
 
     @classmethod
     def poll(cls, context):
@@ -661,7 +651,7 @@ class SOLLUMZ_OT_prefs_shared_textures_directory_remove(Operator):
 class SOLLUMZ_OT_prefs_shared_textures_directory_move_up(Operator):
     bl_idname = "sollumz.prefs_shared_textures_directory_move_up"
     bl_label = "Increase Shared Texture Directory Priority"
-    bl_description = "Increase search priority of this directory"
+    bl_description = "Bu dizinin arama önceliğini artır"
 
     @classmethod
     def poll(self, context):
@@ -680,7 +670,7 @@ class SOLLUMZ_OT_prefs_shared_textures_directory_move_up(Operator):
 class SOLLUMZ_OT_prefs_shared_textures_directory_move_down(Operator):
     bl_idname = "sollumz.prefs_shared_textures_directory_move_down"
     bl_label = "Decrease Shared Texture Directory Priority"
-    bl_description = "Decrease search priority of this directory"
+    bl_description = "Bu dizinin arama önceliğini azalt"
 
     @classmethod
     def poll(self, context):
@@ -712,7 +702,7 @@ def _on_update_name_tables(self, context):
 class SzNameTablePath(PropertyGroup):
     path: StringProperty(
         name="Path",
-        description="Path to a name table file",
+        description="Ad tablosu dosyası yolu",
         subtype="FILE_PATH",
         update=_on_update_name_tables,
     )
@@ -740,7 +730,7 @@ class SOLLUMZ_UL_prefs_name_table_paths(UIList):
 class SOLLUMZ_OT_prefs_name_table_path_add(Operator, ImportHelper):
     bl_idname = "sollumz.prefs_name_table_path_add"
     bl_label = "Add Name Tables"
-    bl_description = "Add new name tables"
+    bl_description = "Yeni ad tabloları ekle"
 
     directory: bpy.props.StringProperty(subtype="DIR_PATH", options={"HIDDEN", "SKIP_SAVE"})
     files: bpy.props.CollectionProperty(
@@ -781,7 +771,7 @@ class SOLLUMZ_OT_prefs_name_table_path_add(Operator, ImportHelper):
 class SOLLUMZ_OT_prefs_name_table_path_remove(Operator):
     bl_idname = "sollumz.prefs_name_table_path_remove"
     bl_label = "Remove Name Table Path"
-    bl_description = "Remove the selected name table"
+    bl_description = "Seçili ad tablosunu kaldır"
 
     @classmethod
     def poll(cls, context):
@@ -802,7 +792,7 @@ class SzExternalSkeletonPath(PropertyGroup):
     # and we still support older versions
     name: StringProperty(
         name="Path",
-        description="Path to a YFT file",
+        description="YFT dosyası yolu",
         subtype="FILE_PATH",
         update=_save_preferences_on_update,
     )
@@ -820,7 +810,7 @@ class SOLLUMZ_UL_prefs_external_skeleton_paths(UIList):
 class SOLLUMZ_OT_prefs_external_skeleton_path_add(Operator, ImportHelper):
     bl_idname = "sollumz.prefs_external_skeleton_path_add"
     bl_label = "Add External Skeleton"
-    bl_description = "Add new external skeleton"
+    bl_description = "Yeni harici iskelet ekle"
 
     directory: bpy.props.StringProperty(subtype="DIR_PATH", options={"HIDDEN", "SKIP_SAVE"})
     files: bpy.props.CollectionProperty(
@@ -860,7 +850,7 @@ class SOLLUMZ_OT_prefs_external_skeleton_path_add(Operator, ImportHelper):
 class SOLLUMZ_OT_prefs_external_skeleton_path_remove(Operator):
     bl_idname = "sollumz.prefs_external_skeleton_path_remove"
     bl_label = "Remove External Skeleton Path"
-    bl_description = "Remove the selected external skeleton"
+    bl_description = "Seçili harici iskeleti kaldır"
 
     @classmethod
     def poll(cls, context):
@@ -878,7 +868,7 @@ class SOLLUMZ_OT_prefs_external_skeleton_path_remove(Operator):
 class SOLLUMZ_OT_prefs_external_skeleton_path_add_mp_freemode(Operator):
     bl_idname = "sollumz.prefs_external_skeleton_path_add_mp_freemode"
     bl_label = "Choose Game Installation"
-    bl_description = "Add MP freemode skeletons from GTA V installation directory"
+    bl_description = "GTA V kurulum dizininden MP Freemode iskeletlerini ekle"
 
     directory: bpy.props.StringProperty(subtype="DIR_PATH", options={"HIDDEN", "SKIP_SAVE"})
 
@@ -905,7 +895,7 @@ class SOLLUMZ_OT_prefs_external_skeleton_path_add_mp_freemode(Operator):
 
             from .shared.game_assets.game_files import is_game_installation
             if not is_game_installation(directory):
-                logger.warning("The selected directory is not the GTA V installation directory")
+                logger.warning("Seçili dizin GTA V kurulum dizini değil")
                 return {"CANCELLED"}
 
             save_game_directory(directory, context)
@@ -958,27 +948,27 @@ class SollumzAddonPreferences(AddonPreferences):
 
     show_version_in_statusbar: BoolProperty(
         name="Show Sollumz Version in Status Bar",
-        description="Show the Sollumz version next to the Blender version in the status bar",
+        description="Durum çubuğunda Blender sürümünün yanında Sollumz sürümünü göster",
         default=True,
         update=_on_show_version_update
     )
 
     extra_color_swatches: BoolProperty(
         name="Extra Vertex Color Swatches",
-        description="Add 3 extra color swatches to the Vertex Painter Panel (Max 6)",
+        description="Köşe Boyayıcı Paneline 3 ek renk kartelası ekle (Maks. 6)",
         default=True,
         update=_save_preferences_on_update
     )
 
     sollumz_icon_header: BoolProperty(
         name="Show Sollumz icon",
-        description="Show the Sollumz icon in properties section headers",
+        description="Özellikler bölümü başlıklarında Sollumz simgesini göster",
         default=True,
         update=_save_preferences_on_update
     )
     use_text_name_as_mat_name: BoolProperty(
         name="Use Texture Name as Material Name",
-        description="Use the name of the texture as the material name",
+        description="Doku adını malzeme adı olarak kullan",
         default=True,
         update=_save_preferences_on_update
     )
@@ -986,8 +976,7 @@ class SollumzAddonPreferences(AddonPreferences):
     shader_preset_apply_textures: BoolProperty(
         name="Apply Textures from Shader Preset",
         description=(
-            "Enable to replace the material's existing textures with those from the shader preset. Disable to keep the "
-            "current textures unchanged"
+            "Malzemenin mevcut dokularını shader ön ayarındakilerle değiştirmek için etkinleştirin. Mevcut dokuları korumak için kapatın"
         ),
         default=True,
         update=_save_preferences_on_update
@@ -995,35 +984,35 @@ class SollumzAddonPreferences(AddonPreferences):
 
     default_flags_portal: IntProperty(
         name="Default Portal Flags",
-        description="The default flags for MLO portals",
+        description="MLO portalları için varsayılan bayraklar",
         default=0,
         update=_save_preferences_on_update
     )
 
     default_flags_room: IntProperty(
         name="Default Room Flags",
-        description="The default flags for MLO rooms",
+        description="MLO odaları için varsayılan bayraklar",
         default=0,
         update=_save_preferences_on_update
     )
 
     default_flags_entity: IntProperty(
         name="Default Entity Flags",
-        description="The default flags for MLO entities",
+        description="MLO varlıkları için varsayılan bayraklar",
         default=0,
         update=_save_preferences_on_update
     )
 
     default_flags_archetype: IntProperty(
         name="Default Archetype Flags",
-        description="The default flags for archetypes",
+        description="Arketipler için varsayılan bayraklar",
         default=0,
         update=_save_preferences_on_update
     )
 
     default_sync_selection_enabled: BoolProperty(
         name="Selection Sync Enabled by Default",
-        description="Enable archetype/entity selection sync by default in new scenes. Requires restart to take effect",
+        description="Yeni sahnelerde arketip/varlık seçim eşitlemesini varsayılan olarak aç. Geçerli olması için yeniden başlatma gerekir",
         default=True,
         update=_save_preferences_on_update
     )
@@ -1031,8 +1020,7 @@ class SollumzAddonPreferences(AddonPreferences):
     game_directory: StringProperty(
         name="GTA V Installation",
         description=(
-            "GTA V installation directory, the one with GTA5.exe or GTA5_Enhanced.exe. Used by the operators that "
-            "read the game files. Saved automatically the first time a game installation directory is selected"
+            "GTA5.exe veya GTA5_Enhanced.exe dosyasını içeren GTA V kurulum dizini. Oyun dosyalarını okuyan araçlar tarafından kullanılır. İlk seçildiğinde otomatik kaydedilir"
         ),
         subtype="DIR_PATH",
         update=_save_preferences_on_update,
@@ -1101,9 +1089,7 @@ class SollumzAddonPreferences(AddonPreferences):
     custom_procids_path: StringProperty(
         name="Custom Procedural IDs",
         description=(
-            "Path to procedural.meta XML file or a JSON file with a custom list of procedural IDs names (a JSON array "
-            "of strings with 255 entries). "
-            "Useful if you are using a modified procedural.meta file"
+            "procedural.meta XML dosyası veya özel prosedürel kimlik adları içeren JSON dosyası yolu (255 öğeli metin dizisi). Değiştirilmiş procedural.meta kullanıyorsanız yararlıdır"
         ),
         subtype="FILE_PATH",
         update=_on_custom_procids_path_update,
@@ -1745,7 +1731,7 @@ def _save_preferences():
         os.replace(tmp_path, prefs_path)
     except OSError:
         from . import logger
-        logger.error(f"Failed to save Sollumz preferences to '{prefs_path}'.\n{traceback.format_exc()}")
+        logger.error(f"Sollumz tercihleri '{prefs_path}' konumuna kaydedilemedi.\n{traceback.format_exc()}")
         try:
             os.remove(tmp_path)
         except OSError:
@@ -1784,8 +1770,7 @@ def _load_preferences():
             # unreadable file so it isn't silently lost.
             from . import logger
             logger.error(
-                f"Failed to load Sollumz preferences from '{prefs_path}'. Falling back to default "
-                f"preferences.\n{traceback.format_exc()}"
+                f"Sollumz tercihleri '{prefs_path}' konumundan yüklenemedi. Varsayılan tercihlere dönülüyor.\n{traceback.format_exc()}"
             )
             try:
                 os.replace(prefs_path, prefs_path + ".bak")
@@ -1867,8 +1852,7 @@ def _update_bpy_struct_from_tuple(struct: bpy_struct, values: tuple | object):
     if len(keys) != len(values):
         from . import logger
         logger.warning(
-            f"Sollumz preferences: entry for '{type(struct).__name__}' has {len(values)} value(s), "
-            f"expected {len(keys)}. Loading overlapping fields and leaving the rest at their defaults."
+            f"Sollumz tercihleri: '{type(struct).__name__}' kaydı {len(values)} değere sahip, {len(keys)} bekleniyordu. Eşleşen alanlar yükleniyor, kalanlar varsayılanda bırakılıyor."
         )
 
     for key, value in zip(keys, values):

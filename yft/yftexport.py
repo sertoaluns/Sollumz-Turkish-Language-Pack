@@ -88,7 +88,7 @@ def locate_fragment_objects(frag: Object) -> Optional[FragmentObjects]:
     """
     assert frag.sollum_type == SollumType.FRAGMENT
     if frag.type != "ARMATURE":
-        logger.warning(f"Fragment '{frag.name}' must have an armature!")
+        logger.warning(f"Fragment '{frag.name}' bir iskelete sahip olmalıdır!")
         return None
 
     drawables = []
@@ -112,16 +112,14 @@ def locate_fragment_objects(frag: Object) -> Optional[FragmentObjects]:
                 continue
 
     if not drawables:
-        logger.warning(f"Fragment '{frag.name}' must have a Drawable!")
+        logger.warning(f"Fragment '{frag.name}' bir Drawable içermelidir!")
         return None
 
     drawable, *bad_drawables = drawables
     if bad_drawables:
         bad_drawables_names = (f"'{d.name}'" for d in bad_drawables)
         logger.warning(
-            f"Fragment '{frag.name}' has multiple Drawables! Fragments only support a single drawable. Only "
-            f"'{drawable.name}' will be exported, other drawables will be ignored ({', '.join(bad_drawables_names)}). "
-            f"Please, remove them or combine their meshes."
+            f"Fragment '{frag.name}' birden fazla Drawable içeriyor! Fragment'ler yalnızca tek Drawable destekler. Yalnızca '{drawable.name}' dışa aktarılacak, diğerleri yoksayılacak ({', '.join(bad_drawables_names)}). Lütfen kaldırın veya ağlarını birleştirin."
         )
 
     if damaged_drawables:
@@ -129,9 +127,7 @@ def locate_fragment_objects(frag: Object) -> Optional[FragmentObjects]:
         if bad_damaged_drawables:
             bad_damaged_drawables_names = (f"'{d.name}'" for d in bad_damaged_drawables)
             logger.warning(
-                f"Fragment '{frag.name}' has multiple damaged Drawables! Fragments only support a single damaged "
-                f"drawable. Only '{damaged_drawable.name}' will be exported, other damaged drawables will be ignored "
-                f"({', '.join(bad_damaged_drawables_names)}). Please, remove them or combine their meshes."
+                f"Fragment '{frag.name}' birden fazla hasarlı Drawable içeriyor! Yalnızca tek hasarlı Drawable desteklenir. Yalnızca '{damaged_drawable.name}' dışa aktarılacak, diğerleri yoksayılacak ({', '.join(bad_damaged_drawables_names)}). Lütfen kaldırın veya birleştirin."
             )
     else:
         damaged_drawable = None
@@ -141,9 +137,7 @@ def locate_fragment_objects(frag: Object) -> Optional[FragmentObjects]:
         if bad_composites:
             bad_composites_names = (f"'{d.name}'" for d in bad_composites)
             logger.warning(
-                f"Fragment '{frag.name}' has multiple Bound Composites! Fragments only support a single bound "
-                f"composite. Only '{composite.name}' will be exported, other bound composites will be ignored "
-                f"({', '.join(bad_composites_names)}). Please, remove them or combine their child bounds."
+                f"Fragment '{frag.name}' birden fazla Bileşik Sınır içeriyor! Yalnızca tek Bileşik Sınır desteklenir. Yalnızca '{composite.name}' dışa aktarılacak, diğerleri yoksayılacak ({', '.join(bad_composites_names)}). Lütfen kaldırın veya alt sınırları birleştirin."
             )
     else:
         composite = None
@@ -153,10 +147,7 @@ def locate_fragment_objects(frag: Object) -> Optional[FragmentObjects]:
         if bad_damaged_composites:
             bad_damaged_composites_names = (f"'{d.name}'" for d in bad_damaged_composites)
             logger.warning(
-                f"Fragment '{frag.name}' has multiple damaged Bound Composites! Fragments only support a single "
-                f"damaged bound composite. Only '{damaged_composite.name}' will be exported, other damaged bound "
-                f"composites will be ignored ({', '.join(bad_damaged_composites_names)}). Please, remove them or "
-                f"combine their child bounds."
+                f"Fragment '{frag.name}' birden fazla hasarlı Bileşik Sınır içeriyor! Yalnızca tek hasarlı Bileşik Sınır desteklenir. Yalnızca '{damaged_composite.name}' dışa aktarılacak, diğerleri yoksayılacak ({', '.join(bad_damaged_composites_names)}). Lütfen kaldırın veya alt sınırları birleştirin."
             )
     else:
         damaged_composite = None
@@ -519,7 +510,7 @@ def create_frag_phys_groups(
 
         if not does_bone_have_collision(bone.name, frag_obj) and not does_bone_have_cloth(bone.name, frag_obj):
             logger.warning(
-                f"Bone '{bone.name}' has physics enabled, but no associated collision! A collision must be linked to the bone for physics to work.")
+                f"'{bone.name}' kemiğinde fizik etkin ancak ilişkili çarpışma yok! Fiziğin çalışması için kemiğe bir çarpışma bağlanmalıdır.")
             continue
 
         bone_index = get_bone_index(frag_obj.data, bone)
@@ -1136,7 +1127,7 @@ def create_frag_phys_child_drawable(main_drawable: AssetFragDrawable | None, mat
 def generate_frag_vehicle_windows(frag: AssetFragment) -> list[FragVehicleWindow]:
     """Automatically generate all the vehicle windows found in ``frag``."""
     if not is_provider_available(AssetFormat.NATIVE):
-        logger.warning("PyMateria is not installed. Cannot automatically generate vehicle window shattermaps.")
+        logger.warning("PyMateria kurulu değil. Araç camı kırılma haritaları otomatik oluşturulamaz.")
         return []
 
     from szio.gta5.native import generate_vehicle_windows
@@ -1191,8 +1182,7 @@ def create_frag_vehicle_windows(frag: AssetFragment, frag_objs: FragmentObjects)
         if bone is None or not bone.sollumz_use_physics:
             if is_manual or is_manual_no_shattermap:
                 logger.warning(
-                    f"Vehicle window '{obj.name}' is not attached to a bone, or the attached bone does not have physics "
-                    "enabled! Attach the bone via a Copy Transforms constraint."
+                    f"Araç camı '{obj.name}' bir kemiğe bağlı değil veya bağlı kemikte fizik etkin değil! Kemiği Copy Transforms kısıtlaması ile bağlayın."
                 )
             continue
 
@@ -1200,15 +1190,14 @@ def create_frag_vehicle_windows(frag: AssetFragment, frag_objs: FragmentObjects)
         bone_tag = bones[bone_index].tag
         if bone_tag not in child_id_by_bone_tag:
             if is_manual or is_manual_no_shattermap:
-                logger.warning(f"No physics child for the vehicle window '{obj.name}'!")
+                logger.warning(f"'{obj.name}' araç camı için fizik alt öğesi yok!")
             continue
 
         geometry_index = find_frag_geometry_index_for_vehicle_window(main_drawable, bone_index)
         if geometry_index == -1:
             if is_manual or is_manual_no_shattermap:
                 logger.warning(
-                    f"Vehicle window '{obj.name}' has no geometry using the 'VEHICLE VEHGLASS' shader! "
-                    f"Make sure there is a mesh skinned to bone '{bone.name}' that uses the 'VEHICLE VEHGLASS' shader."
+                    f"Araç camı '{obj.name}' için 'VEHICLE VEHGLASS' shader'ını kullanan geometri yok! '{bone.name}' kemiğine bağlı ve 'VEHICLE VEHGLASS' kullanan bir ağ olduğundan emin olun."
                 )
             continue
 
@@ -1311,7 +1300,7 @@ def calculate_frag_vehicle_shattermap_basis(obj: Object, img: Image) -> Matrix:
         matrix.invert()
     except ValueError:
         logger.warning(
-            f"Failed to create shattermap projection matrix for '{obj.name}'. Ensure the object is a flat plane with 4 vertices."
+            f"'{obj.name}' için kırılma haritası izdüşüm matrisi oluşturulamadı. Nesnenin 4 köşeli düz bir düzlem olduğundan emin olun."
         )
         return Matrix()
 
@@ -1357,7 +1346,7 @@ def create_frag_glass_window(
 ) -> FragGlassWindow | None:
     mesh_obj, col_obj = find_frag_glass_window_mesh_and_col(frag_obj, glass_window_bone)
     if mesh_obj is None or col_obj is None:
-        logger.warning(f"Glass window '{glass_window_bone.name}' is missing the mesh and/or collision. Skipping...")
+        logger.warning(f"Cam pencere '{glass_window_bone.name}' ağ ve/veya çarpışmaya sahip değil. Atlanıyor...")
         return None
 
     # calculate properties from the mesh
@@ -1365,21 +1354,21 @@ def create_frag_glass_window(
     mesh = mesh_obj_eval.to_mesh()
     mesh_planes = mesh_linked_triangles(mesh)
     if len(mesh_planes) != 2:
-        logger.warning(f"Glass window '{glass_window_bone.name}' requires 2 separate planes in mesh.")
+        logger.warning(f"Cam pencere '{glass_window_bone.name}' ağında 2 ayrı düzlem gerektirir.")
         if len(mesh_planes) < 2:
             mesh_obj_eval.to_mesh_clear()
             return None  # need at least 2 planes to continue
 
     plane_a, plane_b = mesh_planes[:2]
     if len(plane_a) != 2 or len(plane_b) != 2:
-        logger.warning(f"Glass window '{glass_window_bone.name}' mesh planes need to be made up of 2 triangles each.")
+        logger.warning(f"Cam pencere '{glass_window_bone.name}' ağ düzlemlerinin her biri 2 üçgenden oluşmalıdır.")
         if len(plane_a) < 2 or len(plane_b) < 2:
             mesh_obj_eval.to_mesh_clear()
             return None  # need at least 2 tris in each plane to continue
 
     normals = (plane_a[0].normal, plane_a[1].normal, plane_b[0].normal, plane_b[1].normal)
     if any(a.cross(b).length_squared > float_info.epsilon for a, b in combinations(normals, 2)):
-        logger.warning(f"Glass window '{glass_window_bone.name}' mesh planes are not parallel.")
+        logger.warning(f"Cam pencere '{glass_window_bone.name}' ağ düzlemleri paralel değil.")
 
     # calculate UV min/max (unused by the game)
     uvs = np.empty((len(mesh.loops), 2), dtype=np.float32)
@@ -1427,7 +1416,7 @@ def create_frag_glass_window(
         shader_index = -1
 
     if shader_index == -1:
-        logger.warning(f"Glass window '{glass_window_bone.name}' mesh is missing a material.")
+        logger.warning(f"Cam pencere '{glass_window_bone.name}' ağında malzeme eksik.")
 
     # calculate bounds offset front/back
     world_transform = mesh_obj_eval.matrix_world

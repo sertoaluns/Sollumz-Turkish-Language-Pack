@@ -19,7 +19,7 @@ from bpy.types import (
 class SOLLUMZ_OT_vertex_paint_multiproxy(Operator):
     bl_idname = "sollumz.vertex_paint_multiproxy"
     bl_label = "Enter Multi-Object Vertex Paint"
-    bl_description = "Vertex paint across all selected objects simultaneously through a proxy object"
+    bl_description = "Vekil nesne üzerinden tüm seçili nesnelerde aynı anda köşe boyama yap"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -50,8 +50,7 @@ class SOLLUMZ_OT_vertex_paint_multiproxy(Operator):
             bad_attrs = ", ".join(bad_attrs)
             self.report(
                 {"WARNING"},
-                f"Attributes found on different domains! Make sure the following attributes are on the same domain "
-                f"for all selected objects: {bad_attrs}",
+                f"Farklı alanlarda öznitelikler bulundu! Tüm seçili nesnelerde şu özniteliklerin aynı alanda olduğundan emin olun: {bad_attrs}",
             )
             return {"CANCELLED"}
 
@@ -117,7 +116,7 @@ class SOLLUMZ_OT_vertex_paint_multiproxy(Operator):
 class SOLLUMZ_OT_vertex_paint_multiproxy_exit(Operator):
     bl_idname = "sollumz.vertex_paint_multiproxy_exit"
     bl_label = "Exit Multi-Object Vertex Paint"
-    bl_description = "Apply vertex paint changes to the original objects and delete the proxy object"
+    bl_description = "Köşe boyama değişikliklerini orijinal nesnelere uygula ve vekil nesneyi sil"
     bl_options = {"UNDO"}
 
     missing_attributes_mode: EnumProperty(
@@ -125,12 +124,12 @@ class SOLLUMZ_OT_vertex_paint_multiproxy_exit(Operator):
             (
                 "ADD_MISSING",
                 "Add Missing",
-                "Add all attributes to the meshes that don't have them",
+                "Öznitelikleri olmayan ağlara tümünü ekle",
             ),
             (
                 "SKIP_MISSING",
                 "Skip Missing",
-                "Skip missing attributes, only apply attributes that already exist in the meshes",
+                "Eksik öznitelikleri atla, yalnızca ağlarda zaten var olanları uygula",
             ),
         ),
         name="Missing Attributes Mode",

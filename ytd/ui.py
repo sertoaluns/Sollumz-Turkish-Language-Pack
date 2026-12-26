@@ -65,7 +65,7 @@ class SOLLUMZ_UL_txd_texture_list(MultiSelectUIListMixin, UIList):
             case int():
                 icon_str, icon_value = "NONE", icon
             case _:
-                raise ValueError(f"Invalid item icon. Only str or int supported, got '{icon}'")
+                raise ValueError(f"Geçersiz öğe simgesi. Yalnızca str veya int desteklenir, alınan: '{icon}'")
 
         selection_indices = collection.selection_indices
         is_selected = len(selection_indices) > 1 and any(i.index == index for i in selection_indices)
@@ -195,7 +195,7 @@ class SOLLUMZ_UL_txd_source_image_list(MultiSelectUIListMixin, UIList):
             case int():
                 icon_str, icon_value = "NONE", icon
             case _:
-                raise ValueError(f"Invalid item icon. Only str or int supported, got '{icon}'")
+                raise ValueError(f"Geçersiz öğe simgesi. Yalnızca str veya int desteklenir, alınan: '{icon}'")
 
         selection_indices = collection.selection_indices
         is_selected = len(selection_indices) > 1 and any(i.index == index for i in selection_indices)

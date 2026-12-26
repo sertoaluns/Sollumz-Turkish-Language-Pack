@@ -56,7 +56,7 @@ def migrate_if_needed(category):
     try:
         presets = converter(xml_path)
     except Exception as e:
-        logger.error(f"Presets: legacy XML conversion for '{category.game}/{category.id}' failed: {e}")
+        logger.error(f"Ön ayarlar: '{category.game}/{category.id}' için eski XML dönüştürmesi başarısız oldu: {e}")
         return None
 
     store.save_presets(category, presets)
@@ -67,9 +67,9 @@ def migrate_if_needed(category):
             bak.unlink()
         os.replace(str(xml_path), str(bak))
     except OSError as e:
-        logger.error(f"Presets: could not rename legacy XML to .bak: {e}")
+        logger.error(f"Ön ayarlar: eski XML .bak olarak yeniden adlandırılamadı: {e}")
 
     logger.info(
-        f"Presets: migrated {len(presets)} '{category.game}/{category.id}' preset(s) from {xml_path}"
+        f"Ön ayarlar: {xml_path} konumundan {len(presets)} adet '{category.game}/{category.id}' ön ayarı taşındı"
     )
     return user_json

@@ -9,7 +9,7 @@ from ..properties.ytyp import ArchetypeType
 class SOLLUMZ_OT_mlo_create_instance(Operator):
     bl_idname = "sollumz.mlo_create_instance"
     bl_label = "Create MLO Instance"
-    bl_description = "Create an instance of this MLO that can be placed in maps"
+    bl_description = "Haritalara yerleştirilebilen bir MLO örneği oluştur"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -59,7 +59,7 @@ class SOLLUMZ_OT_mlo_create_instance(Operator):
         instance_obj.select_set(True)
         context.view_layer.objects.active = instance_obj
 
-        self.report({"INFO"}, f"Created MLO instance '{archetype.name}'")
+        self.report({"INFO"}, f"MLO örneği '{archetype.name}' oluşturuldu")
         return {"FINISHED"}
 
 
@@ -67,7 +67,7 @@ class SOLLUMZ_OT_mlo_refresh_instances(Operator):
     bl_idname = "sollumz.mlo_refresh_instances"
     bl_label = "Refresh MLO Instances"
     bl_description = (
-        "Refresh instances of this MLO. Use when added or removed entities are not reflected in existing instances"
+        "Bu MLO örneklerini yenile. Eklenen veya kaldırılan varlıklar mevcut örneklere yansımadığında kullanın"
     )
     bl_options = {"UNDO"}
 
@@ -114,5 +114,5 @@ class SOLLUMZ_OT_mlo_refresh_instances(Operator):
         if archetype.asset is not None:
             collection.instance_offset = archetype.asset.matrix_world.translation
 
-        self.report({"INFO"}, f"Refreshed MLO instances of '{archetype.name}'")
+        self.report({"INFO"}, f"'{archetype.name}' MLO örnekleri yenilendi")
         return {"FINISHED"}

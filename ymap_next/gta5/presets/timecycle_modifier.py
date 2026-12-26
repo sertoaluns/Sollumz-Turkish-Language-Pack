@@ -39,21 +39,21 @@ register_preset_category(TIMECYCLE_MODIFIER_PRESET_CATEGORY)
 class SOLLUMZ_OT_save_timecycle_modifier_preset(PresetSaveOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.save_timecycle_modifier_preset"
     bl_label = "Save Timecycle Modifier Preset"
-    bl_description = "Save current timecycle modifier properties as a named preset"
+    bl_description = "Mevcut zaman döngüsü değiştirici özelliklerini adlandırılmış ön ayar olarak kaydet"
     category = TIMECYCLE_MODIFIER_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_load_timecycle_modifier_preset(PresetLoadOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.load_timecycle_modifier_preset"
     bl_label = "Apply Timecycle Modifier Preset"
-    bl_description = "Apply a saved timecycle modifier preset"
+    bl_description = "Kayıtlı zaman döngüsü ön ayarını uygula"
     category = TIMECYCLE_MODIFIER_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_delete_timecycle_modifier_preset(PresetDeleteOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.delete_timecycle_modifier_preset"
     bl_label = "Delete Timecycle Modifier Preset"
-    bl_description = "Remove a saved timecycle modifier preset"
+    bl_description = "Kayıtlı zaman döngüsü ön ayarını kaldır"
     category = TIMECYCLE_MODIFIER_PRESET_CATEGORY
 
 

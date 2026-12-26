@@ -39,21 +39,21 @@ register_preset_category(CARGEN_PRESET_CATEGORY)
 class SOLLUMZ_OT_save_cargen_preset(PresetSaveOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.save_cargen_preset"
     bl_label = "Save Car Generator Preset"
-    bl_description = "Save current car generator properties as a named preset"
+    bl_description = "Mevcut araç oluşturucu özelliklerini adlandırılmış ön ayar olarak kaydet"
     category = CARGEN_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_load_cargen_preset(PresetLoadOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.load_cargen_preset"
     bl_label = "Apply Car Generator Preset"
-    bl_description = "Apply a saved car generator preset"
+    bl_description = "Kayıtlı araç oluşturucu ön ayarını uygula"
     category = CARGEN_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_delete_cargen_preset(PresetDeleteOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.delete_cargen_preset"
     bl_label = "Delete Car Generator Preset"
-    bl_description = "Remove a saved car generator preset"
+    bl_description = "Kayıtlı araç oluşturucu ön ayarını kaldır"
     category = CARGEN_PRESET_CATEGORY
 
 

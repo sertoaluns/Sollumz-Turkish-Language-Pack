@@ -70,15 +70,15 @@ class CableAttr(str, Enum):
     def description(self) -> str:
         match self:
             case CableAttr.RADIUS:
-                return "Determines the size of the cable"
+                return "Kablonun boyutunu belirler"
             case CableAttr.DIFFUSE_FACTOR:
-                return "Interpolation factor for the cable diffuse color: 0 = shader_cableDiffuse, 1 = shader_cableDiffuse2"
+                return "Kablo yayılım rengi için ara değer faktörü: 0 = shader_cableDiffuse, 1 = shader_cableDiffuse2"
             case CableAttr.UM_SCALE:
-                return "Determines how much the cable moves: 0 = no micromovements"
+                return "Kablonun ne kadar hareket edeceğini belirler: 0 = mikro hareket yok"
             case CableAttr.PHASE_OFFSET:
-                return "Applies an offset to the simulation phase. Used to prevent movement of different cables from synchronizing"
+                return "Simülasyon fazına ofset uygular. Farklı kabloların hareketlerinin eşzamanlanmasını önlemek için kullanılır"
             case CableAttr.MATERIAL_INDEX:
-                return "Material slot index"
+                return "Malzeme yuvası indeksi"
             case _:
                 assert False, f"Label not set for cloth attribute '{self}'"
 

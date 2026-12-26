@@ -17,14 +17,14 @@ from ...utils import get_selected_entity, get_selected_mlo_entities_collection
 class SOLLUMZ_OT_save_mlo_entity_preset(PresetSaveOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.save_mlo_entity_preset"
     bl_label = "Save Entity Preset"
-    bl_description = "Save current MLO entity properties as a named preset"
+    bl_description = "Mevcut MLO varlık özelliklerini adlandırılmış ön ayar olarak kaydet"
     category = ENTITY_PRESET_CATEGORY
     get_target = get_selected_entity
 
     @classmethod
     def poll(cls, context):
         if get_selected_entity(context) is None:
-            cls.poll_message_set("Select an MLO entity.")
+            cls.poll_message_set("Bir MLO varlığı seçin.")
             return False
         return True
 
@@ -32,7 +32,7 @@ class SOLLUMZ_OT_save_mlo_entity_preset(PresetSaveOperatorBase, bpy.types.Operat
 class SOLLUMZ_OT_load_mlo_entity_preset(PresetLoadOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.load_mlo_entity_preset"
     bl_label = "Apply Entity Preset"
-    bl_description = "Apply a saved entity preset to the active MLO entity"
+    bl_description = "Kayıtlı varlık ön ayarını aktif MLO varlığına uygula"
     category = ENTITY_PRESET_CATEGORY
     get_target = get_selected_entity
     get_targets = make_get_targets_from_collection(get_selected_mlo_entities_collection)
@@ -40,7 +40,7 @@ class SOLLUMZ_OT_load_mlo_entity_preset(PresetLoadOperatorBase, bpy.types.Operat
     @classmethod
     def poll(cls, context):
         if get_selected_entity(context) is None:
-            cls.poll_message_set("Select an MLO entity.")
+            cls.poll_message_set("Bir MLO varlığı seçin.")
             return False
         return True
 
@@ -48,7 +48,7 @@ class SOLLUMZ_OT_load_mlo_entity_preset(PresetLoadOperatorBase, bpy.types.Operat
 class SOLLUMZ_OT_delete_mlo_entity_preset(PresetDeleteOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.delete_mlo_entity_preset"
     bl_label = "Delete Entity Preset"
-    bl_description = "Remove a saved entity preset"
+    bl_description = "Kayıtlı varlık ön ayarını kaldır"
     category = ENTITY_PRESET_CATEGORY
 
 

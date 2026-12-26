@@ -64,7 +64,7 @@ class SOLLUMZ_OT_convert_to_drawable(bpy.types.Operator):
         selected_meshes = [obj for obj in context.selected_objects if obj.type == "MESH"]
 
         if not selected_meshes:
-            self.report({"INFO"}, "No mesh objects selected!")
+            self.report({"INFO"}, "Hiçbir ağ (mesh) nesnesi seçilmedi!")
             return {"CANCELLED"}
 
         auto_embed_col = context.scene.auto_create_embedded_col
@@ -78,7 +78,7 @@ class SOLLUMZ_OT_convert_to_drawable(bpy.types.Operator):
         else:
             self.convert_to_single_drawable(context, selected_meshes, auto_embed_col, do_center)
 
-        self.report({"INFO"}, "Successfully converted all selected objects to a Drawable.")
+        self.report({"INFO"}, "Seçili tüm nesneler başarıyla Drawable'a dönüştürüldü.")
 
         return {"FINISHED"}
 
@@ -140,13 +140,13 @@ class SOLLUMZ_OT_convert_to_drawable_model(bpy.types.Operator):
             obj for obj in context.selected_objects if obj.type == "MESH"]
 
         if not selected_meshes:
-            self.report({"INFO"}, f"No mesh objects selected!")
+            self.report({"INFO"}, "Hiçbir ağ (mesh) nesnesi seçilmedi!")
             return {"CANCELLED"}
 
         for obj in selected_meshes:
             convert_obj_to_model(obj)
             self.report(
-                {"INFO"}, f"Converted {obj.name} to a {SOLLUMZ_UI_NAMES[SollumType.DRAWABLE_MODEL]}.")
+                {"INFO"}, f"{obj.name}, {SOLLUMZ_UI_NAMES[SollumType.DRAWABLE_MODEL]} olarak dönüştürüldü.")
 
         return {"FINISHED"}
 
@@ -168,7 +168,7 @@ class SOLLUMZ_OT_apply_bone_properties_to_armature(SOLLUMZ_OT_base, bpy.types.Op
             bone = pbone.bone
             set_recommended_bone_properties(bone)
 
-        self.message(f"Apply bone properties to armature: {armature.name}")
+        self.message(f"İskelete kemik özellikleri uygulandı: {armature.name}")
         return True
 
 
@@ -188,21 +188,21 @@ class SOLLUMZ_OT_apply_bone_properties_to_selected_bones(SOLLUMZ_OT_base, bpy.ty
             set_recommended_bone_properties(bone)
             count += 1
 
-        self.message(f"Apply bone properties to {count} bone(s)")
+        self.message(f"{count} kemiğe kemik özellikleri uygulandı")
         return True
 
 
 class BonePoseModeRestrictedHelper:
     @classmethod
     def poll(cls, context: Context):
-        cls.poll_message_set("Must be in object mode or pose mode.")
+        cls.poll_message_set("Nesne veya Poz modunda olmalısınız.")
         return context.mode == "POSE" and len(context.selected_pose_bones) > 0
 
 
 class SOLLUMZ_OT_clear_bone_flags(bpy.types.Operator, BonePoseModeRestrictedHelper):
     bl_idname = "sollumz.removeboneflags"
     bl_label = "Remove Bone Flags"
-    bl_description = "Remove all bone flags for selected bones"
+    bl_description = "Seçili kemiklerin tüm bayraklarını kaldır"
     bl_options = {"REGISTER", "UNDO"}
 
     def execute(self, context):
@@ -210,14 +210,14 @@ class SOLLUMZ_OT_clear_bone_flags(bpy.types.Operator, BonePoseModeRestrictedHelp
         for pBone in selected_bones:
             pBone.bone.bone_properties.flags.clear()
         tag_redraw(context)
-        self.report({'INFO'}, "Flags Removed")
+        self.report({'INFO'}, "Kaldırılan Bayraklar")
         return {'FINISHED'}
 
 
 class SOLLUMZ_OT_rotation_bone_flags(bpy.types.Operator, BonePoseModeRestrictedHelper):
     bl_idname = "sollumz.rotationboneflags"
     bl_label = "Add Rotation Flags"
-    bl_description = "Add rotation flags for selected bones"
+    bl_description = "Seçili kemikler için döndürme bayrağı ekle"
 
     def execute(self, context):
         selected_bones = context.selected_pose_bones
@@ -229,14 +229,14 @@ class SOLLUMZ_OT_rotation_bone_flags(bpy.types.Operator, BonePoseModeRestrictedH
             new_flag = pBone.bone.bone_properties.flags.add()
             new_flag.name = "RotZ"
         tag_redraw(context)
-        self.report({'INFO'}, f'Rotation Flags Added for {len(selected_bones)} bone(s)')
+        self.report({'INFO'}, f"{len(selected_bones)} kemik için döndürme bayrağı eklendi")
         return {'FINISHED'}
 
 
 class SOLLUMZ_OT_translation_bone_flags(bpy.types.Operator, BonePoseModeRestrictedHelper):
     bl_idname = "sollumz.transformboneflags"
     bl_label = "Add Translation Flags"
-    bl_description = "Add translation flags for selected bones"
+    bl_description = "Seçili kemikler için öteleme bayrağı ekle"
 
     def execute(self, context):
         selected_bones = context.selected_pose_bones
@@ -248,14 +248,14 @@ class SOLLUMZ_OT_translation_bone_flags(bpy.types.Operator, BonePoseModeRestrict
             new_flag = pBone.bone.bone_properties.flags.add()
             new_flag.name = "TransZ"
         tag_redraw(context)
-        self.report({'INFO'}, f'Translation Flags Added for {len(selected_bones)} bone(s)')
+        self.report({'INFO'}, f"{len(selected_bones)} kemik için öteleme bayrağı eklendi")
         return {'FINISHED'}
 
 
 class SOLLUMZ_OT_scale_bone_flags(bpy.types.Operator, BonePoseModeRestrictedHelper):
     bl_idname = "sollumz.scaleboneflags"
     bl_label = "Add Scale Flags"
-    bl_description = "Add scale flags for selected bones"
+    bl_description = "Seçili kemikler için ölçek bayrağı ekle"
 
     def execute(self, context):
         selected_bones = context.selected_pose_bones
@@ -267,7 +267,7 @@ class SOLLUMZ_OT_scale_bone_flags(bpy.types.Operator, BonePoseModeRestrictedHelp
             new_flag = pBone.bone.bone_properties.flags.add()
             new_flag.name = "ScaleZ"
         tag_redraw(context)
-        self.report({'INFO'}, f'Scale Flags Added for {len(selected_bones)} bone(s)')
+        self.report({'INFO'}, f"{len(selected_bones)} kemik için ölçek bayrağı eklendi")
         return {'FINISHED'}
 
 
@@ -332,13 +332,13 @@ class OperatorMoveShaderDownBase:
 class SOLLUMZ_OT_move_shader_up(OperatorMoveShaderUpBase, bpy.types.Operator):
     bl_idname = "sollumz.move_shader_up"
     bl_label = "Up"
-    bl_description = "Move shader up in the rendering order"
+    bl_description = "Shader'ı çizim sırasında yukarı taşı"
 
 
 class SOLLUMZ_OT_move_shader_to_top(OperatorMoveShaderUpBase, bpy.types.Operator):
     bl_idname = "sollumz.move_shader_to_top"
     bl_label = "Move To Top"
-    bl_description = "Move shader to the top in the rendering order"
+    bl_description = "Shader'ı çizim sırasında en üste taşı"
 
     move_to_top = True
 
@@ -346,13 +346,13 @@ class SOLLUMZ_OT_move_shader_to_top(OperatorMoveShaderUpBase, bpy.types.Operator
 class SOLLUMZ_OT_move_shader_down(OperatorMoveShaderDownBase, bpy.types.Operator):
     bl_idname = "sollumz.move_shader_down"
     bl_label = "Down"
-    bl_description = "Move shader down in the rendering order"
+    bl_description = "Shader'ı çizim sırasında aşağı taşı"
 
 
 class SOLLUMZ_OT_move_shader_to_bottom(OperatorMoveShaderDownBase, bpy.types.Operator):
     bl_idname = "sollumz.move_shader_to_bottom"
     bl_label = "Move To Bottom"
-    bl_description = "Move shader to the bottom in the rendering order"
+    bl_description = "Shader'ı çizim sırasında en alta taşı"
 
     move_to_bottom = True
 
@@ -361,7 +361,7 @@ class SOLLUMZ_OT_order_shaders(bpy.types.Operator):
     bl_idname = "sollumz.order_shaders"
     bl_label = "Order Shaders"
     bl_options = {"UNDO"}
-    bl_description = "Determine shader rendering order"
+    bl_description = "Shader çizim sırasını belirle"
 
     def draw(self, context):
         layout = self.layout
@@ -440,7 +440,7 @@ class SOLLUMZ_OT_add_child_of_constraint(bpy.types.Operator):
     bl_idname = "sollumz.add_child_of_constraint"
     bl_label = "Add Bone Constraint"
     bl_options = {"REGISTER", "UNDO"}
-    bl_description = "Add Child Of constraint to the selected Drawable Model and set the proper constraint properties"
+    bl_description = "Seçili Drawable Modeline Child Of kısıtlaması ekle ve uygun kısıtlama özelliklerini ayarla"
 
     @classmethod
     def poll(self, context):
@@ -452,7 +452,7 @@ class SOLLUMZ_OT_add_child_of_constraint(bpy.types.Operator):
 
             if parent_obj is None or parent_obj.type != "ARMATURE":
                 self.report(
-                    {"INFO"}, f"{obj.name} must be parented to a Drawable armature, or Drawable that is parented to a Fragment!")
+                    {"INFO"}, f"{obj.name} bir Drawable iskeletine veya bir Fragment'e bağlı Drawable'a bağlı olmalıdır!")
                 return {"CANCELLED"}
 
             add_child_of_bone_constraint(obj, armature_obj=parent_obj)
@@ -464,7 +464,7 @@ class SOLLUMZ_OT_add_armature_modifier_constraint(bpy.types.Operator):
     bl_idname = "sollumz.add_armature_modifier"
     bl_label = "Add Armature Modifier"
     bl_options = {"REGISTER", "UNDO"}
-    bl_description = "Add armature modifier to object with first Sollumz parent as the modifier object"
+    bl_description = "İlk Sollumz üst nesnesi ile nesneye iskelet değiştiricisi ekle"
 
     @classmethod
     def poll(self, context):
@@ -477,12 +477,12 @@ class SOLLUMZ_OT_add_armature_modifier_constraint(bpy.types.Operator):
 
             if parent_obj is None or not is_drawable_model:
                 self.report(
-                    {"INFO"}, f"{obj.name} must be a Drawable Model and parented to a Drawable!")
+                    {"INFO"}, f"{obj.name} bir Drawable Modeli olmalı ve bir Drawable'a bağlı olmalıdır!")
                 return {"CANCELLED"}
 
             if parent_obj.type != "ARMATURE":
                 self.report(
-                    {"INFO"}, f"{obj.name} must be parented to a Drawable armature, or Drawable that is parented to a Fragment!")
+                    {"INFO"}, f"{obj.name} bir Drawable iskeletine veya bir Fragment'e bağlı Drawable'a bağlı olmalıdır!")
                 return {"CANCELLED"}
 
             add_armature_modifier(obj, parent_obj)
@@ -494,7 +494,7 @@ class SOLLUMZ_OT_set_correct_child_of_space(bpy.types.Operator):
     bl_idname = "sollumz.set_correct_child_of_space"
     bl_label = "Set correct space for bone parenting"
     bl_options = {"REGISTER", "UNDO"}
-    bl_description = "Sets the owner space and target space such that it behaves the same way as bone parenting"
+    bl_description = "Sahip ve hedef uzayını kemik ebeveynliği gibi davranacak şekilde ayarlar"
 
     @classmethod
     def poll(self, context):
@@ -511,7 +511,7 @@ class SOLLUMZ_OT_extract_lods(bpy.types.Operator):
     bl_idname = "sollumz.extract_lods"
     bl_label = "Extract LODs"
     bl_options = {"REGISTER", "UNDO"}
-    bl_description = "Extract all meshes of the selected Drawable Model into separate objects"
+    bl_description = "Seçili Drawable Modelinin tüm ağlarını ayrı nesnelere çıkar"
 
     @classmethod
     def poll(self, context):
@@ -571,7 +571,7 @@ class SOLLUMZ_OT_uv_maps_rename_by_order(bpy.types.Operator):
             selected_meshes.append(context.active_object)
 
         if not selected_meshes:
-            self.report({"INFO"}, "No mesh objects selected!")
+            self.report({"INFO"}, "Hiçbir ağ (mesh) nesnesi seçilmedi!")
             return {"CANCELLED"}
 
         for mesh_obj in selected_meshes:
@@ -596,7 +596,7 @@ class SOLLUMZ_OT_uv_maps_add_missing(bpy.types.Operator):
             selected_meshes.append(context.active_object)
 
         if not selected_meshes:
-            self.report({"INFO"}, "No mesh objects selected!")
+            self.report({"INFO"}, "Hiçbir ağ (mesh) nesnesi seçilmedi!")
             return {"CANCELLED"}
 
         for mesh_obj in selected_meshes:
@@ -621,7 +621,7 @@ class SOLLUMZ_OT_color_attrs_rename_by_order(bpy.types.Operator):
             selected_meshes.append(context.active_object)
 
         if not selected_meshes:
-            self.report({"INFO"}, "No mesh objects selected!")
+            self.report({"INFO"}, "Hiçbir ağ (mesh) nesnesi seçilmedi!")
             return {"CANCELLED"}
 
         for mesh_obj in selected_meshes:
@@ -646,7 +646,7 @@ class SOLLUMZ_OT_color_attrs_add_missing(bpy.types.Operator):
             selected_meshes.append(context.active_object)
 
         if not selected_meshes:
-            self.report({"INFO"}, "No mesh objects selected!")
+            self.report({"INFO"}, "Hiçbir ağ (mesh) nesnesi seçilmedi!")
             return {"CANCELLED"}
 
         for mesh_obj in selected_meshes:

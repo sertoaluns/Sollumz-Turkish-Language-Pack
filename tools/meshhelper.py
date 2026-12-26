@@ -81,7 +81,7 @@ def create_cylinder(mesh, radius=1, length=2, axis="Y"):
         case "Z":
             rot_mat = Matrix()
         case _:
-            raise ValueError(f"Invalid axis '{axis}'")
+            raise ValueError(f"Geçersiz eksen '{axis}'")
     bm = bmesh.new()
     bmesh.ops.create_cone(
         bm,
@@ -104,9 +104,9 @@ def create_disc(mesh, radius=1, length=0.08):
 
 def create_capsule(mesh, radius=0.5, length=2, axis="Y"):
     if radius <= 0:
-        raise ValueError("Cannot create capsule with a radius of 0 or negative!")
+        raise ValueError("0 veya negatif yarıçaplı kapsül oluşturulamaz!")
     if length < 0:
-        raise ValueError("Cannot create capsule with a negative length!")
+        raise ValueError("Negatif uzunlukla kapsül oluşturulamaz!")
 
     match axis:
         case "X":
@@ -116,7 +116,7 @@ def create_capsule(mesh, radius=0.5, length=2, axis="Y"):
         case "Z":
             rot_mat = Matrix()
         case _:
-            raise ValueError(f"Invalid axis '{axis}'")
+            raise ValueError(f"Geçersiz eksen '{axis}'")
 
     def _hemisphere_section(radius, z_offset, segments, start_theta, end_theta):
         theta = np.linspace(start_theta, end_theta, segments // 4 + 1)

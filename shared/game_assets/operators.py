@@ -84,13 +84,12 @@ class SOLLUMZ_OT_build_game_asset_library(Operator):
     bl_idname = "sollumz.build_game_asset_library"
     bl_label = "Build Asset Library"
     bl_description = (
-        "Import .ytyp game files from a directory and create .blend asset library files "
-        "in the configured Shared Assets directory"
+        "Bir dizinden .ytyp oyun dosyalarını içe aktar ve yapılandırılan Paylaşılan Varlıklar dizininde .blend kütüphane dosyaları oluştur"
     )
 
     directory: StringProperty(
         name="Source Directory",
-        description="Directory containing .ytyp files and their assets",
+        description=".ytyp dosyalarını ve varlıklarını içeren dizin",
         subtype="DIR_PATH",
         options={"HIDDEN"},
     )
@@ -103,38 +102,36 @@ class SOLLUMZ_OT_build_game_asset_library(Operator):
 
     output_directory: StringProperty(
         name="Output Directory",
-        description="Directory where .blend libraries should be saved",
+        description=".blend kütüphanelerinin kaydedileceği dizin",
         subtype="DIR_PATH",
         options={"HIDDEN", "SKIP_SAVE"},
     )
 
     output_directory_choice: EnumProperty(
         name="Output Library",
-        description="Which directory to write the .blend libraries into",
+        description=".blend kütüphanelerinin yazılacağı dizin",
         items=_output_directory_choice_items,
         options={"SKIP_SAVE"},
     )
     new_output_directory_name: StringProperty(
         name="Name",
-        description="Name of the new asset library",
+        description="Yeni varlık kütüphanesinin adı",
     )
     new_output_directory_path: StringProperty(
         name="Path",
-        description="Path to a directory where to store the new asset library",
+        description="Yeni varlık kütüphanesinin saklanacağı dizin yolu",
     )
 
     pattern: StringProperty(
         name="Pattern",
         description=(
-            "Regular expression matched against .ytyp file names to filter which ones are imported. "
-            "Leave empty to import all"
+            "Hangi .ytyp dosyalarının içe aktarılacağını filtrelemek için düzenli ifade (regex). Hepsini içe aktarmak için boş bırakın"
         ),
     )
     num_subprocesses: IntProperty(
         name="Subprocesses",
         description=(
-            "Number of Blender subprocesses to spawn for building libraries in parallel. "
-            "Each worker runs a separate Blender instance, so higher values build faster but use more memory and CPU"
+            "Kütüphaneleri paralel oluşturmak için başlatılacak Blender alt işlem sayısı. Her çalışan ayrı bir Blender örneği açar; yüksek değerler hızlıdır ancak daha fazla bellek ve işlemci kullanır"
         ),
         default=max(1, os.cpu_count() // 4),
         min=1,
@@ -145,7 +142,7 @@ class SOLLUMZ_OT_build_game_asset_library(Operator):
     def poll(cls, context):
         if bpy.app.version < (4, 2, 0):
             # Currently, we use Blender CLI commands to spawn the subprocess workers which were added in 4.2.
-            cls.poll_message_set("Cannot build library on this Blender version. Update to Blender 4.2 or newer.")
+            cls.poll_message_set("Bu Blender sürümünde kütüphane oluşturulamaz. Blender 4.2 veya üzerine güncelleyin.")
             return False
 
         return True
@@ -176,7 +173,7 @@ class SOLLUMZ_OT_build_game_asset_library(Operator):
                 try:
                     new_directory.mkdir(parents=True, exist_ok=True)
                 except FileExistsError:
-                    self.report({"ERROR"}, f"Expected a directory, not a file: {str(new_directory)}")
+                    self.report({"ERROR"}, f"Dosya değil, dizin bekleniyordu: {str(new_directory)}")
                     return {"CANCELLED"}
 
                 self.output_directory = self.new_output_directory_path
@@ -185,7 +182,7 @@ class SOLLUMZ_OT_build_game_asset_library(Operator):
                 )
             else:
                 if not prefs.shared_assets_directories:
-                    self.report({"ERROR"}, "No Shared Assets directory configured. Add one in Preferences > Sollumz.")
+                    self.report({"ERROR"}, "Paylaşılan Varlıklar dizini yapılandırılmamış. Tercihler > Sollumz altında ekleyin.")
                     return {"CANCELLED"}
 
                 configured_paths = [d.path for d in prefs.shared_assets_directories if d.path]
@@ -193,7 +190,7 @@ class SOLLUMZ_OT_build_game_asset_library(Operator):
                     if self.output_directory_choice and self.output_directory_choice in configured_paths:
                         self.output_directory = self.output_directory_choice
                     else:
-                        self.report({"WARNING"}, "No output library selected; using the first configured directory.")
+                        self.report({"WARNING"}, "Çıktı kütüphanesi seçilmedi; yapılandırılan ilk dizin kullanılıyor.")
                         self.output_directory = configured_paths[0]
                 else:
                     self.output_directory = configured_paths[0]
@@ -203,7 +200,7 @@ class SOLLUMZ_OT_build_game_asset_library(Operator):
 
         source_directory = Path(bpy.path.abspath(self.directory))
         if not source_directory.is_dir():
-            self.report({"ERROR"}, f"Source directory does not exist: '{source_directory}'")
+            self.report({"ERROR"}, f"Kaynak dizin mevcut değil: '{source_directory}'")
             return {"CANCELLED"}
 
         work_iter = build_library(
@@ -235,7 +232,7 @@ def _timer_do_work(work_iter):
 class SOLLUMZ_OT_rebuild_game_asset_cache(Operator):
     bl_idname = "sollumz.rebuild_game_asset_cache"
     bl_label = "Debug - Rebuild Asset Cache"
-    bl_description = "Rebuild the SQLite asset cache from existing .blend files in the Shared Assets directory"
+    bl_description = "Paylaşılan Varlıklar dizinindeki mevcut .blend dosyalarından SQLite varlık önbelleğini yeniden oluştur"
     bl_options = {"UNDO"}
 
     @classmethod
@@ -246,7 +243,7 @@ class SOLLUMZ_OT_rebuild_game_asset_cache(Operator):
     def execute(self, context):
         prefs = get_addon_preferences(context)
         if not prefs.shared_assets_directories:
-            self.report({"ERROR"}, "No Shared Assets directory configured.")
+            self.report({"ERROR"}, "Paylaşılan Varlıklar dizini yapılandırılmamış.")
             return {"CANCELLED"}
 
         directories = []
@@ -255,16 +252,16 @@ class SOLLUMZ_OT_rebuild_game_asset_cache(Operator):
                 continue
             path = Path(bpy.path.abspath(d.path))
             if not path.is_dir():
-                self.report({"WARNING"}, f"Shared Assets directory does not exist, skipping: '{path}'")
+                self.report({"WARNING"}, f"Paylaşılan Varlıklar dizini mevcut değil, atlanıyor: '{path}'")
                 continue
             directories.append(path)
 
         if not directories:
-            self.report({"ERROR"}, "No valid Shared Assets directories found.")
+            self.report({"ERROR"}, "Geçerli Paylaşılan Varlıklar dizini bulunamadı.")
             return {"CANCELLED"}
 
         build_library_cache(directories)
-        self.report({"INFO"}, f"Asset cache rebuilt at '{asset_cache_path()}'")
+        self.report({"INFO"}, f"Varlık önbelleği '{asset_cache_path()}' konumunda yeniden oluşturuldu")
         return {"FINISHED"}
 
 
@@ -295,12 +292,12 @@ def _validated_game_directory(operator: Operator, context) -> Path | None:
     returns `None` if it is not a game installation.
     """
     if not operator.directory:
-        logger.error("No GTA V installation directory selected.")
+        logger.error("GTA V kurulum dizini seçilmedi.")
         return None
 
     game_dir = Path(bpy.path.abspath(operator.directory))
     if not is_game_installation(game_dir):
-        logger.error(f"'{operator.directory}' is not a GTA V installation directory.")
+        logger.error(f"'{operator.directory}' bir GTA V kurulum dizini değil.")
         return None
 
     save_game_directory(game_dir, context)
@@ -329,7 +326,7 @@ def _find_game_asset_files_batch(
         for asset_name, ytyp_name in assets:
             files = find_game_asset_files(game_dir, asset_name, ytyp_name, ytyp_cache=ytyp_cache)
             if files is None:
-                logger.error(f"Could not find the game files of '{asset_name}'.")
+                logger.error(f"'{asset_name}' oyun dosyaları bulunamadı.")
             found_files.append(files)
         return found_files
 
@@ -384,7 +381,7 @@ class GameDirectoryOperatorMixin:
     # SKIP_SAVE so a directory remembered from a previous run doesn't take priority over the one in the preferences
     directory: StringProperty(
         name="Game Directory",
-        description="GTA V installation directory",
+        description="GTA V kurulum dizini",
         subtype="DIR_PATH",
         options={"HIDDEN", "SKIP_SAVE"},
     )
@@ -406,9 +403,7 @@ class SOLLUMZ_OT_import_library_asset_from_game_installation(GameDirectoryOperat
     bl_idname = "sollumz.import_library_asset_from_game_installation"
     bl_label = "Import from Game Installation"
     bl_description = (
-        "Search the game installation directory for the files of the selected assets and import them with all their "
-        "data (LODs, collisions, lights, skeleton, etc.), instead of the simplified models stored in the asset "
-        "library"
+        "Kütüphanedeki basitleştirilmiş modeller yerine seçili varlıkların dosyalarını oyun kurulum dizininde arayıp tüm verileriyle (LOD, çarpışma, ışık, iskelet vb.) içe aktar"
     )
     bl_options = {"UNDO"}
 
@@ -431,9 +426,9 @@ class SOLLUMZ_OT_import_library_asset_from_game_installation(GameDirectoryOperat
             any_game_asset = True
 
         if any_game_asset:
-            cls.poll_message_set("Importing interiors from game installation is not supported")
+            cls.poll_message_set("Oyun kurulumundan iç mekan içe aktarma desteklenmiyor")
         else:
-            cls.poll_message_set("No game asset selected")
+            cls.poll_message_set("Oyun varlığı seçilmedi")
         return False
 
     @classmethod
@@ -462,7 +457,7 @@ class SOLLUMZ_OT_import_library_asset_from_game_installation(GameDirectoryOperat
                 return {"CANCELLED"}
 
             if not self.assets:
-                logger.error("No game asset selected.")
+                logger.error("Oyun varlığı seçilmedi.")
                 return {"CANCELLED"}
 
             assets = []
@@ -470,7 +465,7 @@ class SOLLUMZ_OT_import_library_asset_from_game_installation(GameDirectoryOperat
                 asset_name = remove_number_suffix(item.asset_name).lower()
                 if item.is_interior:
                     logger.warning(
-                        f"Importing interiors from game installation is not supported, skipping '{asset_name}'."
+                        f"Oyun kurulumundan iç mekan içe aktarma desteklenmiyor, '{asset_name}' atlanıyor."
                     )
                     continue
                 assets.append((asset_name, item.ytyp_name))
@@ -492,7 +487,7 @@ class SOLLUMZ_OT_import_library_asset_from_game_installation(GameDirectoryOperat
             imported = f"{len(found_files)} assets"
         self.report(
             {"WARNING"} if errors or any_skipped else {"INFO"},
-            f"Imported {imported} in {time.time() - start_time:.2f} seconds",
+            f"{imported}, {time.time() - start_time:.2f} saniyede içe aktarıldı",
         )
         return {"FINISHED"}
 
@@ -527,7 +522,7 @@ def _collect_entity_objects_replacements(
 
         asset_name = remove_number_suffix(obj.name).lower()
         if archetype_info.type == "MLO":
-            logger.warning(f"Importing interiors from game installation is not supported, skipping '{asset_name}'.")
+            logger.warning(f"Oyun kurulumundan iç mekan içe aktarma desteklenmiyor, '{asset_name}' atlanıyor.")
             continue
 
         replacement = replacements.setdefault(
@@ -607,7 +602,7 @@ def _replace_entity_objects(
 
             model = imported_models.get(name_to_hash(replacement.asset_name), None)
             if model is None:
-                logger.error(f"Could not find the imported model of '{replacement.asset_name}'.")
+                logger.error(f"'{replacement.asset_name}' için içe aktarılan model bulunamadı.")
                 continue
 
         model_objects = get_object_with_children_recursive(model, hierarchy)
@@ -729,7 +724,7 @@ class GameAssetObjectsFromGameInstallationOperatorBase(GameDirectoryOperatorMixi
             any_game_asset = True
 
         if any_game_asset:
-            cls.poll_message_set("Importing interiors from game installation is not supported")
+            cls.poll_message_set("Oyun kurulumundan iç mekan içe aktarma desteklenmiyor")
         else:
             cls.poll_message_set(cls.no_objects_message)
         return False
@@ -784,7 +779,7 @@ class GameAssetObjectsFromGameInstallationOperatorBase(GameDirectoryOperatorMixi
         num_to_replace = sum(len(replacement.objects) for replacement in replacements)
         self.report(
             {"WARNING"} if errors or num_replaced < num_to_replace else {"INFO"},
-            f"Replaced {num_replaced} object(s) in {time.time() - start_time:.2f} seconds",
+            f"{num_replaced} nesne {time.time() - start_time:.2f} saniyede değiştirildi",
         )
         return {"FINISHED"}
 
@@ -812,9 +807,7 @@ class EntityObjectsFromGameInstallationOperatorBase(GameAssetObjectsFromGameInst
 class SOLLUMZ_OT_import_objects_from_game_installation(GameAssetObjectsFromGameInstallationOperatorBase, Operator):
     bl_idname = "sollumz.import_objects_from_game_installation"
     bl_description = (
-        "Replace the selected objects from the game asset library with the import of their models from the game "
-        "installation with all their data (LODs, collisions, lights, etc.). The map and MLO entities linked to them "
-        "are linked to the new objects"
+        "Seçili nesneleri oyun kurulumundan tüm verileriyle (LOD, çarpışma, ışık vb.) içe aktarılan modellerle değiştir. Bağlı harita ve MLO varlıkları yeni nesnelere bağlanır"
     )
 
     @classmethod

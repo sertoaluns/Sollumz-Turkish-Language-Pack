@@ -53,35 +53,35 @@ class ClipTag(bpy.types.PropertyGroup):
     name: bpy.props.StringProperty(name="Name", default="")
 
     start_phase: bpy.props.FloatProperty(
-        name="Start Phase", description="Start phase of the tag",
+        name="Start Phase", description="Etiketin başlangıç fazı",
         default=0, min=0, max=1, step=1, update=on_start_phase_changed)
     end_phase: bpy.props.FloatProperty(
-        name="End Phase", description="End phase of the tag",
+        name="End Phase", description="Etiketin bitiş fazı",
         default=0, min=0, max=1, step=1, update=on_end_phase_changed)
 
     attributes: bpy.props.CollectionProperty(name="Attributes", type=ClipAttribute)
 
     ui_active_attribute_index: bpy.props.IntProperty()
     ui_show_expanded: bpy.props.BoolProperty(
-        name="Show Expanded", description="Show details of the tag",
+        name="Show Expanded", description="Etiket ayrıntılarını göster",
         default=True)
     ui_view_on_timeline: bpy.props.BoolProperty(
-        name="View on Timeline", description="Show tag on the timeline",
+        name="View on Timeline", description="Etiketi zaman çizelgesinde göster",
         default=True)
     ui_timeline_color: bpy.props.FloatVectorProperty(
-        name="Timeline Color", description="Color of the tag on the timeline",
+        name="Timeline Color", description="Etiketin zaman çizelgesindeki rengi",
         default=(1.0, 0.0, 0.0, 1.0), size=4, subtype="COLOR", min=0.0, max=1.0)
     ui_timeline_hovered_start: bpy.props.BoolProperty(
-        name="Timeline Hovered Start", description="Is the tag start marker hovered on the timeline?",
+        name="Timeline Hovered Start", description="Etiket başlangıç işaretçisi zaman çizelgesinde üzerinde mi?",
         default=False, options={"HIDDEN", "SKIP_SAVE"})
     ui_timeline_hovered_end: bpy.props.BoolProperty(
-        name="Timeline Hovered End", description="Is the tag end marker hovered on the timeline?",
+        name="Timeline Hovered End", description="Etiket bitiş işaretçisi zaman çizelgesinde üzerinde mi?",
         default=False, options={"HIDDEN", "SKIP_SAVE"})
     ui_timeline_drag_start: bpy.props.BoolProperty(
-        name="Timeline Drag Start", description="Is the tag start marker being dragged on the timeline?",
+        name="Timeline Drag Start", description="Etiket başlangıç işaretçisi zaman çizelgesinde sürükleniyor mu?",
         default=False, options={"HIDDEN", "SKIP_SAVE"})
     ui_timeline_drag_end: bpy.props.BoolProperty(
-        name="Timeline Drag End", description="Is the tag end marker being dragged on the timeline?",
+        name="Timeline Drag End", description="Etiket bitiş işaretçisi zaman çizelgesinde sürükleniyor mu?",
         default=False, options={"HIDDEN", "SKIP_SAVE"})
 
 
@@ -90,7 +90,7 @@ class ClipProperty(bpy.types.PropertyGroup):
     attributes: bpy.props.CollectionProperty(name="Attributes", type=ClipAttribute)
 
     ui_show_expanded: bpy.props.BoolProperty(
-        name="Show Expanded", default=True, description="Show details of the property")
+        name="Show Expanded", default=True, description="Özellik ayrıntılarını göster")
 
 
 class ClipAnimation(bpy.types.PropertyGroup):
@@ -112,15 +112,15 @@ class ClipAnimation(bpy.types.PropertyGroup):
             update_uv_clip_hash(clip_obj)
 
     start_frame: bpy.props.FloatProperty(
-        name="Start Frame", default=0, min=0, step=100, description="First frame of the playback area")
+        name="Start Frame", default=0, min=0, step=100, description="Oynatma alanının ilk karesi")
     end_frame: bpy.props.FloatProperty(
-        name="End Frame", default=0, min=0, step=100, description="Last frame (inclusive) of the playback area")
+        name="End Frame", default=0, min=0, step=100, description="Oynatma alanının son karesi (dahil)")
 
     animation: bpy.props.PointerProperty(
         name="Animation", type=bpy.types.Object, poll=animations_filter, update=on_animation_changed)
 
     ui_show_expanded: bpy.props.BoolProperty(
-        name="Show Expanded", default=True, description="Show details of the linked animation")
+        name="Show Expanded", default=True, description="Bağlı animasyonun ayrıntılarını göster")
 
 
 class ClipProperties(bpy.types.PropertyGroup):
@@ -128,7 +128,7 @@ class ClipProperties(bpy.types.PropertyGroup):
     name: bpy.props.StringProperty(name="Name", default="")
 
     duration: bpy.props.FloatProperty(
-        name="Duration", description="Duration of the clip in seconds",
+        name="Duration", description="Klibin saniye cinsinden süresi",
         default=0, min=0, subtype="TIME_ABSOLUTE")
 
     animations: bpy.props.CollectionProperty(name="Animations", type=ClipAnimation)

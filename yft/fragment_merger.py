@@ -37,7 +37,7 @@ class FragmentMerger:
 
         if len(self.phys_children) != len(self.phys_children_hi):
             raise ValueError(
-                f"Cannot merge Fragments '{self.frag.name}' and '{self.hi_frag.name}': Both Fragments must have same number of children!")
+                f"'{self.frag.name}' ve '{self.hi_frag.name}' Fragment'leri birleştirilemiyor: İkisinin de aynı sayıda alt öğesi olmalıdır!")
 
     def merge(self) -> Fragment:
         shaders: list[Shader] = self.frag.drawable.shader_group.shaders

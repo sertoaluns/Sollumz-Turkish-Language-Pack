@@ -45,12 +45,12 @@ def is_in_texture(area, position):
 class SOLLUMZ_OT_vertex_paint_pick_palette_color(Operator):
     bl_idname = "sollumz.vertex_paint_pick_palette_color"
     bl_label = "Palette Color Picker"
-    bl_description = "Pick a tint index from a Image Editor and set the vertex brush color channel"
+    bl_description = "Görsel Düzenleyici'den bir ton indeksi seçin ve köşe fırça renk kanalını ayarlayın"
 
     @classmethod
     def poll(cls, context):
         if not get_all_image_editor_areas(context):
-            cls.poll_message_set("No Image Editor open")
+            cls.poll_message_set("Açık Görsel Düzenleyici yok")
             return False
 
         return True
@@ -82,7 +82,7 @@ class SOLLUMZ_OT_vertex_paint_pick_palette_color(Operator):
                         # Since 5.0, brush colors are stored in scene linear color space
                         b = Color((0.0, 0.0, b)).from_srgb_to_scene_linear().b
                     vertex_paint_unified_colors(context).color.b = b
-                    self.report({"INFO"}, f"Picked index: {index}")
+                    self.report({"INFO"}, f"Seçilen indeks: {index}")
                     self._cleanup(context)
                     return {"FINISHED"}
 

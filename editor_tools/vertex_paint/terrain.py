@@ -23,7 +23,7 @@ def apply_terrain_color_attribute(context: Context, attr_index: int):
     mesh = context.active_object.data
     attr_name = get_color_attr_name(attr_index)
     if attr_name not in mesh.color_attributes:
-        logger.warning(f"Mesh has no '{attr_name}' color attribute, active attribute not changed.")
+        logger.warning(f"Ağda '{attr_name}' renk özniteliği yok, aktif öznitelik değiştirilmedi.")
         return
 
     if isolate_get_state(context).base_attr_name == attr_name:
@@ -74,8 +74,7 @@ class SOLLUMZ_OT_vertex_paint_terrain_texture(Operator):
     bl_idname = "sollumz.vertex_paint_terrain_texture"
     bl_label = "Paint Terrain Texture"
     bl_description = (
-        "Apply brush color settings to paint a terrain texture layer and switch to the "
-        f"'{get_color_attr_name(TERRAIN_TEXTURE_BLEND_COLOR_ATTR_INDEX)}' color attribute"
+        f"Arazi doku katmanı boyamak için fırça renk ayarlarını uygula ve '{get_color_attr_name(TERRAIN_TEXTURE_BLEND_COLOR_ATTR_INDEX)}' renk özniteliğine geç"
     )
     bl_options = {"UNDO"}
 
@@ -97,8 +96,7 @@ class SOLLUMZ_OT_vertex_paint_terrain_alpha(Operator):
     bl_idname = "sollumz.vertex_paint_terrain_alpha"
     bl_label = "Paint Terrain Alpha"
     bl_description = (
-        "Apply brush settings to paint a terrain lookup sampler alpha and switch to the "
-        f"'{get_color_attr_name(TERRAIN_LOOKUP_BLEND_COLOR_ATTR_INDEX)}' color attribute"
+        f"Arazi arama örnekleyicisi alfası boyamak için fırça ayarlarını uygula ve '{get_color_attr_name(TERRAIN_LOOKUP_BLEND_COLOR_ATTR_INDEX)}' renk özniteliğine geç"
     )
     bl_options = {"UNDO"}
 

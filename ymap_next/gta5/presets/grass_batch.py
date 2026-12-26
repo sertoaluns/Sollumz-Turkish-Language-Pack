@@ -42,21 +42,21 @@ register_preset_category(GRASS_BATCH_PRESET_CATEGORY)
 class SOLLUMZ_OT_save_grass_batch_preset(PresetSaveOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.save_grass_batch_preset"
     bl_label = "Save Grass Batch Preset"
-    bl_description = "Save current grass batch settings as a named preset"
+    bl_description = "Mevcut çim kümesi ayarlarını adlandırılmış ön ayar olarak kaydet"
     category = GRASS_BATCH_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_load_grass_batch_preset(PresetLoadOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.load_grass_batch_preset"
     bl_label = "Apply Grass Batch Preset"
-    bl_description = "Apply a saved grass batch preset"
+    bl_description = "Kayıtlı çim kümesi ön ayarını uygula"
     category = GRASS_BATCH_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_delete_grass_batch_preset(PresetDeleteOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.delete_grass_batch_preset"
     bl_label = "Delete Grass Batch Preset"
-    bl_description = "Remove a saved grass batch preset"
+    bl_description = "Kayıtlı çim kümesi ön ayarını kaldır"
     category = GRASS_BATCH_PRESET_CATEGORY
 
 

@@ -88,17 +88,16 @@ class ClothAttr(str, Enum):
     def description(self) -> str:
         match self:
             case ClothAttr.PINNED:
-                return "If set, the vertex will be static"
+                return "Ayarlanırsa, köşe (vertex) sabit kalır"
             case ClothAttr.PIN_RADIUS:
-                return "Soft-pinning radius"
+                return "Yumuşak sabitleme yarıçapı"
             case ClothAttr.VERTEX_WEIGHT:
-                return "Determines how heavy each vertex of the cloth mesh is"
+                return "Kumaş ağındaki her köşenin ağırlığını belirler"
             case ClothAttr.INFLATION_SCALE:
-                return "Determines the elasticity of each vertex in the cloth mesh"
+                return "Kumaş ağındaki her köşenin esnekliğini belirler"
             case ClothAttr.FORCE_TRANSFORM:
                 return (
-                    "Apply a transform to the force vector at this vertex. "
-                    "0 = no transform, 1 = rotate right, 2 = rotate left"
+                    "Bu köşedeki kuvvet vektörüne dönüşüm uygular. 0 = dönüşüm yok, 1 = sağa döndür, 2 = sola döndür"
                 )
             case _:
                 assert False, f"Description not set for cloth attribute '{self}'"

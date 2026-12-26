@@ -37,21 +37,21 @@ register_preset_category(ARCHETYPE_PRESET_CATEGORY)
 class SOLLUMZ_OT_save_archetype_preset(PresetSaveOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.save_archetype_preset"
     bl_label = "Save Archetype Preset"
-    bl_description = "Save current archetype properties as a named preset"
+    bl_description = "Mevcut arketip özelliklerini adlandırılmış ön ayar olarak kaydet"
     category = ARCHETYPE_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_load_archetype_preset(PresetLoadOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.load_archetype_preset"
     bl_label = "Apply Archetype Preset"
-    bl_description = "Apply a saved archetype preset to the active archetype"
+    bl_description = "Kayıtlı arketip ön ayarını aktif arketipe uygula"
     category = ARCHETYPE_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_delete_archetype_preset(PresetDeleteOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.delete_archetype_preset"
     bl_label = "Delete Archetype Preset"
-    bl_description = "Remove a saved archetype preset"
+    bl_description = "Kayıtlı arketip ön ayarını kaldır"
     category = ARCHETYPE_PRESET_CATEGORY
 
 

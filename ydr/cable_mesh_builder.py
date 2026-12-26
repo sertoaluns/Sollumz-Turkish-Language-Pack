@@ -35,11 +35,11 @@ class CableMeshBuilder:
 
     def __init__(self, name: str, vertex_arr: NDArray, ind_arr: NDArray[np.uint], mat_inds: NDArray[np.uint], drawable_mats: list[bpy.types.Material]):
         if "Position" not in vertex_arr.dtype.names:
-            raise ValueError("Vertex array must have a 'Position' field!")
+            raise ValueError("Köşe dizisi 'Position' alanına sahip olmalıdır!")
 
         if ind_arr.ndim > 1 or ind_arr.size % 3 != 0:
             raise ValueError(
-                "Indices array should be a 1D array in triangle order and it's size should be divisible by 3!")
+                "İndeks dizisi üçgen sırasına göre 1B bir dizi olmalı ve boyutu 3'e tam bölünmelidir!")
 
         self.vertex_arr = vertex_arr
         self.ind_arr = ind_arr
@@ -192,11 +192,7 @@ class CableMeshBuilder:
                     if has_prev_v0 and has_prev_v2:
                         p0, p2 = uniq_pos[v0], uniq_pos[v2]
                         logger.warning(
-                            f"Cable mesh '{self.name}': corrupted pair at "
-                            f"({p0[0]:.4f}, {p0[1]:.4f}, {p0[2]:.4f}) and "
-                            f"({p2[0]:.4f}, {p2[1]:.4f}, {p2[2]:.4f}) "
-                            f"both already connected, skipping face. "
-                            "Some geometry may be lost."
+                            f"Kablo ağı '{self.name}': ({p0[0]:.4f}, {p0[1]:.4f}, {p0[2]:.4f}) ve ({p2[0]:.4f}, {p2[1]:.4f}, {p2[2]:.4f}) noktalarındaki bozuk çift zaten bağlı, yüz atlanıyor. Geometri kaybolabilir."
                         )
                         continue
                     elif has_prev_v0:
@@ -213,10 +209,7 @@ class CableMeshBuilder:
                             prev_map[v1] != -1):
                         pf, ps = uniq_pos[first], uniq_pos[second]
                         logger.warning(
-                            f"Cable mesh '{self.name}': cannot connect corrupted pair at "
-                            f"({pf[0]:.4f}, {pf[1]:.4f}, {pf[2]:.4f}) and "
-                            f"({ps[0]:.4f}, {ps[1]:.4f}, {ps[2]:.4f}), skipping face. "
-                            "Some geometry may be lost."
+                            f"Kablo ağı '{self.name}': ({pf[0]:.4f}, {pf[1]:.4f}, {pf[2]:.4f}) ve ({ps[0]:.4f}, {ps[1]:.4f}, {ps[2]:.4f}) noktalarındaki bozuk çift bağlanamıyor, yüz atlanıyor. Geometri kaybolabilir."
                         )
                         continue
 
@@ -241,9 +234,7 @@ class CableMeshBuilder:
             if next_map[v1] == src:
                 ps = uniq_pos[src]
                 logger.warning(
-                    f"Cable mesh '{self.name}': mutual connection at "
-                    f"({ps[0]:.4f}, {ps[1]:.4f}, {ps[2]:.4f}), skipping face. "
-                    "Some geometry may be lost."
+                    f"Kablo ağı '{self.name}': ({ps[0]:.4f}, {ps[1]:.4f}, {ps[2]:.4f}) noktasında karşılıklı bağlantı, yüz atlanıyor. Bir miktar geometri kaybolabilir."
                 )
                 continue
 
@@ -330,9 +321,7 @@ class CableMeshBuilder:
 
                 pos = piece_points[0].position
                 logger.warning(
-                    f"Cable mesh '{self.name}': removed single-point piece "
-                    f"at ({pos.x:.4f}, {pos.y:.4f}, {pos.z:.4f}). "
-                    "Some geometry may be lost."
+                    f"Kablo ağı '{self.name}': ({pos.x:.4f}, {pos.y:.4f}, {pos.z:.4f}) noktasındaki tek noktalı parça kaldırıldı. Bir miktar geometri kaybolabilir."
                 )
                 continue
 

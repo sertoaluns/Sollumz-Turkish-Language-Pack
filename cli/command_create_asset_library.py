@@ -229,7 +229,7 @@ def main(argv: list[str]) -> int:
 
     parser = ArgumentParser(
         prog=os.path.basename(sys.argv[0]) + " --command " + CMD_ID,
-        description="Create asset library.",
+        description="Varlık kütüphanesi oluştur.",
     )
     parser.add_argument(
         "-d",

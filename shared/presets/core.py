@@ -103,7 +103,7 @@ def register_preset_category(category: PresetCategory):
         existing = PRESET_CATEGORIES[key]
         if existing is category:
             return  # idempotent
-        raise ValueError(f"preset category '{category.game}/{category.id}' is already registered")
+        raise ValueError(f"'{category.game}/{category.id}' ön ayar kategorisi zaten kayıtlı")
     PRESET_CATEGORIES[key] = category
 
 

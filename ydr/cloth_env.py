@@ -81,15 +81,13 @@ def cloth_env_find_mesh_objects(frag_obj: Object, silent: bool = False) -> list[
                 # More than one cloth material, warning
                 if not silent:
                     logger.warning(
-                        f"Drawable model '{obj.name}' has multiple cloth materials! "
-                        f"This is not supported, only a single cloth material per mesh is supported."
+                        f"Drawable modeli '{obj.name}' birden fazla kumaş malzemesine sahip! Bu desteklenmiyor, ağ başına yalnızca tek kumaş malzemesi desteklenir."
                     )
             case (_, _):
                 # Multiple materials including cloth, warning
                 if not silent:
                     logger.warning(
-                        f"Drawable model '{obj.name}' has a cloth material along with other materials! "
-                        f"This is not supported, only a single cloth material per mesh is supported."
+                        f"Drawable modeli '{obj.name}' başka malzemelerle birlikte kumaş malzemesi içeriyor! Ağ başına yalnızca tek kumaş malzemesi desteklenir."
                     )
 
     return mesh_objs
@@ -153,9 +151,7 @@ def cloth_env_export(frag_obj: Object, drawable: AssetFragDrawable, materials: l
         other_cloth_objs_names = [f"'{o.name}'" for o in other_cloth_objs]
         other_cloth_objs_names = ", ".join(other_cloth_objs_names)
         logger.warning(
-            f"Fragment '{frag_obj.name}' has multiple cloth drawable models! "
-            f"Only a single cloth per fragment is supported, drawable model '{cloth_obj.name}' will be used.\n"
-            f"The following drawable models will be ignored: {other_cloth_objs_names}."
+            f"Fragment '{frag_obj.name}' birden fazla kumaş drawable modeline sahip! Fragment başına yalnızca tek kumaş desteklenir, '{cloth_obj.name}' kullanılacak.\nYoksayılacak modeller: {other_cloth_objs_names}."
         )
 
     with cloth_enter_export_context(frag_obj) as export_context:
@@ -169,8 +165,7 @@ def _cloth_env_export(frag_obj: Object, cloth_obj: Object, drawable: AssetFragDr
     cloth_bone = get_child_of_bone(cloth_obj)
     if cloth_bone is None:
         logger.error(
-            f"Fragment cloth '{cloth_obj.name}' is not attached to a bone! "
-            "Attach it to a bone via a Copy Transforms constraint."
+            f"Fragment kumaşı '{cloth_obj.name}' bir kemiğe bağlı değil! Copy Transforms kısıtlaması ile bir kemiğe bağlayın."
         )
         return None
 
@@ -183,10 +178,7 @@ def _cloth_env_export(frag_obj: Object, cloth_obj: Object, drawable: AssetFragDr
     num_vertices = len(cloth_mesh.vertices)
     if num_vertices > CLOTH_ENV_MAX_VERTICES:
         logger.error(
-            f"Fragment '{frag_obj.name}' has cloth with too many vertices! "
-            f"The maximum is {CLOTH_ENV_MAX_VERTICES} vertices but drawable model '{cloth_obj.name}' has "
-            f"{num_vertices} vertices.\n"
-            f"Cloth won't be exported!"
+            f"Fragment '{frag_obj.name}' çok fazla köşeye sahip kumaş içeriyor! Maksimum {CLOTH_ENV_MAX_VERTICES} köşe, ancak drawable modeli '{cloth_obj.name}' içinde {num_vertices} köşe var.\nKumaş dışa aktarılmayacak!"
         )
         cloth_obj_eval.to_mesh_clear()
         return None
@@ -284,10 +276,7 @@ def _cloth_env_export(frag_obj: Object, cloth_obj: Object, drawable: AssetFragDr
             invalid_bounds_names = [f"'{o.name}'" for o in invalid_bounds]
             invalid_bounds_names = ", ".join(invalid_bounds_names)
             logger.warning(
-                f"Fragment '{frag_obj.name}' has cloth world bounds with unsupported types! "
-                f"Only {SOLLUMZ_UI_NAMES[SollumType.BOUND_CAPSULE]} and {SOLLUMZ_UI_NAMES[SollumType.BOUND_PLANE]} "
-                f"types are supported.\n"
-                f"The following bounds are unsupported: {invalid_bounds_names}."
+                f"Fragment '{frag_obj.name}' desteklenmeyen kumaş dünya sınırı türleri içeriyor! Yalnızca {SOLLUMZ_UI_NAMES[SollumType.BOUND_CAPSULE]} ve {SOLLUMZ_UI_NAMES[SollumType.BOUND_PLANE]} desteklenir.\nDesteklenmeyen sınırlar: {invalid_bounds_names}."
             )
     else:
         world_bounds = None
@@ -382,10 +371,10 @@ def _cloth_env_export(frag_obj: Object, cloth_obj: Object, drawable: AssetFragDr
                 break
 
         assert matching_cloth_vertex_index is not None, \
-            f"Could not match cloth vertex for drawable geometry vertex #{geom_vertex_index} {Vector(geom_vertex)}"
+            f"Drawable geometrisi köşesi #{geom_vertex_index} {Vector(geom_vertex)} için kumaş köşesi eşleştirilemedi"
 
         mesh_vertex_index = cloth_to_mesh_vertex_map[matching_cloth_vertex_index]
-        assert geom_to_mesh_map[geom_vertex_index] == -1, f"Geometry vertex #{geom_vertex_index} already assigned"
+        assert geom_to_mesh_map[geom_vertex_index] == -1, f"Geometri köşesi #{geom_vertex_index} zaten atanmış"
         if mesh_to_geom_map[mesh_vertex_index] != -1:
             num_extra_matches_per_cloth_vertex[matching_cloth_vertex_index] += 1
 
@@ -402,8 +391,7 @@ def _cloth_env_export(frag_obj: Object, cloth_obj: Object, drawable: AssetFragDr
         ]
         n = len(extra_matches_positions)
         logger.error(
-            f"Failed to bind {n} {'vertex' if n == 1 else 'vertices'} from cloth drawable model '{cloth_obj.name}'. "
-            "Found multiple vertices at the same location."
+            f"'{cloth_obj.name}' kumaş drawable modelindeki {n} {'vertex' if n == 1 else 'vertices'} bağlanamadı. Aynı konumda birden fazla köşe bulundu."
         )
 
     geom_to_mesh_map = np.array(geom_to_mesh_map)

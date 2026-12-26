@@ -50,7 +50,7 @@ class MapLodHierarchyTool(WorkSpaceTool):
 
     bl_idname = "sollumz.map_lod_hierarchy"
     bl_label = "Map LOD Hierarchy"
-    bl_description = "Display and edit LOD hierarchy connections between map entities"
+    bl_description = "Harita varlıkları arasındaki LOD hiyerarşi bağlantılarını görüntüle ve düzenle"
     bl_icon = ICON_GEOM_TOOL
 
     bl_keymap = (

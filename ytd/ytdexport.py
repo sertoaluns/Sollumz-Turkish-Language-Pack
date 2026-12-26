@@ -47,13 +47,11 @@ def create_txd_asset(
         if (existing := textures_images.get(texture_name)) is not None:
             if existing == img:
                 logger.warning(
-                    f"Texture '{texture_name}' is duplicated in texture dictionary '{txd.name}'. "
-                    f"Only one copy will be exported."
+                    f"'{texture_name}' dokusu '{txd.name}' doku sözlüğünde yinelenmiş. Yalnızca bir kopya dışa aktarılacak."
                 )
             else:
                 logger.warning(
-                    f"Images '{existing.name}' and '{img.name}' have the same texture name '{texture_name}' "
-                    f"in texture dictionary '{txd.name}'. Only '{existing.name}' will be exported."
+                    f"'{existing.name}' ve '{img.name}' görselleri '{txd.name}' doku sözlüğünde aynı '{texture_name}' doku adına sahip. Yalnızca '{existing.name}' dışa aktarılacak."
                 )
             continue
 
@@ -107,7 +105,7 @@ def _drop_first_mip(img: Image, texture_data: DataSource | None) -> DataSource |
         dds = DdsFile.from_buffer(bytearray(texture_data.read_bytes()))
         return DataSource.create(dds.drop_mip(), texture_data.name)
     except (ValueError, OSError) as e:
-        logger.warning(f"Cannot drop first mip of HD texture '{img.name}', keeping full resolution: {e}")
+        logger.warning(f"HD doku '{img.name}' için ilk mip düşürülemedi, tam çözünürlük korunuyor: {e}")
         return None
 
 
@@ -119,7 +117,7 @@ def extract_texture_dds_data_source(img: Image, texture_name: str) -> DataSource
         # Embed packed data
         if not packed_data.startswith(b"DDS "):
             logger.warning(
-                f"Embedded texture '{img.name}' packed data is not in DDS format. Please, convert it to a DDS file."
+                f"Gömülü doku '{img.name}' paketlenmiş verisi DDS biçiminde değil. Lütfen DDS dosyasına dönüştürün."
             )
         else:
             texture_data = DataSource.create(packed_data, texture_name_dds)
@@ -128,13 +126,11 @@ def extract_texture_dds_data_source(img: Image, texture_name: str) -> DataSource
         texture_path = Path(bpy.path.abspath(img.filepath))
         if not texture_path.is_file():
             logger.warning(
-                f"Embedded texture '{img.name}' file does not exist and the image is not packed. "
-                f"File path: {texture_path}"
+                f"Gömülü doku '{img.name}' dosyası mevcut değil ve görsel paketlenmemiş. Dosya yolu: {texture_path}"
             )
         elif texture_path.suffix != ".dds":
             logger.warning(
-                f"Embedded texture '{img.name}' is not in DDS format. Please, convert it to a DDS file."
-                f"File path: {texture_path}"
+                f"Gömülü doku '{img.name}' DDS biçiminde değil. Lütfen DDS dosyasına dönüştürün. Dosya yolu: {texture_path}"
             )
         else:
             texture_data = DataSource.create(texture_path, texture_name_dds)

@@ -74,7 +74,7 @@ class SOLLUMZ_UL_SHADER_ORDER_LIST(bpy.types.UIList):
     FILTER_FLAG_HIGHLIGHT_SHADER = 2
     FILTER_FLAG_HIGHLIGHT_MODEL = 4
 
-    use_filter_invert_highlight: BoolProperty(name="Invert", description="Invert filtering")
+    use_filter_invert_highlight: BoolProperty(name="Invert", description="Filtrelemeyi tersine çevir")
 
     def draw_item(
         self, context, layout, data, item, icon, active_data, active_propname, index, flt_flag
@@ -1013,6 +1013,73 @@ def _attr_row(layout, wm, label, vis_prop=None):
     return controls
 
 
+def _draw_cloth_tools_controls(layout, wm):
+    """Geniş, okunaklı (isimlerin kesilmediği) Cloth Tools yerleşimi."""
+    col = layout.column(align=True)
+
+    # Mass Per Vertex
+    header = col.row(align=True)
+    header.label(text=ClothAttr.VERTEX_WEIGHT.label)
+    _visible_icon_prop(header, wm, "sz_ui_cloth_vertex_weight_visualize")
+    row = col.row(align=True)
+    op = row.operator(cloth_ops.SOLLUMZ_OT_cloth_set_vertex_weight.bl_idname, text="Set")
+    op.value = wm.sz_ui_cloth_vertex_weight
+    row.prop(wm, "sz_ui_cloth_vertex_weight", text="")
+
+    col.separator(factor=0.6)
+
+    # Inflation Scale
+    header = col.row(align=True)
+    header.label(text=ClothAttr.INFLATION_SCALE.label)
+    _visible_icon_prop(header, wm, "sz_ui_cloth_inflation_scale_visualize")
+    row = col.row(align=True)
+    op = row.operator(cloth_ops.SOLLUMZ_OT_cloth_set_inflation_scale.bl_idname, text="Set")
+    op.value = wm.sz_ui_cloth_inflation_scale
+    row.prop(wm, "sz_ui_cloth_inflation_scale", text="")
+
+    col.separator(factor=0.6)
+
+    # Pinned
+    header = col.row(align=True)
+    header.label(text=ClothAttr.PINNED.label)
+    _visible_icon_prop(header, wm, "sz_ui_cloth_pinned_visualize")
+    row = col.row(align=True)
+    row.operator(cloth_ops.SOLLUMZ_OT_cloth_set_pinned.bl_idname, text="Pin").value = True
+    row.operator(cloth_ops.SOLLUMZ_OT_cloth_set_pinned.bl_idname, text="Unpin").value = False
+
+    col.separator(factor=0.6)
+
+    # Pin Radius (Set numarası üst satırda net görünür)
+    header = col.row(align=True)
+    header.label(text=ClothAttr.PIN_RADIUS.label)
+    header.prop(wm, "sz_ui_cloth_pin_radius_set", text="")
+    _visible_icon_prop(header, wm, "sz_ui_cloth_pin_radius_visualize")
+    row = col.row(align=True)
+    op = row.operator(cloth_ops.SOLLUMZ_OT_cloth_set_pin_radius.bl_idname, text="Set")
+    op.set_number = wm.sz_ui_cloth_pin_radius_set
+    op.value = wm.sz_ui_cloth_pin_radius
+    row.prop(wm, "sz_ui_cloth_pin_radius", text="")
+
+    grad_row = col.row(align=True)
+    op = grad_row.operator(cloth_ops.SOLLUMZ_OT_cloth_set_pin_radius_gradient.bl_idname, text="Fill Gradient")
+    op.min_value = wm.sz_ui_cloth_pin_radius_gradient_min
+    op.max_value = wm.sz_ui_cloth_pin_radius_gradient_max
+    op.set_number = wm.sz_ui_cloth_pin_radius_set
+    grad_row.prop(wm, "sz_ui_cloth_pin_radius_gradient_min", text="")
+    grad_row.prop(wm, "sz_ui_cloth_pin_radius_gradient_max", text="")
+
+    col.separator(factor=0.6)
+
+    # Force Transform
+    header = col.row(align=True)
+    header.label(text=ClothAttr.FORCE_TRANSFORM.label)
+    _visible_icon_prop(header, wm, "sz_ui_cloth_force_transform_visualize")
+    row = col.row(align=True)
+    op = row.operator(cloth_ops.SOLLUMZ_OT_cloth_set_force_transform.bl_idname, text="Set")
+    op.value = wm.sz_ui_cloth_force_transform
+    row.prop(wm, "sz_ui_cloth_force_transform", text="")
+
+
 class SOLLUMZ_PT_CLOTH_TOOLS_PANEL(bpy.types.Panel):
     bl_label = "Cloth Tools"
     bl_idname = "SOLLUMZ_PT_CLOTH_TOOLS_PANEL"
@@ -1027,48 +1094,7 @@ class SOLLUMZ_PT_CLOTH_TOOLS_PANEL(bpy.types.Panel):
         self.layout.label(text="", icon="MATCLOTH")
 
     def draw(self, context):
-        wm = context.window_manager
-        layout = self.layout
-
-        controls = _attr_row(layout, wm, ClothAttr.VERTEX_WEIGHT.label, "sz_ui_cloth_vertex_weight_visualize")
-        controls.prop(wm, "sz_ui_cloth_vertex_weight", text="")
-        op = controls.operator(cloth_ops.SOLLUMZ_OT_cloth_set_vertex_weight.bl_idname, text="", icon="CHECKMARK")
-        op.value = wm.sz_ui_cloth_vertex_weight
-
-        controls = _attr_row(layout, wm, ClothAttr.INFLATION_SCALE.label, "sz_ui_cloth_inflation_scale_visualize")
-        controls.prop(wm, "sz_ui_cloth_inflation_scale", text="")
-        op = controls.operator(cloth_ops.SOLLUMZ_OT_cloth_set_inflation_scale.bl_idname, text="", icon="CHECKMARK")
-        op.value = wm.sz_ui_cloth_inflation_scale
-
-        controls = _attr_row(layout, wm, ClothAttr.PINNED.label, "sz_ui_cloth_pinned_visualize")
-        controls.operator(cloth_ops.SOLLUMZ_OT_cloth_set_pinned.bl_idname, text="Pin").value = True
-        controls.operator(cloth_ops.SOLLUMZ_OT_cloth_set_pinned.bl_idname, text="Unpin").value = False
-
-        col = layout.column()
-        controls = _attr_row(col, wm, ClothAttr.PIN_RADIUS.label, "sz_ui_cloth_pin_radius_visualize")
-        # Set number goes in front of the value so it stays inside the controls column
-        sub = controls.split(factor=0.3, align=True)
-        sub.prop(wm, "sz_ui_cloth_pin_radius_set", text="")
-        sub.prop(wm, "sz_ui_cloth_pin_radius", text="")
-        op = controls.operator(cloth_ops.SOLLUMZ_OT_cloth_set_pin_radius.bl_idname, text="", icon="CHECKMARK")
-        op.set_number = wm.sz_ui_cloth_pin_radius_set
-        op.value = wm.sz_ui_cloth_pin_radius
-
-        subcol = col.column(align=True)
-        controls = _attr_row(subcol, wm, "")
-        controls_col = controls.column(align=True)
-        controls_row = controls_col.row(align=True)
-        controls_row.prop(wm, "sz_ui_cloth_pin_radius_gradient_min", text="")
-        controls_row.prop(wm, "sz_ui_cloth_pin_radius_gradient_max", text="")
-        op = controls_col.operator(cloth_ops.SOLLUMZ_OT_cloth_set_pin_radius_gradient.bl_idname, text="Fill Gradient")
-        op.min_value = wm.sz_ui_cloth_pin_radius_gradient_min
-        op.max_value = wm.sz_ui_cloth_pin_radius_gradient_max
-        op.set_number = wm.sz_ui_cloth_pin_radius_set
-
-        controls = _attr_row(layout, wm, ClothAttr.FORCE_TRANSFORM.label, "sz_ui_cloth_force_transform_visualize")
-        controls.prop(wm, "sz_ui_cloth_force_transform", text="")
-        op = controls.operator(cloth_ops.SOLLUMZ_OT_cloth_set_force_transform.bl_idname, text="", icon="CHECKMARK")
-        op.value = wm.sz_ui_cloth_force_transform
+        _draw_cloth_tools_controls(self.layout, context.window_manager)
 
 
 class SOLLUMZ_PT_CLOTH_DIAGNOSTICS_PANEL(NoVisibilityToggle, bpy.types.Panel):

@@ -585,7 +585,7 @@ class MultiSelectOperatorBase:
 
 
 class MultiSelectOneOperator(MultiSelectOperatorBase):
-    bl_description = "Select item"
+    bl_description = "Öğe Seç"
 
     index: IntProperty(name="Index")
     extend: BoolProperty(name="Extend")
@@ -615,7 +615,7 @@ class MultiSelectOneOperator(MultiSelectOperatorBase):
 
 
 class MultiSelectAllOperator(MultiSelectOperatorBase):
-    bl_description = "Select all items"
+    bl_description = "Tüm öğeleri seç"
 
     def execute(self, context):
         collection = self.get_collection(context)
@@ -625,7 +625,7 @@ class MultiSelectAllOperator(MultiSelectOperatorBase):
 
 
 class MultiSelectInvertOperator(MultiSelectOperatorBase):
-    bl_description = "Invert selected items"
+    bl_description = "Seçili öğeleri tersine çevir"
 
     def execute(self, context):
         collection = self.get_collection(context)
@@ -687,7 +687,7 @@ class MultiSelectUIListMixin:
             case int():
                 icon_str, icon_value = "NONE", icon
             case _:
-                raise ValueError(f"Invalid item icon. Only str or int supported, got '{icon}'")
+                raise ValueError(f"Geçersiz öğe simgesi. Yalnızca str veya int desteklenir, alınan: '{icon}'")
 
         selection_indices = collection.selection_indices
         is_selected = len(selection_indices) > 1 and any(i.index == index for i in selection_indices)
@@ -808,11 +808,11 @@ class MultiSelectUIFlagsPanel:
 
     def get_flags_active(self, context) -> bpy_struct:
         raise NotImplementedError(
-            f"Failed to display flags. '{self.__class__.__name__}.get_flags_active()' method not defined.")
+            f"Bayraklar görüntülenemedi. '{self.__class__.__name__}.get_flags_active()' metodu tanımlı değil.")
 
     def get_flags_selection(self, context) -> MultiSelectAccess:
         raise NotImplementedError(
-            f"Failed to display flags. '{self.__class__.__name__}.get_flags_selection()' method not defined.")
+            f"Bayraklar görüntülenemedi. '{self.__class__.__name__}.get_flags_selection()' metodu tanımlı değil.")
 
     def draw(self, context):
         active = self.get_flags_active(context)
@@ -835,7 +835,7 @@ class MultiSelectUITimeFlagsPanel(MultiSelectUIFlagsPanel):
         super().draw(context)
         if self.select_operator is None or self.clear_operator is None:
             raise NotImplementedError(
-                f"'select_operator' and 'clear_operator' bl_idnames must be defined for {self.__class__.__name__}!")
+                f"{self.__class__.__name__} için 'select_operator' ve 'clear_operator' bl_idname değerleri tanımlanmalıdır!")
         selection = self.get_flags_selection(context)
         row = self.layout.row()
         row.operator(self.select_operator)

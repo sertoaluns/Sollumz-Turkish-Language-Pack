@@ -47,8 +47,7 @@ def find_yft_external_dependencies(asset: AssetFragment, name: str) -> AssetWith
         name = make_frag_base_name(name)
 
         if not non_hi_frag:
-            logger.error("Trying to import a _hi.yft without its base .yft! Please, make sure the non-hi "
-                         f"{name}.yft is in the same folder as {name}_hi.yft.")
+            logger.error(f"Temel .yft olmadan _hi.yft içe aktarılmaya çalışılıyor! Lütfen {name}.yft dosyasının {name}_hi.yft ile aynı klasörde olduğundan emin olun.")
             return None
     else:
         # User selected the base .yft.xml, optionally look for the _hi.yft.xml
@@ -319,7 +318,7 @@ def apply_phys_groups_to_bones(frag: AssetFragment, frag_obj: Object):
     for group in groups:
         bone = bone_by_tag.get(group.bone_tag, None)
         if bone is None:
-            logger.warning(f"No bone exists for the physics group {group.name} (bone tag #{group.bone_tag})! Skipping...")
+            logger.warning(f"Fizik grubu {group.name} için kemik bulunamadı (kemik etiketi #{group.bone_tag})! Atlanıyor...")
             continue
 
         bone.sollumz_use_physics = True
@@ -364,13 +363,12 @@ def apply_phys_group_to_bone(frag: AssetFragment, group: PhysGroup, bone: Bone):
                 group_props.glass_type = GlassTypes[glass_type_idx][0]
             else:
                 logger.warning(
-                    f"Bone '{bone.name}' has breakable glass but is using unknown glass type {glass_type_idx}."
+                    f"'{bone.name}' kemiğinde kırılabilir cam var ancak bilinmeyen cam türü {glass_type_idx} kullanılıyor."
                 )
                 group_props.flags[GroupFlagBit.USE_GLASS_WINDOW] = False
         else:
             logger.warning(
-                f"Bone '{bone.name}' has breakable glass but its glass entry is missing "
-                f"(index {group.glass_window_index}, num. entries {len(glass_windows)})."
+                f"'{bone.name}' kemiğinde kırılabilir cam var ancak cam kaydı eksik (indeks {group.glass_window_index}, kayıt sayısı {len(glass_windows)})."
             )
             group_props.flags[GroupFlagBit.USE_GLASS_WINDOW] = False
 
@@ -398,7 +396,7 @@ def create_phys_child_meshes(
 
         bone_tag = groups[child.group_index].bone_tag
         if bone_tag not in bone_name_by_tag:
-            logger.warning("A fragment child has an invalid bone tag! Skipping...")
+            logger.warning("Bir Fragment alt öğesinde geçersiz kemik etiketi var! Atlanıyor...")
             continue
 
         bone_name = bone_name_by_tag[bone_tag]
@@ -488,7 +486,7 @@ def create_frag_env_cloth(frag: AssetFragment, frag_obj: Object, drawable_obj: O
     if has_pin_radius:
         mesh_add_cloth_attribute(mesh, ClothAttr.PIN_RADIUS)
         if num_pin_radius_sets > 4:
-            logger.warning(f"Found {num_pin_radius_sets} pin radius sets, only up to 4 sets are supported!")
+            logger.warning(f"{num_pin_radius_sets} sabitleme yarıçapı seti bulundu, en fazla 4 set desteklenir!")
             num_pin_radius_sets = 4
     if has_weights:
         mesh_add_cloth_attribute(mesh, ClothAttr.VERTEX_WEIGHT)
@@ -584,7 +582,7 @@ def create_frag_vehicle_windows(frag: AssetFragment, frag_obj: Object):
 
         if col_obj is None:
             logger.warning(
-                f"Window with component ID {vw.component_id} has no associated collision! Is the file malformed?"
+                f"Bileşen kimliği {vw.component_id} olan camın ilişkili çarpışması yok! Dosya bozuk mu?"
             )
             continue
 
@@ -693,7 +691,7 @@ def shattermap_to_image(shattermap: np.ndarray, name: str) -> Image:
     try:
         img.pixels = pixels.ravel()
     except ValueError:
-        logger.error("Cannot create shattermap, shattermap data is malformed")
+        logger.error("Kırılma haritası oluşturulamadı, veri bozuk")
 
     return img
 

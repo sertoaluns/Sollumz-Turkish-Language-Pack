@@ -170,7 +170,7 @@ class LODLevels(PropertyGroup):
 class SOLLUMZ_OT_set_lod_level(Operator):
     bl_idname = "sollumz.set_lod_level"
     bl_label = "Set LOD Level"
-    bl_description = "Set the viewing level for the selected Fragment/Drawable"
+    bl_description = "Seçili Fragment/Drawable için görünüm seviyesini ayarla"
 
     lod_level: EnumProperty(name="LOD Level", items=LODLevelEnumItems)
 
@@ -199,7 +199,7 @@ class SOLLUMZ_OT_set_lod_level(Operator):
 class SOLLUMZ_OT_hide_object(Operator):
     bl_idname = "sollumz.hide_object"
     bl_label = "Hidden"
-    bl_description = "Set the viewing level for the selected Fragment/Drawable"
+    bl_description = "Seçili Fragment/Drawable için görünüm seviyesini ayarla"
 
     @classmethod
     def poll(cls, context):
@@ -236,7 +236,7 @@ class SOLLUMZ_OT_hide_object(Operator):
 class SOLLUMZ_OT_HIDE_COLLISIONS(bpy.types.Operator):
     bl_idname = "sollumz.hide_collisions"
     bl_label = "Hide Collisions"
-    bl_description = "Hide all collisions in the scene"
+    bl_description = "Sahnedeki tüm çarpışmaları gizle"
 
     def execute(self, context):
         context.scene.sollumz_show_collisions = False
@@ -248,7 +248,7 @@ class SOLLUMZ_OT_HIDE_COLLISIONS(bpy.types.Operator):
 class SOLLUMZ_OT_SHOW_COLLISIONS(bpy.types.Operator):
     bl_idname = "sollumz.show_collisions"
     bl_label = "Show Collisions"
-    bl_description = "Show all collisions in the scene"
+    bl_description = "Sahnedeki tüm çarpışmaları göster"
 
     def execute(self, context):
         context.scene.sollumz_show_collisions = True
@@ -260,7 +260,7 @@ class SOLLUMZ_OT_SHOW_COLLISIONS(bpy.types.Operator):
 class SOLLUMZ_OT_SHOW_SHATTERMAPS(bpy.types.Operator):
     bl_idname = "sollumz.show_shattermaps"
     bl_label = "Show Shattermaps"
-    bl_description = "Show all shattermaps in the scene"
+    bl_description = "Sahnedeki tüm kırılma haritalarını göster"
 
     def execute(self, context):
         context.scene.sollumz_show_shattermaps = True
@@ -272,7 +272,7 @@ class SOLLUMZ_OT_SHOW_SHATTERMAPS(bpy.types.Operator):
 class SOLLUMZ_OT_HIDE_SHATTERMAPS(bpy.types.Operator):
     bl_idname = "sollumz.hide_shattermaps"
     bl_label = "Hide Shattermaps"
-    bl_description = "Hide all shattermaps in the scene"
+    bl_description = "Sahnedeki tüm kırılma haritalarını gizle"
 
     def execute(self, context):
         context.scene.sollumz_show_shattermaps = False
@@ -284,7 +284,7 @@ class SOLLUMZ_OT_HIDE_SHATTERMAPS(bpy.types.Operator):
 class SOLLUMZ_OT_copy_lod(bpy.types.Operator):
     bl_idname = "sollumz.copy_lod"
     bl_label = "Copy LOD"
-    bl_description = "Copy the current LOD level into the specified LOD level"
+    bl_description = "Mevcut LOD seviyesini belirtilen LOD seviyesine kopyala"
     bl_options = {"REGISTER", "UNDO"}
 
     copy_lod_levels: lod_level_enum_flag_prop_factory(default={LODLevel.HIGH})
@@ -312,7 +312,7 @@ class SOLLUMZ_OT_copy_lod(bpy.types.Operator):
                 return {"CANCELLED"}
 
             if lod.mesh is not None:
-                self.report({"INFO"}, f"{SOLLUMZ_UI_NAMES[lod_level]} already has a mesh!")
+                self.report({"INFO"}, f"{SOLLUMZ_UI_NAMES[lod_level]} zaten bir ağa (mesh) sahip!")
                 return {"CANCELLED"}
 
             lod.mesh = active_lod_mesh.copy()

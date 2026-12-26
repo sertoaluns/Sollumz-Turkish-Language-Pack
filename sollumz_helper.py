@@ -37,12 +37,12 @@ class SOLLUMZ_OT_base:
         except:
             result = False
             self.error(
-                f"Error occurred running operator : {self.bl_idname} \n {traceback.format_exc()}")
+                f"Operatör çalıştırılırken hata oluştu: {self.bl_idname} \n {traceback.format_exc()}")
         end = time.time()
 
         if self.bl_showtime and result == True:
             self.message(
-                f"{self.bl_label} took {round(end - start, 3)} seconds to {self.bl_action}.")
+                f"{self.bl_label} işlemi {round(end - start, 3)} saniye sürdü ({self.bl_action}).")
 
         if len(self.messages) > 0:
             self.message("\n".join(self.messages))
@@ -173,7 +173,7 @@ def get_sollumz_materials(
         case GetSollumzMaterialsMode.HI:
             lod_levels = (LODLevel.VERYHIGH,)
         case _:
-            raise ValueError(f"Invalid mode '{mode}'")
+            raise ValueError(f"Geçersiz mod '{mode}'")
 
     children = get_object_with_children_recursive(obj) if include_root_obj else get_children_recursive(obj)
     for child in children:

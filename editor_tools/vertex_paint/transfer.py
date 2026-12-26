@@ -15,7 +15,7 @@ from .utils import Channel, ChannelWithNoneEnumItems, attr_domain_size
 class SOLLUMZ_OT_vertex_paint_transfer_channels(Operator):
     bl_idname = "sollumz.vertex_paint_transfer_channels"
     bl_label = "Transfer Channels"
-    bl_description = "Transfer channels between color attributes"
+    bl_description = "Renk öznitelikleri arasında kanal aktar"
     bl_options = {"UNDO"}
 
     src_attribute: StringProperty(name="Source Attribute")
@@ -45,7 +45,7 @@ class SOLLUMZ_OT_vertex_paint_transfer_channels(Operator):
         dst_attr = mesh.color_attributes.get(self.dst_attribute, None)
 
         if src_attr is None or dst_attr is None:
-            self.report({"INFO"}, "Source and/or destination attributes do not exist.")
+            self.report({"INFO"}, "Kaynak ve/veya hedef öznitelikler mevcut değil.")
             return {"CANCELLED"}
 
         src_domain_size = attr_domain_size(mesh, src_attr)

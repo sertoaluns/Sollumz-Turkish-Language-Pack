@@ -76,7 +76,7 @@ def sequence_items_from_action(
         data_path = fcurve.data_path
         bone_id_track_pair = get_id_and_track_from_track_data_path(data_path, target_id, bone_name_map)
         if bone_id_track_pair is None:
-            logger.warning(f"Channel '{data_path}' in action '{action.name}' is unsupported, skipping...")
+            logger.warning(f"'{action.name}' eylemindeki '{data_path}' kanalı desteklenmiyor, atlanıyor...")
             continue
 
         bone_id, track = bone_id_track_pair
@@ -346,7 +346,7 @@ def animation_from_object(animation_obj: bpy.types.Object) -> Optional[ycdxml.An
     action = animation_properties.action
     export_frame_count = get_action_export_frame_count(action)
     if export_frame_count == 0:
-        logger.error(f"Action '{action.name}' has no keyframes. Used by animation '{animation_obj.name}'. Cannot export empty action.")
+        logger.error(f"'{action.name}' eyleminin anahtar karesi yok. '{animation_obj.name}' animasyonu tarafından kullanılıyor. Boş eylem dışa aktarılamaz.")
         return None
 
     animation = ycdxml.Animation()

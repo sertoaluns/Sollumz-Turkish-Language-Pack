@@ -66,10 +66,10 @@ class SOLLUMZ_OT_set_bounds_from_selection(SOLLUMZ_OT_base, bpy.types.Operator):
         for obj in context.objects_in_mode:
             selected_verts.extend(get_selected_vertices(obj))
         if not len(selected_verts) > 1:
-            self.message("You must select at least 2 vertices!")
+            self.message("En az 2 köşe (vertex) seçmelisiniz!")
             return False
         if not selected_archetype.asset:
-            self.message("You must set an asset for the archetype.")
+            self.message("Arketip için bir varlık ayarlamalısınız.")
             return False
 
         pos = selected_archetype.asset.location

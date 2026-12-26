@@ -231,8 +231,7 @@ def register():
     Image.sz_is_hd = BoolProperty(
         name="HD",
         description=(
-            "Export the full-resolution texture to a separate '+hi' texture dictionary. The base texture "
-            "dictionary gets a half-resolution copy with the first mip level dropped"
+            "Tam çözünürlüklü dokuyu ayrı bir '+hi' doku sözlüğüne dışa aktar. Temel doku sözlüğü ilk mip seviyesi düşürülmüş yarı çözünürlüklü bir kopya alır"
         ),
         default=False,
     )

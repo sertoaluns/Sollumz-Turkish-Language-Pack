@@ -15,11 +15,11 @@ class MeshBuilder:
 
     def __init__(self, name: str, vertex_arr: NDArray, ind_arr: NDArray[np.uint], mat_inds: NDArray[np.uint], drawable_mats: list[bpy.types.Material]):
         if "Position" not in vertex_arr.dtype.names:
-            raise ValueError("Vertex array have a 'Position' field!")
+            raise ValueError("Köşe dizisi 'Position' alanına sahip olmalı!")
 
         if ind_arr.ndim > 1 or ind_arr.size % 3 != 0:
             raise ValueError(
-                "Indices array should be a 1D array in triangle order and it's size should be divisible by 3!")
+                "İndeks dizisi üçgen sırasına göre 1B bir dizi olmalı ve boyutu 3'e tam bölünmelidir!")
 
         # Triangles using the same vertex 2+ times are not valid topology for Blender and can potentially crash/hang
         # Blender before we have a chance to call `Mesh.validate()`. Some vanilla models and, often, modded models have
@@ -54,7 +54,7 @@ class MeshBuilder:
             mesh.from_pydata(vert_pos, [], faces)
         except Exception:
             logger.error(
-                f"Error during creation of fragment {self.name}:\n{format_exc()}\nEnsure the mesh data is not malformed."
+                f"{self.name} Fragment'i oluşturulurken hata:\n{format_exc()}\nAğ verilerinin bozuk olmadığından emin olun."
             )
             return mesh
 

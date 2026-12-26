@@ -495,7 +495,7 @@ def add_global_anim_uv_nodes(material: bpy.types.Materia):
 
 def setup_material_for_animation(material: bpy.types.Material):
     if material.sollum_type == MaterialType.NONE:
-        raise Exception("Material is not a Sollumz material")
+        raise Exception("Malzeme bir Sollumz malzemesi değil")
 
     # nothing to do, now the nodes are added when creating the material
     # add_global_anim_uv_nodes(material)
@@ -778,33 +778,33 @@ def is_any_sollumz_animation_obj(obj: bpy.types.Object) -> bool:
 
 def update_uv_clip_hash(clip_obj) -> bool:
     if len(clip_obj.clip_properties.animations) == 0:
-        logger.error(f"Clip '{clip_obj.name}' has no animations.")
+        logger.error(f"'{clip_obj.name}' klibinin animasyonu yok.")
         return False
 
     animation_obj = clip_obj.clip_properties.animations[0].animation
     target = animation_obj.animation_properties.get_target()
     if not isinstance(target, bpy.types.Material):
-        logger.error("Animation target is not a material.")
+        logger.error("Animasyon hedefi bir malzeme değil.")
         return False
 
     meshes = [obj for obj in bpy.data.meshes if obj.user_of_id(target)]
     if len(meshes) == 0:
-        logger.error(f"Material '{target.name}' is not used by any mesh.")
+        logger.error(f"'{target.name}' malzemesi hiçbir ağ tarafından kullanılmıyor.")
         return False
     elif len(meshes) > 1:
-        logger.warning(f"Material is used by more than one mesh. '{meshes[0].name}' will be used.")
+        logger.warning(f"Malzeme birden fazla ağ tarafından kullanılıyor. '{meshes[0].name}' kullanılacak.")
 
     mesh = meshes[0]
     drawable_models = [o for o in bpy.data.objects if o.sollum_type == SollumType.DRAWABLE_MODEL and o.data == mesh]
     if len(drawable_models) == 0:
-        logger.error(f"Material '{target.name}' is not used by any drawable model.")
+        logger.error(f"'{target.name}' malzemesi hiçbir drawable modeli tarafından kullanılmıyor.")
         return False
     elif len(drawable_models) > 1:
-        logger.warning(f"Material is used by more than one drawable model. '{drawable_models[0].name}' will be used.")
+        logger.warning(f"Malzeme birden fazla drawable modeli tarafından kullanılıyor. '{drawable_models[0].name}' kullanılacak.")
 
     drawable_model = drawable_models[0]
     if drawable_model.parent is None:
-        logger.error(f"Drawable model '{drawable_model.name}' has no parent.")
+        logger.error(f"'{drawable_model.name}' drawable modelinin üst nesnesi yok.")
         return False
 
     parent = None

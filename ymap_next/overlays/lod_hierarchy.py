@@ -789,48 +789,48 @@ def register():
 
     WM.sz_ui_map_lod_overlay_show_orphan_hd = bpy.props.BoolProperty(
         name="Orphan HD",
-        description="Show orphan HD entities (not part of any LOD hierarchy)",
+        description="Yetim HD varlıklarını göster (hiçbir LOD hiyerarşisinin parçası olmayan)",
         default=False,
     )
     WM.sz_ui_map_lod_overlay_show_hd = bpy.props.BoolProperty(
         name="HD",
-        description="Show HD entities that are part of a LOD hierarchy",
+        description="LOD hiyerarşisinin parçası olan HD varlıklarını göster",
         default=True,
     )
     WM.sz_ui_map_lod_overlay_show_lod = bpy.props.BoolProperty(
         name="LOD",
-        description="Show LOD entities in the overlay",
+        description="Katmanda LOD varlıklarını göster",
         default=True,
     )
     WM.sz_ui_map_lod_overlay_show_slod1 = bpy.props.BoolProperty(
         name="SLOD1",
-        description="Show SLOD1 entities in the overlay",
+        description="Katmanda SLOD1 varlıklarını göster",
         default=True,
     )
     WM.sz_ui_map_lod_overlay_show_slod2 = bpy.props.BoolProperty(
         name="SLOD2",
-        description="Show SLOD2 entities in the overlay",
+        description="Katmanda SLOD2 varlıklarını göster",
         default=False,
     )
     WM.sz_ui_map_lod_overlay_show_slod3 = bpy.props.BoolProperty(
         name="SLOD3",
-        description="Show SLOD3 entities in the overlay",
+        description="Katmanda SLOD3 varlıklarını göster",
         default=False,
     )
     WM.sz_ui_map_lod_overlay_show_slod4 = bpy.props.BoolProperty(
         name="SLOD4",
-        description="Show SLOD4 entities in the overlay",
+        description="Katmanda SLOD4 varlıklarını göster",
         default=False,
     )
 
     WM.sz_ui_map_lod_overlay_show_lines = bpy.props.BoolProperty(
         name="Show Lines",
-        description="Draw connection lines between parent and child entities",
+        description="Üst ve alt varlıklar arasında bağlantı çizgileri çiz",
         default=True,
     )
     WM.sz_ui_map_lod_overlay_show_outlines = bpy.props.BoolProperty(
         name="Show Outlines",
-        description="Draw X-ray silhouette outlines around the meshes of highlighted entities",
+        description="Vurgulanan varlıkların ağları etrafında X-ışını siluet çizgileri çiz",
         default=True,
     )
 

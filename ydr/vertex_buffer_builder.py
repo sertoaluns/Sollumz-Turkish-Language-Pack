@@ -57,9 +57,7 @@ def try_get_bone_by_vgroup(obj: bpy.types.Object, armature_obj: bpy.types.Object
     if unknown_vgroups:
         unknown_vgroups_str = ", ".join(unknown_vgroups)
         logger.warning(
-            f"Object '{obj.name}' has {len(unknown_vgroups)} unknown vertex groups! "
-            "Make sure the following vertex groups exist as bones in the armature "
-            f"'{armature_obj.name}': {unknown_vgroups_str}"
+            f"'{obj.name}' nesnesinde {len(unknown_vgroups)} bilinmeyen köşe grubu var! Şu köşe gruplarının '{armature_obj.name}' iskeletinde kemik olarak bulunduğundan emin olun: {unknown_vgroups_str}"
         )
 
     return bone_ind_by_vgroup
@@ -342,10 +340,7 @@ class VertexBufferBuilder:
 
         if ungrouped_verts != 0:
             logger.warning(
-                f"Mesh '{self.mesh.name}' has {ungrouped_verts} vertices not weighted to any vertex group! "
-                "These vertices will be weighted to the root bone which may cause parts to float in-game. "
-                "In Edit Mode, you can use 'Select > Select All by Trait > Ungrouped vertices' to select "
-                "these vertices."
+                f"'{self.mesh.name}' ağında hiçbir köşe grubuna ağırlık verilmemiş {ungrouped_verts} köşe var! Bu köşeler kök kemiğe bağlanarak oyunda havada süzülme sorunu çıkarabilir. Düzenleme Modu'nda 'Seç > Özelliğe Göre Tümünü Seç > Gruplanmamış köşeler' ile bunları seçebilirsiniz."
             )
 
         weights_arr = normalize_weights(weights_arr)
@@ -356,9 +351,7 @@ class VertexBufferBuilder:
 
         if cloth_bind_verts and not self._char_cloth:
             logger.warning(
-                f"Mesh '{self.mesh.name}' has {len(cloth_bind_verts)} vertices weighted to {CLOTH_CHAR_VERTEX_GROUP_NAME} "
-                f"vertex group but this is not a character cloth! These vertices will not be weighted correctly in-game. "
-                f"Remove {CLOTH_CHAR_VERTEX_GROUP_NAME} vertex group if making a character cloth is not intended."
+                f"'{self.mesh.name}' ağında {CLOTH_CHAR_VERTEX_GROUP_NAME} köşe grubuna ağırlık verilmiş {len(cloth_bind_verts)} köşe var ancak bu bir karakter kumaşı değil! Bu köşeler oyunda doğru ağırlıklanmaz. Amaç karakter kumaşı değilse {CLOTH_CHAR_VERTEX_GROUP_NAME} grubunu kaldırın."
             )
         elif cloth_bind_verts and self._char_cloth:
             cloth_bind_verts_mask = np.zeros(num_verts, dtype=bool)
@@ -402,8 +395,7 @@ class VertexBufferBuilder:
             if cloth_bind_tris_mat_not_ped_cloth_mask.any():
                 n = cloth_bind_tris_mat_not_ped_cloth_mask.sum()
                 logger.error(
-                    f"Mesh '{self.mesh.name}' has {n} face(s) weighted to CLOTH vertex group but using non-cloth "
-                    "material. These faces will not be skinned correctly in-game, a ped cloth material is required."
+                    f"'{self.mesh.name}' ağında CLOTH köşe grubuna ağırlık verilmiş ancak kumaş dışı malzeme kullanan {n} yüz var. Bu yüzler oyunda doğru görünmez, ped kumaş malzemesi gereklidir."
                 )
 
                 diag_materials = []
@@ -436,7 +428,7 @@ class VertexBufferBuilder:
             if cloth_bind_errors:
                 n = len(cloth_bind_errors)
                 logger.error(
-                    f"Failed to bind {n} {'vertex' if n == 1 else 'vertices'} from mesh '{self.mesh.name}' to cloth mesh."
+                    f"'{self.mesh.name}' ağındaki {n} {'vertex' if n == 1 else 'vertices'} kumaş ağına bağlanamadı."
                 )
                 cloth_export_context().diagnostics.mesh_binding_errors = cloth_bind_errors
 

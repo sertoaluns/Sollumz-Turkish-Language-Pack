@@ -315,7 +315,7 @@ def register_minimal():
     class SOLLUMZ_OT_install_dependencies(Operator):
         bl_idname = "sollumz.install_dependencies"
         bl_label = "Sollumz: Install Dependencies?"
-        bl_description = "Install dependencies"
+        bl_description = "Bağımlılıkları kur"
 
         optional_dependencies: BoolVectorProperty(
             size=len(DEPENDENCIES_OPTIONAL), default=(True,) * len(DEPENDENCIES_OPTIONAL)
@@ -337,13 +337,13 @@ def register_minimal():
                 global _needs_restart
                 _needs_restart = should_restart
                 if _needs_restart:
-                    self.report({"INFO"}, "Successfully installed dependencies. Please, restart Blender.")
+                    self.report({"INFO"}, "Bağımlılıklar başarıyla kuruldu. Lütfen Blender'ı yeniden başlatın.")
                 else:
-                    self.report({"INFO"}, "Successfully installed dependencies. Reloading add-ons...")
+                    self.report({"INFO"}, "Bağımlılıklar başarıyla kuruldu. Eklentiler yeniden yükleniyor...")
                     bpy.ops.script.reload()
                 return {"FINISHED"}
             else:
-                self.report({"ERROR"}, "Failed to install dependencies.")
+                self.report({"ERROR"}, "Bağımlılıklar kurulamadı.")
                 return {"CANCELLED"}
 
         def invoke(self, context: bpy.types.Context, event):
@@ -416,7 +416,7 @@ def register_minimal():
                     _draw_wrapped_text(
                         context,
                         col,
-                        f"{dep} is not supported on this platform.",
+                        f"{dep} bu platformda desteklenmiyor.",
                         width=400,
                         width_percent=1.0,
                         dim=False,

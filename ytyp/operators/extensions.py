@@ -137,7 +137,7 @@ class ExtensionUpdateFromSelectionHelper:
         me = aobj.data
         selected_vertices = [v.co for v in me.vertices if v.select]
         if not selected_vertices:
-            self.report({"WARNING"}, "Please select at least one vertex.")
+            self.report({"WARNING"}, "Lütfen en az bir köşe (vertex) seçin.")
             return {"CANCELLED"}
 
         verts_location = sum(selected_vertices, Vector()) / len(selected_vertices)
@@ -279,7 +279,7 @@ class SOLLUMZ_OT_light_effect_create_lights_from_entity(bpy.types.Operator):
 
         selected_entity = get_selected_entity(context)
         if selected_entity.linked_object is None:
-            cls.poll_message_set("Selected entity has no linked object")
+            cls.poll_message_set("Seçili varlığın bağlı nesnesi yok")
             return False
 
         return True

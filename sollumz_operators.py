@@ -60,7 +60,7 @@ class TimedOperator:
 
 
 class ImportAssetsOperatorImpl(ImportSettingsBase, TimedOperator):
-    bl_description = "Import RAGE asset files"
+    bl_description = "RAGE varlık dosyalarını içe aktar"
 
     directory: bpy.props.StringProperty(subtype="DIR_PATH", options={"HIDDEN", "SKIP_SAVE"})
     files: bpy.props.CollectionProperty(
@@ -81,14 +81,14 @@ class ImportAssetsOperatorImpl(ImportSettingsBase, TimedOperator):
     # These are for scripts that use these operators to override the settings and avoid messing with the user preferences.
     use_custom_settings: BoolProperty(
         name="Use Custom Settings",
-        description="Use the settings defined in this operator instead of user preferences",
+        description="Kullanıcı tercihleri yerine bu operatörde tanımlanan ayarları kullan",
         default=False,
         options={"HIDDEN", "SKIP_SAVE"}
     )
 
     import_as_asset: BoolProperty(
         name="Import To Asset Library",
-        description="Import selected files to the current blend file asset library",
+        description="Seçili dosyaları mevcut blend dosyası varlık kütüphanesine içe aktar",
         default=False,
         options={"HIDDEN", "SKIP_SAVE"}
     )
@@ -96,7 +96,7 @@ class ImportAssetsOperatorImpl(ImportSettingsBase, TimedOperator):
     @classmethod
     def description(cls, _context, properties) -> str:
         if properties.import_as_asset:
-            return "Import selected files to the current blend file asset library"
+            return "Seçili dosyaları mevcut blend dosyası varlık kütüphanesine içe aktar"
 
         return cls.bl_description
 
@@ -106,7 +106,7 @@ class ImportAssetsOperatorImpl(ImportSettingsBase, TimedOperator):
     def execute_timed(self, context):
         with logger.use_operator_logger(self):
             if not self.directory or len(self.files) == 0 or self.files[0].name == "":
-                logger.info("No file selected for import!")
+                logger.info("İçe aktarmak için dosya seçilmedi!")
                 return {"CANCELLED"}
 
             self.directory = bpy.path.abspath(self.directory)
@@ -142,8 +142,7 @@ class ImportAssetsOperatorImpl(ImportSettingsBase, TimedOperator):
                     import_ynv(os.fspath(filepath))
                 elif filepath.suffix in {".ycd", ".ynv"}:
                     logger.warning(
-                        f"Binary resource format '{filepath.suffix}' is not supported yet. "
-                        f"Export them to XML with CodeWalker first."
+                        f"İkili kaynak biçimi '{filepath.suffix}' henüz desteklenmiyor. Önce CodeWalker ile XML olarak dışa aktarın."
                     )
                 else:
                     return False
@@ -159,9 +158,9 @@ class ImportAssetsOperatorImpl(ImportSettingsBase, TimedOperator):
 
                     if (load_result := try_load_asset(filepath, return_target=True)) is None:
                         if not IS_SZIO_NATIVE_AVAILABLE and filepath.suffix in {".ybn", ".ydr", ".ydd", ".yft", ".ytyp", ".ytd", ".ymap"}:
-                            logger.warning(f"Could not import '{filepath}'. {PYMATERIA_REQUIRED_MSG}")
+                            logger.warning(f"'{filepath}' içe aktarılamadı. {PYMATERIA_REQUIRED_MSG}")
                         else:
-                            logger.warning(f"Could not import '{filepath}'. Unsupported file format.")
+                            logger.warning(f"'{filepath}' içe aktarılamadı. Desteklenmeyen dosya biçimi.")
                         return False
 
                     asset, asset_target = load_result
@@ -218,10 +217,10 @@ class ImportAssetsOperatorImpl(ImportSettingsBase, TimedOperator):
                             case _:
                                 assert False, f"Unsupported asset type '{asset.ASSET_TYPE}'"
 
-                    logger.info(f"Successfully imported '{filepath}'")
+                    logger.info(f"'{filepath}' başarıyla içe aktarıldı")
                     return True
                 except:
-                    logger.error(f"Error importing: {filepath} \n {traceback.format_exc()}")
+                    logger.error(f"İçe aktarma hatası: {filepath} \n {traceback.format_exc()}")
                     return False
 
             # Import the .ytds before all the assets to ensure that their images are used
@@ -241,7 +240,7 @@ class ImportAssetsOperatorImpl(ImportSettingsBase, TimedOperator):
                 _import_asset(filename)
             end_import_ymap_group()
 
-            logger.info(f"Imported in {self.time_elapsed} seconds")
+            logger.info(f"{self.time_elapsed} saniyede içe aktarıldı")
             return {"FINISHED"}
 
     def invoke(self, context, event):
@@ -359,8 +358,7 @@ def _collect_objects_for_export(context, limit_to_selected: bool) -> list[Object
         for obj in objs:
             if (frag_obj := cloth_world_bounds.get(obj, None)) is not None:
                 logger.info(
-                    f"Skipping '{obj.name}', it is used as cloth world bounds by fragment '{frag_obj.name}' and is "
-                    "exported as part of it."
+                    f"'{obj.name}' atlanıyor, '{frag_obj.name}' Fragment'i tarafından kumaş dünya sınırı olarak kullanılıyor ve onun parçası olarak dışa aktarılır."
                 )
                 continue
             filtered_objs.append(obj)
@@ -392,21 +390,21 @@ class ExportAssetsOperatorImpl(ExportSettingsBase, TimedOperator):
 
     directory: bpy.props.StringProperty(
         name="Output directory",
-        description="Select export output directory",
+        description="Dışa aktarma çıktı dizinini seç",
         subtype="DIR_PATH",
         options={"HIDDEN"}
     )
 
     direct_export: bpy.props.BoolProperty(
         name="Direct Export",
-        description="Export directly to the output directory without opening the directory selection dialog",
+        description="Dizin seçme penceresini açmadan doğrudan çıktı dizinine dışa aktar",
         options={"HIDDEN", "SKIP_SAVE"}
     )
 
     # These are for scripts that use these operators to override the settings and avoid messing with the user preferences.
     use_custom_settings: BoolProperty(
         name="Use Custom Settings",
-        description="Use the settings defined in this operator instead of user preferences",
+        description="Kullanıcı tercihleri yerine bu operatörde tanımlanan ayarları kullan",
         default=False,
         options={"HIDDEN", "SKIP_SAVE"}
     )
@@ -434,7 +432,7 @@ class ExportAssetsOperatorImpl(ExportSettingsBase, TimedOperator):
 
     def execute_timed(self, context: Context):
         with logger.use_operator_logger(self) as op_log:
-            logger.info("Starting export...")
+            logger.info("Dışa aktarma başlatılıyor...")
             prefs_export_settings = self if self.use_custom_settings else get_export_settings()
             if "OBJECT" in self.sz_export_types:
                 objs = _collect_objects_for_export(context, prefs_export_settings.limit_to_selected)
@@ -473,9 +471,9 @@ class ExportAssetsOperatorImpl(ExportSettingsBase, TimedOperator):
 
             if not objs and not export_ytyps and not export_ymaps and not export_ytds:
                 if prefs_export_settings.limit_to_selected:
-                    logger.info("No Sollumz objects selected for export!")
+                    logger.info("Dışa aktarmak için Sollumz nesnesi seçilmedi!")
                 else:
-                    logger.info("No Sollumz objects in the scene to export!")
+                    logger.info("Sahnede dışa aktarılacak Sollumz nesnesi yok!")
                 return {"CANCELLED"}
 
 
@@ -484,8 +482,7 @@ class ExportAssetsOperatorImpl(ExportSettingsBase, TimedOperator):
                 from szio.gta5 import AssetFormat, AssetVersion, AssetTarget
                 export_settings.targets = (AssetTarget(AssetFormat.CWXML, AssetVersion.GEN8),)
                 logger.warning(
-                    "No export target found. Make sure you select both Format and Version in the export settings. "
-                    "Defaulting to CW XML / Gen 8."
+                    "Dışa aktarma hedefi bulunamadı. Biçim ve Sürüm seçtiğinizden emin olun. Varsayılan olarak CW XML / Gen 8 kullanılıyor."
                 )
 
             directory = Path(self.directory)
@@ -506,7 +503,7 @@ class ExportAssetsOperatorImpl(ExportSettingsBase, TimedOperator):
                 ytds = self._collect_ytds_for_export(context, prefs_export_settings.export_ytds_include)
                 any_warnings_or_errors = self._export_ytds(context, ytds, directory, export_settings, op_log) or any_warnings_or_errors
 
-            logger.info(f"Exported in {self.time_elapsed} seconds")
+            logger.info(f"{self.time_elapsed} saniyede dışa aktarıldı")
             if any_warnings_or_errors and bpy.ops.screen.info_log_show.poll():
                 bpy.ops.screen.info_log_show()
             return {"FINISHED"}
@@ -548,7 +545,7 @@ class ExportAssetsOperatorImpl(ExportSettingsBase, TimedOperator):
 
                 any_warnings_or_errors = self._save_bundle(obj.name, export_bundle, directory, export_settings, op_log, legacy_success=legacy_success) or any_warnings_or_errors
             except:
-                logger.error(f"Error exporting: {obj.name} \n {traceback.format_exc()}")
+                logger.error(f"Dışa aktarma hatası: {obj.name} \n {traceback.format_exc()}")
                 any_warnings_or_errors = True
 
         return any_warnings_or_errors
@@ -576,7 +573,7 @@ class ExportAssetsOperatorImpl(ExportSettingsBase, TimedOperator):
 
                 any_warnings_or_errors = self._save_bundle(ytyp_name, export_bundle, directory, export_settings, op_log) or any_warnings_or_errors
             except Exception:
-                logger.error(f"Error exporting: {ytyp_name} \n {traceback.format_exc()}")
+                logger.error(f"Dışa aktarma hatası: {ytyp_name} \n {traceback.format_exc()}")
                 any_warnings_or_errors = True
 
         return any_warnings_or_errors
@@ -606,7 +603,7 @@ class ExportAssetsOperatorImpl(ExportSettingsBase, TimedOperator):
 
                 any_warnings_or_errors = self._save_bundle(map_group.name, export_bundles, directory, export_settings, op_log) or any_warnings_or_errors
             except Exception:
-                logger.error(f"Error exporting: {map_group.name} \n {traceback.format_exc()}")
+                logger.error(f"Dışa aktarma hatası: {map_group.name} \n {traceback.format_exc()}")
                 any_warnings_or_errors = True
 
         return any_warnings_or_errors
@@ -633,7 +630,7 @@ class ExportAssetsOperatorImpl(ExportSettingsBase, TimedOperator):
 
                 any_warnings_or_errors = self._save_bundle(txd.name, export_bundle, directory, export_settings, op_log) or any_warnings_or_errors
             except Exception:
-                logger.error(f"Error exporting: {txd.name} \n {traceback.format_exc()}")
+                logger.error(f"Dışa aktarma hatası: {txd.name} \n {traceback.format_exc()}")
                 any_warnings_or_errors = True
 
         return any_warnings_or_errors
@@ -649,15 +646,15 @@ class ExportAssetsOperatorImpl(ExportSettingsBase, TimedOperator):
 
             if op_log.has_warnings_or_errors:
                 logger.info(
-                    f"Exported '{name}' with WARNINGS or ERRORS! Please check the Info Log for details."
+                    f"'{name}' UYARILAR veya HATALARLA dışa aktarıldı! Ayrıntılar için Bilgi Günlüğü'ne bakın."
                 )
                 any_warnings_or_errors = True
             else:
-                logger.info(f"Successfully exported '{name}'")
+                logger.info(f"'{name}' başarıyla dışa aktarıldı")
         else:
             if op_log.has_warnings_or_errors:
                 logger.info(
-                    f"Failed to export '{name}', ERRORS found! Please check the Info Log for details."
+                    f"'{name}' dışa aktarılamadı, HATALAR bulundu! Ayrıntılar için Bilgi Günlüğü'ne bakın."
                 )
                 any_warnings_or_errors = True
 
@@ -703,12 +700,12 @@ class SOLLUMZ_OT_paint_vertices(SOLLUMZ_OT_base, Operator):
                 if obj.sollum_type == SollumType.DRAWABLE_MODEL:
                     self.paint_mesh(obj.data, self.color)
                     self.messages.append(
-                        f"{obj.name} was successfully painted.")
+                        f"{obj.name} başarıyla boyandı.")
                 else:
                     self.messages.append(
-                        f"{obj.name} will be skipped because it is not a {SOLLUMZ_UI_NAMES[SollumType.DRAWABLE_MODEL]} type.")
+                        f"{obj.name} nesnesi {SOLLUMZ_UI_NAMES[SollumType.DRAWABLE_MODEL]} türünde olmadığı için atlanacak.")
         else:
-            self.message("No objects selected to paint.")
+            self.message("Boyanacak nesne seçilmedi.")
             return False
 
         return True
@@ -844,7 +841,7 @@ class SOLLUMZ_OT_paste_location(Operator):
     @classmethod
     def poll(cls, context):
         if context.active_object is None:
-            cls.poll_message_set("No active object selected.")
+            cls.poll_message_set("Aktif nesne seçilmedi.")
             return False
         return True
 
@@ -862,9 +859,9 @@ class SOLLUMZ_OT_paste_location(Operator):
         location = parse_location_string(location_string)
         if location is not None:
             context.active_object.location = location
-            self.report({'INFO'}, "Location set successfully.")
+            self.report({'INFO'}, "Konum başarıyla ayarlandı.")
         else:
-            self.report({'ERROR'}, "Invalid location string.")
+            self.report({'ERROR'}, "Geçersiz konum metni.")
 
         return {'FINISHED'}
 
@@ -877,7 +874,7 @@ class SOLLUMZ_OT_paste_rotation(Operator):
     @classmethod
     def poll(cls, context):
         if context.active_object is None:
-            cls.poll_message_set("No active object selected.")
+            cls.poll_message_set("Aktif nesne seçilmedi.")
             return False
         return True
 
@@ -892,9 +889,9 @@ class SOLLUMZ_OT_paste_rotation(Operator):
             obj.rotation_quaternion = rotation_quaternion
             obj.rotation_mode = prev_rotation_mode
 
-            self.report({"INFO"}, "Rotation set successfully.")
+            self.report({"INFO"}, "Döndürme başarıyla ayarlandı.")
         else:
-            self.report({"ERROR"}, "Invalid rotation quaternion string.")
+            self.report({"ERROR"}, "Geçersiz döndürme kuaterniyon metni.")
         return {"FINISHED"}
 
 
@@ -924,7 +921,7 @@ class SOLLUMZ_OT_set_sollum_type(Operator):
             obj.sollum_type = sollum_type
 
         self.report(
-            {"INFO"}, f"Sollum Type successfully set to {SOLLUMZ_UI_NAMES[sollum_type]}.")
+            {"INFO"}, f"Sollum Türü başarıyla {SOLLUMZ_UI_NAMES[sollum_type]} olarak ayarlandı.")
 
         return {"FINISHED"}
 

@@ -11,7 +11,7 @@ class ArchetypeExtensionTool(bpy.types.WorkSpaceTool):
 
     bl_idname = "sollumz.archetype_extension"
     bl_label = "Edit Archetype Extensions"
-    bl_description = "Edit extensions of the selected archetype"
+    bl_description = "Seçili arketipin uzantılarını düzenle"
     bl_icon = ICON_GEOM_TOOL
 
     bl_widget = SOLLUMZ_GGT_archetype_extensions.bl_idname

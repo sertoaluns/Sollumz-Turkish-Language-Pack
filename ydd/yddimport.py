@@ -78,23 +78,23 @@ def try_load_external_skeleton() -> Optional[AssetFragment]:
             yft_filepath = get_first_yft_path(directory)
 
             if yft_filepath is None:
-                logger.warning(f"Could not find external skeleton YFT in directory '{directory}'.")
+                logger.warning(f"'{directory}' dizininde harici iskelet YFT dosyası bulunamadı.")
                 return None
         case ImportExternalSkeletonMode.SAVED:
             yft_filepath = ctx.settings.dwd_import_external_skeleton_saved_path
 
             if yft_filepath is None:
-                logger.warning("No external skeleton YFT selected.")
+                logger.warning("Harici iskelet YFT dosyası seçilmedi.")
                 return None
         case _:
             return None
 
     yft = try_load_asset(yft_filepath)
     if yft is None:
-        logger.warning(f"Could not load external skeleton YFT '{yft_filepath}'.")
+        logger.warning(f"Harici iskelet YFT '{yft_filepath}' yüklenemedi.")
         return None
 
-    logger.info(f"Using '{yft_filepath}' as external skeleton...")
+    logger.info(f"'{yft_filepath}' harici iskelet olarak kullanılıyor...")
     return yft
 
 

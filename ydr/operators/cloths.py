@@ -34,7 +34,7 @@ from ... import logger
 class ClothEditRestrictedHelper:
     @classmethod
     def poll(cls, context: Context):
-        cls.poll_message_set("Must be in Edit mode with a cloth drawable model.")
+        cls.poll_message_set("Bir kumaş drawable modeliyle Düzenleme modunda olmalısınız.")
         obj = context.active_object
         return obj is not None and obj.mode == "EDIT" and is_cloth_mesh_object(obj)
 
@@ -42,7 +42,7 @@ class ClothEditRestrictedHelper:
 class ClothRestrictedHelper:
     @classmethod
     def poll(cls, context: Context):
-        cls.poll_message_set("Must have a cloth drawable model selected.")
+        cls.poll_message_set("Bir kumaş drawable modeli seçili olmalıdır.")
         objs = context.selected_objects
         return any(is_cloth_mesh_object(obj) for obj in objs)
 
@@ -80,9 +80,7 @@ class ClothSetAttributeBase(ClothEditRestrictedHelper):
 class SOLLUMZ_OT_cloth_set_vertex_weight(Operator, ClothSetAttributeBase):
     bl_idname = "sollumz.cloth_set_vertex_weight"
     bl_label = "Set Cloth Vertex Weight"
-    bl_description = (
-        "Sets the weight of the cloth at the selected vertices.\n\n"
-    ) + f"{ClothAttr.VERTEX_WEIGHT.label}: {ClothAttr.VERTEX_WEIGHT.description}"
+    bl_description = f"Seçili köşelerdeki kumaş ağırlığını ayarlar.\n\n{ClothAttr.VERTEX_WEIGHT.label}: {ClothAttr.VERTEX_WEIGHT.description}"
 
     attribute = ClothAttr.VERTEX_WEIGHT
     value: FloatProperty(
@@ -95,9 +93,7 @@ class SOLLUMZ_OT_cloth_set_vertex_weight(Operator, ClothSetAttributeBase):
 class SOLLUMZ_OT_cloth_set_inflation_scale(Operator, ClothSetAttributeBase):
     bl_idname = "sollumz.cloth_set_inflation_scale"
     bl_label = "Set Cloth Inflation Scale"
-    bl_description = (
-        "Sets the inflation scale of the cloth at the selected vertices.\n\n"
-    ) + f"{ClothAttr.INFLATION_SCALE.label}: {ClothAttr.INFLATION_SCALE.description}"
+    bl_description = f"Seçili köşelerdeki kumaş şişme ölçeğini ayarlar.\n\n{ClothAttr.INFLATION_SCALE.label}: {ClothAttr.INFLATION_SCALE.description}"
 
     attribute = ClothAttr.INFLATION_SCALE
     value: FloatProperty(
@@ -109,9 +105,7 @@ class SOLLUMZ_OT_cloth_set_inflation_scale(Operator, ClothSetAttributeBase):
 class SOLLUMZ_OT_cloth_set_pinned(Operator, ClothSetAttributeBase):
     bl_idname = "sollumz.cloth_set_pinned"
     bl_label = "Pin Cloth Vertices"
-    bl_description = (
-        "Pins or unpins the selected cloth vertices.\n\n"
-    ) + f"{ClothAttr.PINNED.label}: {ClothAttr.PINNED.description}"
+    bl_description = f"Seçili kumaş köşelerini sabitler veya çözer.\n\n{ClothAttr.PINNED.label}: {ClothAttr.PINNED.description}"
 
     attribute = ClothAttr.PINNED
     value: BoolProperty(
@@ -123,9 +117,7 @@ class SOLLUMZ_OT_cloth_set_pinned(Operator, ClothSetAttributeBase):
 class SOLLUMZ_OT_cloth_set_force_transform(Operator, ClothSetAttributeBase):
     bl_idname = "sollumz.cloth_set_force_transform"
     bl_label = "Set Cloth Force Transform"
-    bl_description = (
-        "Sets the force transform of the cloth at the selected vertices.\n\n"
-    ) + f"{ClothAttr.FORCE_TRANSFORM.label}: {ClothAttr.FORCE_TRANSFORM.description}"
+    bl_description = f"Seçili köşelerdeki kumaş kuvvet dönüşümünü ayarlar.\n\n{ClothAttr.FORCE_TRANSFORM.label}: {ClothAttr.FORCE_TRANSFORM.description}"
 
     attribute = ClothAttr.FORCE_TRANSFORM
     value: IntProperty(
@@ -147,9 +139,7 @@ def _ensure_cloth_num_pin_radius_sets(cloth_obj: Object, set_number: int):
 class SOLLUMZ_OT_cloth_set_pin_radius(Operator, ClothSetAttributeBase):
     bl_idname = "sollumz.cloth_set_pin_radius"
     bl_label = "Set Cloth Pin Radius"
-    bl_description = (
-        "Sets the soft-pinning radius of the cloth at the selected vertices.\n\n"
-    ) + f"{ClothAttr.PIN_RADIUS.label}: {ClothAttr.PIN_RADIUS.description}"
+    bl_description = f"Seçili köşelerdeki kumaş yumuşak sabitleme yarıçapını ayarlar.\n\n{ClothAttr.PIN_RADIUS.label}: {ClothAttr.PIN_RADIUS.description}"
 
     attribute = ClothAttr.PIN_RADIUS
     set_number: IntProperty(name="Pin Radius Set", min=1, max=4, default=1)
@@ -169,12 +159,7 @@ class SOLLUMZ_OT_cloth_set_pin_radius(Operator, ClothSetAttributeBase):
 class SOLLUMZ_OT_cloth_set_pin_radius_gradient(Operator, ClothSetAttributeBase):
     bl_idname = "sollumz.cloth_set_pin_radius_gradient"
     bl_label = "Set Cloth Pin Radius Gradient"
-    bl_description = (
-        "Apply a gradient to the soft-pinning radius of the cloth at the selected vertices. Pinned vertices are "
-        "assigned a value of 0.0. Vertices directly adjacent to pinned ones receive the minimum value, while those "
-        "farthest away receive the maximum. Intermediate vertices are interpolated between the minimum and maximum "
-        "based on their distance from the pinned vertices.\n\n"
-    ) + f"{ClothAttr.PIN_RADIUS.label}: {ClothAttr.PIN_RADIUS.description}"
+    bl_description = f"Seçili köşelerdeki kumaşın yumuşak sabitleme yarıçapına bir gradyan uygular. Sabitlenmiş köşelere 0.0 değeri atanır. Sabitlenmiş köşelere doğrudan komşu olanlar minimum değeri, en uzaktakiler maksimum değeri alır. Ara köşeler mesafeye göre enterpole edilir.\n\n{ClothAttr.PIN_RADIUS.label}: {ClothAttr.PIN_RADIUS.description}"
 
     attribute = ClothAttr.PIN_RADIUS
     set_number: IntProperty(name="Pin Radius Set", min=1, max=4, default=1)
@@ -247,9 +232,7 @@ class SOLLUMZ_OT_cloth_refresh_diagnostics(Operator):
     bl_idname = "sollumz.cloth_refresh_diagnostics"
     bl_label = "Refresh Cloth Diagnostics"
     bl_description = (
-        "Collect diagnostics on all cloths in the scene.\n\n"
-        "Note, a full export of all objects with cloth is attempted, so other errors unrelated to cloth may be reported "
-        "as well"
+        "Sahnedeki tüm kumaşlar için tanılama verilerini topla.\n\nNot: Kumaş içeren tüm nesnelerin tam dışa aktarımı denenir, bu nedenle kumaş dışı hatalar da raporlanabilir"
     )
 
     def execute(self, context: bpy.types.Context):
@@ -267,7 +250,7 @@ class SOLLUMZ_OT_cloth_refresh_diagnostics(Operator):
                 if obj.sollum_type == SollumType.FRAGMENT and cloth_env_find_mesh_objects(obj, silent=True)
             ]
             if not cloth_objs and not frag_cloth_objs:
-                logger.info("No cloth objects in the scene")
+                logger.info("Sahnede kumaş nesnesi yok")
                 return {"CANCELLED"}
 
             cloth_last_export_contexts().clear()
@@ -287,14 +270,14 @@ class SOLLUMZ_OT_cloth_refresh_diagnostics(Operator):
                 for cloth_obj in cloth_objs:
                     if not (dwd_obj := find_sollumz_parent(cloth_obj, SollumType.DRAWABLE_DICTIONARY)):
                         continue
-                    logger.info(f"Checking '{dwd_obj.name}'...")
+                    logger.info(f"'{dwd_obj.name}' kontrol ediliyor...")
                     with export_context_scope(ExportContext(remove_number_suffix(dwd_obj.name.lower()), settings)):
                         export_ydd(dwd_obj)
 
             if frag_cloth_objs:
                 from ...yft.yftexport import export_yft
                 for frag_obj in frag_cloth_objs:
-                    logger.info(f"Checking '{frag_obj.name}'...")
+                    logger.info(f"'{frag_obj.name}' kontrol ediliyor...")
                     with export_context_scope(ExportContext(remove_number_suffix(frag_obj.name.lower()), settings)):
                         export_yft(frag_obj)
 

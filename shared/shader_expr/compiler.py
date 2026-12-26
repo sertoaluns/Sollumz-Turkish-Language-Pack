@@ -68,7 +68,7 @@ class Compiler:
             case expr.FloatBinaryExprOp.GREATER_THAN:
                 op = "GREATER_THAN"
             case _:
-                raise NotImplementedError(f"{e.op} not implemented!")
+                raise NotImplementedError(f"{e.op} henüz uygulanmadı!")
 
         return self.compile_float_math(op, e.lhs, e.rhs)
 
@@ -95,7 +95,7 @@ class Compiler:
             case expr.FloatUnaryExprOp.TRUNC:
                 op = "TRUNC"
             case _:
-                raise NotImplementedError(f"{e.op} not implemented!")
+                raise NotImplementedError(f"{e.op} henüz uygulanmadı!")
 
         math = self.node_tree.nodes.new("ShaderNodeMath")
         math.operation = op
@@ -127,7 +127,7 @@ class Compiler:
             case expr.VectorBinaryExprOp.CROSS:
                 op = "CROSS_PRODUCT"
             case _:
-                raise NotImplementedError(f"{e.op} not implemented!")
+                raise NotImplementedError(f"{e.op} henüz uygulanmadı!")
 
         return self.compile_vector_math(op, e.lhs, e.rhs)
 
@@ -147,7 +147,7 @@ class Compiler:
             case expr.VectorComponent.Z:
                 output_socket = 2
             case _:
-                raise NotImplementedError(f"{e.component} not implemented!")
+                raise NotImplementedError(f"{e.component} henüz uygulanmadı!")
 
         return CompiledExpr(xyz, output_socket)
 
@@ -350,13 +350,13 @@ class Compiler:
             self.node_tree.links.new(compiled_src_expr.output, node.inputs[input_socket])
 
     def visit_FloatConstantExpr(self, e: expr.FloatConstantExpr) -> CompiledExpr:
-        raise NotImplementedError("FloatConstantExpr visited! Should be inlined in parent expression!")
+        raise NotImplementedError("FloatConstantExpr ziyaret edildi! Üst ifadeye satır içi eklenmelidir!")
 
     def visit_VectorConstantExpr(self, e: expr.VectorConstantExpr) -> CompiledExpr:
-        raise NotImplementedError("VectorConstantExpr visited! Should be inlined in parent expression!")
+        raise NotImplementedError("VectorConstantExpr ziyaret edildi! Üst ifadeye satır içi eklenmelidir!")
 
     def visit_not_implemented(self, e: expr.Expr):
-        raise NotImplementedError(f"Visit not implemented for '{e.__class__.__name__}'!")
+        raise NotImplementedError(f"'{e.__class__.__name__}' için ziyaret işlevi uygulanmadı!")
 
 
 def create_shader_texture_node(node_tree: bpy.types.NodeTree, param: ShaderParameterDef) -> bpy.types.ShaderNodeTexImage:

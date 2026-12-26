@@ -98,11 +98,31 @@ class DrawableShaderOrder(bpy.types.PropertyGroup):
 
 
 class CharClothProperties(bpy.types.PropertyGroup):
-    weight: FloatProperty(name="Weight", default=1.0)
-    num_pin_radius_sets: IntProperty(name="Number of Pin Radius Sets", min=1, max=4, default=1)
-    pin_radius_scale: FloatProperty(name="Pin Radius Scale", default=1.0)
-    pin_radius_threshold: FloatProperty(name="Pin Radius Threshold", default=0.04)
-    wind_scale: FloatProperty(name="Wind Scale", default=1.0)
+    weight: FloatProperty(
+        name="Weight",
+        description="Karakter kumaşının genel fizik ağırlığı. Yüksek değer kumaşı daha ağır ve az savrulan yapar; düşük değer daha hafif ve akıcı sallanmasını sağlar",
+        default=1.0,
+    )
+    num_pin_radius_sets: IntProperty(
+        name="Number of Pin Radius Sets",
+        description="Kullanılan yumuşak sabitleme yarıçapı (Pin Radius) set sayısı (1-4 arası). Çoğu sallanan kıyafet için 1 yeterlidir",
+        min=1, max=4, default=1,
+    )
+    pin_radius_scale: FloatProperty(
+        name="Pin Radius Scale",
+        description="Sabitleme yarıçapı çarpanı. Not: Oyun çalışma zamanında bu değerin üzerine yazılabilir",
+        default=1.0,
+    )
+    pin_radius_threshold: FloatProperty(
+        name="Pin Radius Threshold",
+        description="Sabitleme yarıçapı eşiği. Not: Oyun çalışma zamanında bu değerin üzerine yazılabilir",
+        default=0.04,
+    )
+    wind_scale: FloatProperty(
+        name="Wind Scale",
+        description="Rüzgar kuvvetinin kumaşa etki çarpanı. Not: Oyun çalışma zamanında bu değerin üzerine yazılabilir",
+        default=1.0,
+    )
 
 
 class DrawableProperties(bpy.types.PropertyGroup):
@@ -271,12 +291,12 @@ class BoneProperties(bpy.types.PropertyGroup):
             new_flag.name = flag_name
 
     tag: IntProperty(
-        name="Tag", description="Unique value that identifies this bone in the armature",
+        name="Tag", description="Bu kemiği iskelette benzersiz olarak tanımlayan değer",
         get=get_tag, set=set_tag, default=0, min=0, max=0xFFFF
     )
     manual_tag: IntProperty(name="Manual Tag", default=0, min=0, max=0xFFFF)
     use_manual_tag: BoolProperty(
-        name="Use Manual Tag", description="Specify a tag instead of auto-calculating it",
+        name="Use Manual Tag", description="Otomatik hesaplamak yerine özel etiket belirt",
         default=False)
 
     # Just a wrapper around the flags collection property due to backwards compatibility, but it really doesn't make
@@ -332,8 +352,7 @@ class LightProperties(bpy.types.PropertyGroup):
     light_hash: bpy.props.IntProperty(
         name="Light ID",
         description=(
-            "Identifier used to link the light in the base model with the correct light in a Light Effect entity "
-            "extension"
+            "Temel modeldeki ışığı Light Effect varlık uzantısındaki doğru ışıkla bağlamak için kullanılan tanımlayıcı"
         ),
         min=0, max=255,
     )
@@ -444,162 +463,162 @@ class LightTimeFlags(TimeFlagsMixin, bpy.types.PropertyGroup):
 class LightFlags(FlagPropertyGroup, bpy.types.PropertyGroup):
     interior_only: bpy.props.BoolProperty(
         name="Interior Only",
-        description="Light will only be rendered when inside an interior",
+        description="Işık yalnızca iç mekandayken çizilecek",
         update=FlagPropertyGroup.update_flag)
 
     exterior_only: bpy.props.BoolProperty(
         name="Exterior Only",
-        description="Light will only be rendered when not inside an interior",
+        description="Işık yalnızca iç mekan dışındayken çizilecek",
         update=FlagPropertyGroup.update_flag)
 
     dont_use_in_cutscene: bpy.props.BoolProperty(
         name="Dont Use In Cutscene",
-        description="Light will not be rendered in cutscenes",
+        description="Işık ara sahnelerde çizilmeyecek",
         update=FlagPropertyGroup.update_flag)
 
     vehicle: bpy.props.BoolProperty(
         name="Vehicle",
-        description="Light will be rendered on vehicles",
+        description="Işık araçlar üzerinde çizilecek",
         update=FlagPropertyGroup.update_flag)
 
     ignore_light_state: bpy.props.BoolProperty(
         name="Ignore Artificial Lights State",
-        description="Light will ignore SET_ARTIFICIAL_LIGHTS_STATE(FALSE) from scripts and keep rendering",
+        description="Işık betiklerden gelen SET_ARTIFICIAL_LIGHTS_STATE(FALSE) komutunu yoksayıp çizilmeye devam edecek",
         update=FlagPropertyGroup.update_flag)
 
     texture_projection: bpy.props.BoolProperty(
         name="Texture Projection",
-        description="Enable texture projection",
+        description="Doku izdüşümünü etkinleştir",
         update=FlagPropertyGroup.update_flag)
 
     cast_shadows: bpy.props.BoolProperty(
         name="Cast Shadows",
-        description="Light will cast shadows",
+        description="Işık gölge düşürecek",
         update=FlagPropertyGroup.update_flag)
 
     static_shadows: bpy.props.BoolProperty(
         name="Cast Static Shadows",
-        description="Light will cast static shadows",
+        description="Işık statik gölge düşürecek",
         update=FlagPropertyGroup.update_flag)
 
     dynamic_shadows: bpy.props.BoolProperty(
         name="Cast Dynamic Shadows",
-        description="Light will cast dynamic shadows",
+        description="Işık dinamik gölge düşürecek",
         update=FlagPropertyGroup.update_flag)
 
     calc_from_sun: bpy.props.BoolProperty(
         name="Calculate From Sun",
-        description="Light will be calculated from sun position",
+        description="Işık güneş konumundan hesaplanacak",
         update=FlagPropertyGroup.update_flag)
 
     enable_buzzing: bpy.props.BoolProperty(
         name="Enable Buzzing",
-        description="Light will be enabled when buzzing",
+        description="Işık vızıldarken etkin olacak",
         update=FlagPropertyGroup.update_flag)
 
     force_buzzing: bpy.props.BoolProperty(
         name="Force Buzzing",
-        description="Light will be forced to buzz",
+        description="Işık vızıldamaya zorlanacak",
         update=FlagPropertyGroup.update_flag)
 
     draw_volume: bpy.props.BoolProperty(
         name="Draw Volume",
-        description="Force enable volume rendering, ignoring timecycle",
+        description="Zaman döngüsünü yoksayarak hacim çizimini zorla aç",
         update=FlagPropertyGroup.update_flag)
 
     no_specular: bpy.props.BoolProperty(
         name="No Specular",
-        description="Light will not reflect on specular materials",
+        description="Işık parlak (specular) malzemelerde yansımayacak",
         update=FlagPropertyGroup.update_flag)
 
     both_int_and_ext: bpy.props.BoolProperty(
         name="Both Interior And Exterior",
-        description="Light will be rendered both inside and outside",
+        description="Işık hem içeride hem dışarıda çizilecek",
         update=FlagPropertyGroup.update_flag)
 
     corona_only: bpy.props.BoolProperty(
         name="Corona Only",
-        description="Light will only render the corona",
+        description="Işık yalnızca corona efektini çizecek",
         update=FlagPropertyGroup.update_flag)
 
     not_in_reflection: bpy.props.BoolProperty(
         name="Not In Reflection",
-        description="Light will not be rendered in reflections",
+        description="Işık yansımalarda çizilmeyecek",
         update=FlagPropertyGroup.update_flag)
 
     only_in_reflection: bpy.props.BoolProperty(
         name="Only In Reflection",
-        description="Light will only be rendered in reflections",
+        description="Işık yalnızca yansımalarda çizilecek",
         update=FlagPropertyGroup.update_flag)
 
     enable_culling_plane: bpy.props.BoolProperty(
         name="Enable Culling Plane",
-        description="Enable the culling plane",
+        description="Kırpma düzlemini etkinleştir",
         update=FlagPropertyGroup.update_flag)
 
     enable_vol_outer_color: bpy.props.BoolProperty(
         name="Enable Volume Outer Color",
-        description="Enable the volume outer color",
+        description="Hacim dış rengini etkinleştir",
         update=FlagPropertyGroup.update_flag)
 
     higher_res_shadows: bpy.props.BoolProperty(
         name="Higher Res Shadows",
-        description="Light will render higher resolution shadows",
+        description="Işık daha yüksek çözünürlüklü gölge düşürecek",
         update=FlagPropertyGroup.update_flag)
 
     only_low_res_shadows: bpy.props.BoolProperty(
         name="Only Low Res Shadows",
-        description="Light will only render low resolution shadows",
+        description="Işık yalnızca düşük çözünürlüklü gölge düşürecek",
         update=FlagPropertyGroup.update_flag)
 
     far_lod_light: bpy.props.BoolProperty(
         name="Far Lod Light",
-        description="Light will be rendered as a far LOD Light",
+        description="Işık uzak LOD ışığı olarak çizilecek",
         update=FlagPropertyGroup.update_flag)
 
     dont_light_alpha: bpy.props.BoolProperty(
         name="Don't Light Alpha",
-        description="Light won't affect transparent geometry, such as glass panes",
+        description="Işık, cam gibi şeffaf geometrileri etkilemeyecek",
         update=FlagPropertyGroup.update_flag)
 
     cast_shadows_if_possible: bpy.props.BoolProperty(
         name="Cast Shadows If Possible",
-        description="Light will cast shadows if possible",
+        description="Işık mümkünse gölge düşürecek",
         update=FlagPropertyGroup.update_flag)
 
     cutscene: bpy.props.BoolProperty(
         name="Cutscene",
-        description="Light will be rendered in cutscenes",
+        description="Işık ara sahnelerde çizilecek",
         update=FlagPropertyGroup.update_flag)
 
     moving_light_source: bpy.props.BoolProperty(
         name="Moving light Source",
-        description="Light will be rendered as a moving light source",
+        description="Işık hareketli ışık kaynağı olarak çizilecek",
         update=FlagPropertyGroup.update_flag)
 
     use_vehicle_twin: bpy.props.BoolProperty(
         name="Use Vehicle Twin",
-        description="Light will use the vehicle twin",
+        description="Işık araç ikizini kullanacak",
         update=FlagPropertyGroup.update_flag)
 
     force_medium_lod_light: bpy.props.BoolProperty(
         name="Force Medium LOD Light",
-        description="Light will be rendered as a medium LOD Light",
+        description="Işık orta LOD ışığı olarak çizilecek",
         update=FlagPropertyGroup.update_flag)
 
     corona_only_lod_light: bpy.props.BoolProperty(
         name="Corona Only LOD Light",
-        description="Light will be rendered as a corona only LOD Light",
+        description="Işık yalnızca corona LOD ışığı olarak çizilecek",
         update=FlagPropertyGroup.update_flag)
 
     delayed_render: bpy.props.BoolProperty(
         name="Delay Render",
-        description="Create Shadow casting light early in the frame to avoid visible shadow pop-in",
+        description="Görünür gölge sıçramasını önlemek için gölge düşüren ışığı kare başında oluştur",
         update=FlagPropertyGroup.update_flag)
 
     already_tested_for_occlusion: bpy.props.BoolProperty(
         name="Already Tested For Occlusion",
-        description="Light has already been tested for occlusion",
+        description="Işık kapatma için zaten test edildi",
         update=FlagPropertyGroup.update_flag)
 
 
@@ -640,7 +659,7 @@ def get_model_properties(model_obj: bpy.types.Object, lod_level: LODLevel) -> Dr
 
     if lod_mesh is None:
         raise ValueError(
-            f"Failed to get Drawable Model properties: {model_obj.name} has no {SOLLUMZ_UI_NAMES[lod_level]} LOD!")
+            f"Drawable Model özellikleri alınamadı: {model_obj.name} nesnesinde {SOLLUMZ_UI_NAMES[lod_level]} LOD yok!")
 
     return lod_mesh.drawable_model_properties
 
@@ -692,7 +711,7 @@ def register():
     bpy.types.ShaderNodeTexImage.texture_properties = bpy.props.PointerProperty(
         type=TextureProperties)
     bpy.types.ShaderNodeTexImage.sollumz_texture_name = bpy.props.StringProperty(
-        name="Texture Name", description="Name of texture", get=get_texture_name)
+        name="Texture Name", description="Doku adı", get=get_texture_name)
 
     # Store properties for the DrawableModel with HasSkin=1. This is so all skinned objects share
     # the same drawable model properties even when split by group. It seems there is only ever 1
@@ -707,11 +726,11 @@ def register():
         type=DrawableModelProperties)
 
     bpy.types.Scene.create_seperate_drawables = bpy.props.BoolProperty(
-        name="Separate Objects", description="Create a separate Drawable for each selected object")
+        name="Separate Objects", description="Her seçili nesne için ayrı bir Drawable oluştur")
     bpy.types.Scene.auto_create_embedded_col = bpy.props.BoolProperty(
-        name="Auto-Embed Collision", description="Automatically create embedded static collision")
+        name="Auto-Embed Collision", description="Otomatik olarak gömülü statik çarpışma oluştur")
     bpy.types.Scene.center_drawable_to_selection = bpy.props.BoolProperty(
-        name="Center to Selection", description="Center Drawable(s) to selection", default=True)
+        name="Center to Selection", description="Drawable nesnelerini seçime ortala", default=True)
 
     bpy.types.Bone.bone_properties = bpy.props.PointerProperty(
         type=BoneProperties)
@@ -743,14 +762,14 @@ def register():
 
     bpy.types.Scene.sollumz_extract_lods_levels = lod_level_enum_flag_prop_factory()
     bpy.types.Scene.sollumz_extract_lods_parent_type = bpy.props.EnumProperty(name="Parent Type", items=(
-        ("sollumz_extract_lods_parent_type_object", "Object", "Parent to an Object"),
+        ("sollumz_extract_lods_parent_type_object", "Object", "Bir Nesneye Bağla"),
         ("sollumz_extract_lods_parent_type_collection",
-         "Collection", "Parent to a Collection")
+         "Collection", "Bir Koleksiyona Bağla")
     ), default=0)
 
     from .cable import CableAttr
     bpy.types.WindowManager.sz_ui_cable_radius_visualize = bpy.props.BoolProperty(
-        name="Show Radius", description="Display the cable radius values on the 3D Viewport",
+        name="Show Radius", description="3B Görünüm'de kablo yarıçapı değerlerini göster",
         default=False
     )
     bpy.types.WindowManager.sz_ui_cable_radius = bpy.props.FloatProperty(
@@ -759,7 +778,7 @@ def register():
         subtype="DISTANCE"
     )
     bpy.types.WindowManager.sz_ui_cable_diffuse_factor_visualize = bpy.props.BoolProperty(
-        name="Show Diffuse Factor", description="Display the cable diffuse factor values on the 3D Viewport",
+        name="Show Diffuse Factor", description="3B Görünüm'de kablo yayılım faktörü değerlerini göster",
         default=False
     )
     bpy.types.WindowManager.sz_ui_cable_diffuse_factor = bpy.props.FloatProperty(
@@ -768,7 +787,7 @@ def register():
         subtype="FACTOR"
     )
     bpy.types.WindowManager.sz_ui_cable_um_scale_visualize = bpy.props.BoolProperty(
-        name="Show Micromovements Scale", description="Display the cable micromovements scale values on the 3D Viewport",
+        name="Show Micromovements Scale", description="3B Görünüm'de kablo mikro hareket ölçeği değerlerini göster",
         default=False
     )
     bpy.types.WindowManager.sz_ui_cable_um_scale = bpy.props.FloatProperty(
@@ -776,7 +795,7 @@ def register():
         min=0.0, default=CableAttr.UM_SCALE.default_value
     )
     bpy.types.WindowManager.sz_ui_cable_phase_offset_visualize = bpy.props.BoolProperty(
-        name="Show Phase Offset", description="Display the cable phase offset values on the 3D Viewport",
+        name="Show Phase Offset", description="3B Görünüm'de kablo faz ofseti değerlerini göster",
         default=False
     )
     bpy.types.WindowManager.sz_ui_cable_phase_offset = bpy.props.FloatVectorProperty(
@@ -784,7 +803,7 @@ def register():
         size=2, min=0.0, max=1.0, default=CableAttr.PHASE_OFFSET.default_value[0:2]
     )
     bpy.types.WindowManager.sz_ui_cable_material_index_visualize = bpy.props.BoolProperty(
-        name="Show Material Index", description="Display the cable material indices on the 3D Viewport",
+        name="Show Material Index", description="3B Görünüm'de kablo malzeme indekslerini göster",
         default=False
     )
     bpy.types.WindowManager.sz_ui_cable_material_index = bpy.props.IntProperty(
@@ -795,7 +814,7 @@ def register():
     from .cloth import ClothAttr
 
     bpy.types.WindowManager.sz_ui_cloth_vertex_weight_visualize = bpy.props.BoolProperty(
-        name="Show Weights", description="Display the cloth weight values on the 3D Viewport",
+        name="Show Weights", description="3B Görünüm'de kumaş ağırlık değerlerini göster",
         default=False
     )
     bpy.types.WindowManager.sz_ui_cloth_vertex_weight = bpy.props.FloatProperty(
@@ -804,7 +823,7 @@ def register():
         precision=6, step=1
     )
     bpy.types.WindowManager.sz_ui_cloth_inflation_scale_visualize = bpy.props.BoolProperty(
-        name="Show Inflation Scale", description="Display the cloth inflation scale values on the 3D Viewport",
+        name="Show Inflation Scale", description="3B Görünüm'de kumaş şişme ölçeği değerlerini göster",
         default=False
     )
     bpy.types.WindowManager.sz_ui_cloth_inflation_scale = bpy.props.FloatProperty(
@@ -812,11 +831,12 @@ def register():
         min=0.0, max=1.0, default=ClothAttr.INFLATION_SCALE.default_value
     )
     bpy.types.WindowManager.sz_ui_cloth_pinned_visualize = bpy.props.BoolProperty(
-        name="Show Pinned", description="Display the cloth pinned vertices on the 3D Viewport",
+        name="Show Pinned", description="3B Görünüm'de sabitlenmiş kumaş köşelerini göster",
         default=False
     )
     bpy.types.WindowManager.sz_ui_cloth_pin_radius_set = bpy.props.IntProperty(
         name="Pin Radius Set",
+        description="Düzenlenecek Pin Radius (yumuşak sabitleme yarıçapı) set numarası (1-4 arası). Çoğu kıyafet için 1 kullanılır",
         min=1, max=4, default=1
     )
     bpy.types.WindowManager.sz_ui_cloth_pin_radius = bpy.props.FloatProperty(
@@ -825,18 +845,20 @@ def register():
     )
     bpy.types.WindowManager.sz_ui_cloth_pin_radius_gradient_min = bpy.props.FloatProperty(
         name="Pin Radius Gradient Minimum",
+        description="Gradyan doldurmada sabitlenmiş (Pinned) köşelere en yakın köşelerin alacağı minimum yumuşak sabitleme değeri",
         min=0.0, max=1.0, default=0.1, step=5,
     )
     bpy.types.WindowManager.sz_ui_cloth_pin_radius_gradient_max = bpy.props.FloatProperty(
         name="Pin Radius Gradient Maximum",
+        description="Gradyan doldurmada sabitlenmiş (Pinned) köşelerden en uzak (uç) köşelerin alacağı maksimum sallanma/hareket yarıçapı değeri",
         min=0.0, max=1.0, default=0.8, step=5,
     )
     bpy.types.WindowManager.sz_ui_cloth_pin_radius_visualize = bpy.props.BoolProperty(
-        name="Show Pin Radius", description="Display the cloth pin radius on the 3D Viewport",
+        name="Show Pin Radius", description="3B Görünüm'de kumaş sabitleme yarıçapını göster",
         default=False
     )
     bpy.types.WindowManager.sz_ui_cloth_force_transform_visualize = bpy.props.BoolProperty(
-        name="Show Force Transform", description="Display the cloth force transforms on the 3D Viewport",
+        name="Show Force Transform", description="3B Görünüm'de kumaş kuvvet dönüşümlerini göster",
         default=False
     )
     bpy.types.WindowManager.sz_ui_cloth_force_transform = bpy.props.IntProperty(
@@ -845,12 +867,12 @@ def register():
     )
     bpy.types.WindowManager.sz_ui_cloth_diag_material_errors_visualize = bpy.props.BoolProperty(
         name="Show Material Errors",
-        description="Display faces that have a non-cloth material on the 3D Viewport",
+        description="3B Görünüm'de kumaş dışı malzemeye sahip yüzleri göster",
         default=False
     )
     bpy.types.WindowManager.sz_ui_cloth_diag_binding_errors_visualize = bpy.props.BoolProperty(
         name="Show Binding Errors",
-        description="Display vertices of the drawable mesh that failed to bind to the cloth mesh on the 3D Viewport",
+        description="3B Görünüm'de kumaş ağına bağlanamayan drawable ağı köşelerini göster",
         default=False
     )
     # bpy.types.WindowManager.sz_ui_cloth_diag_bindings_visualize = bpy.props.BoolProperty(

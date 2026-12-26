@@ -83,21 +83,21 @@ register_preset_category(COLLISION_MATERIAL_PRESET_CATEGORY)
 class SOLLUMZ_OT_save_collision_material_preset(PresetSaveOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.save_collision_material_preset"
     bl_label = "Save Collision Material"
-    bl_description = "Save current material collision properties as a named preset"
+    bl_description = "Mevcut malzeme çarpışma özelliklerini adlandırılmış ön ayar olarak kaydet"
     category = COLLISION_MATERIAL_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_load_collision_material_preset(PresetLoadOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.load_collision_material_preset"
     bl_label = "Apply Collision Material"
-    bl_description = "Apply a saved collision material preset to the active material"
+    bl_description = "Kayıtlı çarpışma malzemesi ön ayarını aktif malzemeye uygula"
     category = COLLISION_MATERIAL_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_delete_collision_material_preset(PresetDeleteOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.delete_collision_material_preset"
     bl_label = "Delete Collision Material"
-    bl_description = "Remove a saved collision material preset"
+    bl_description = "Kayıtlı çarpışma malzemesi ön ayarını kaldır"
     category = COLLISION_MATERIAL_PRESET_CATEGORY
 
 

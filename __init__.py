@@ -13,9 +13,9 @@
 
 
 bl_info = {
-    "name": "Sollumz",
+    "name": "Sollumz (TR Hover)",
     "author": "Skylumz, Colton and alexguirre",
-    "description": "Grand Theft Auto V modding suite for Blender",
+    "description": "Blender için Grand Theft Auto V modlama araç seti (Türkçe)",
     "blender": (4, 0, 0),
     "version": (2, 9, 1),
     "category": "Import-Export",
@@ -117,7 +117,7 @@ def check_blender_version():
         required_version_str = ".".join(map(str, required_version))
         raise_fatal_error(
             title="Incompatible Blender Version",
-            message=f"Sollumz requires Blender {required_version_str} or newer. Please update your Blender version.",
+            message=f"Sollumz için Blender {required_version_str} veya üzeri gereklidir. Lütfen Blender sürümünüzü güncelleyin.",
         )
 
 
@@ -125,7 +125,7 @@ def check_single_sollumz_instance():
     if hasattr(bpy.types.Object, "sollum_type"):
         raise_fatal_error(
             title="Conflicting Sollumz Versions",
-            message="Only one version of Sollumz can be active at a time. Please disable any other installed versions in 'Preferences > Add-ons'.",
+            message="Aynı anda yalnızca bir Sollumz sürümü etkin olabilir. Lütfen 'Tercihler > Eklentiler' bölümünden diğer sürümleri devre dışı bırakın.",
         )
 
 

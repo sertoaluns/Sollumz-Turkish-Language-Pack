@@ -59,9 +59,9 @@ class LODProperties(bpy.types.PropertyGroup):
 
 
 GlassTypes = (
-    ("Pane", "Pane", "Pane", 0),
-    ("Security", "Security", "Security", 1),
-    ("Pane_Weak", "Pane Weak", "Pane Weak", 2),
+    ("Pane", "Pane", "Cam", 0),
+    ("Security", "Security", "Güvenlik", 1),
+    ("Pane_Weak", "Pane Weak", "Zayıf Cam", 2),
 )
 
 
@@ -119,10 +119,10 @@ class ChildProperties(bpy.types.PropertyGroup):
 
     shattermap_mode: bpy.props.EnumProperty(
         items=[
-            ("NO", "No", "Never export as a breakable vehicle window"),
-            ("AUTO", "Auto", "Automatically detect if this is a vehicle window and make it breakable with a generated shattermap. Skipped if not detected as a window"),
-            ("MANUAL_NO_SHATTERMAP", "Simple", "Breakable vehicle window without a shattermap. When broken, leaves no residual glass around the frame. Mainly used for siren glass"),
-            ("MANUAL", "Manual", "Breakable vehicle window with a shattermap created from the provided image"),
+            ("NO", "No", "Asla kırılabilir araç camı olarak dışa aktarma"),
+            ("AUTO", "Auto", "Bunun bir araç camı olup olmadığını otomatik algıla ve oluşturulan kırılma haritasıyla kırılabilir yap. Cam algılanmazsa atlanır"),
+            ("MANUAL_NO_SHATTERMAP", "Simple", "Kırılma haritası olmayan kırılabilir araç camı. Kırıldığında çerçeve etrafında cam artığı bırakmaz. Genellikle siren camları için kullanılır"),
+            ("MANUAL", "Manual", "Sağlanan görselden oluşturulan kırılma haritalı kırılabilir araç camı"),
         ],
         name="Mode",
         default="AUTO",
@@ -170,22 +170,21 @@ class VehiclePaintLayer(IntEnum):
 
 VehiclePaintLayerEnumItems = tuple((enum.name, enum.ui_label, desc, enum.value) for enum, desc in (
     (VehiclePaintLayer.CUSTOM,
-        "Custom - cannot be painted at mod shops. Use 'matDiffuseColor' parameter as paint color"),
+        "Özel - modifiye dükkanlarında boyanamaz. Boya rengi olarak 'matDiffuseColor' parametresini kullanır"),
     (VehiclePaintLayer.DEFAULT,
-        "Default - cannot be painted at mod shops. Use white as paint color, or grey when vehicle is scorched"),
+        "Varsayılan - modifiye dükkanlarında boyanamaz. Boya rengi olarak beyaz, araç yanmışsa gri kullanır"),
     (VehiclePaintLayer.PRIMARY,
-        "Use Primary paint color on this material"),
+        "Bu malzemede Birincil boya rengini kullan"),
     (VehiclePaintLayer.SECONDARY,
-        "Use Secondary paint color on this material"),
+        "Bu malzemede İkincil boya rengini kullan"),
     (VehiclePaintLayer.PEARLESCENT,
-        "Use Pearlescent paint color on this material. Note, this does not apply the pearlescent effect, but simply "
-        "use the color chosen for pearlescent to paint this material as well"),
+        "Bu malzemede Sedefli boya rengini kullan. Not: Bu sedef efektini uygulamaz, yalnızca sedefli için seçilen rengi bu malzemeye uygular"),
     (VehiclePaintLayer.WHEEL,
-        "Use Wheel paint color on this material"),
+        "Bu malzemede Tekerlek boya rengini kullan"),
     (VehiclePaintLayer.INTERIOR_TRIM,
-        "Use Interior Trim paint color on this material"),
+        "Bu malzemede İç Döşeme boya rengini kullan"),
     (VehiclePaintLayer.INTERIOR_DASH,
-        "Use Interior Dashboard paint color on this material"),
+        "Bu malzemede İç Gösterge Paneli boya rengini kullan"),
 ))
 
 
@@ -350,7 +349,7 @@ class ClothTuningFlags(FlagPropertyGroup, bpy.types.PropertyGroup):
 
     wind_feedback: bpy.props.BoolProperty(
         name="Wind Feedback",
-        description="Rotate object based on wind direction. See the object 'prop_air_windsock' as an example",
+        description="Nesneyi rüzgar yönüne göre döndür. Örnek olarak 'prop_air_windsock' nesnesine bakın",
         update=FlagPropertyGroup.update_flag
     )
     flip_indices_order: bpy.props.BoolProperty(
@@ -361,32 +360,32 @@ class ClothTuningFlags(FlagPropertyGroup, bpy.types.PropertyGroup):
     # actually CLOTH_TUNE_IGNORE_DISTURBANCES but that name doesn't make sense given what this flag actually does
     flip_wind: bpy.props.BoolProperty(
         name="Flip Wind",
-        description="Invert wind force direction",
+        description="Rüzgar kuvveti yönünü ters çevir",
         update=FlagPropertyGroup.update_flag
     )
     is_in_interior: bpy.props.BoolProperty(
         name="Is In Interior",
-        description="Disable wind force",
+        description="Rüzgar kuvvetini devre dışı bırak",
         update=FlagPropertyGroup.update_flag
     )
     no_ped_collision: bpy.props.BoolProperty(
         name="No Ped Collision",
-        description="Disable cloth interaction with peds",
+        description="Kumaşın ped'lerle etkileşimini kapat",
         update=FlagPropertyGroup.update_flag
     )
     use_distance_threshold: bpy.props.BoolProperty(
         name="Use Distance Threshold",
-        description="???. Not compatible with 'Force Vertex Resistance'",
+        description="???. 'Köşe Direncini Zorla' ile uyumlu değil",
         update=FlagPropertyGroup.update_flag
     )
     clamp_horizontal_force: bpy.props.BoolProperty(
         name="Clamp Horizontal Force",
-        description="Ignore forces on the X and Y axes",
+        description="X ve Y eksenlerindeki kuvvetleri yoksay",
         update=FlagPropertyGroup.update_flag
     )
     flip_gravity: bpy.props.BoolProperty(
         name="Flip Gravity",
-        description="Invert gravity force direction",
+        description="Yerçekimi kuvveti yönünü ters çevir",
         update=FlagPropertyGroup.update_flag
     )
     activate_on_hit: bpy.props.BoolProperty(
@@ -396,12 +395,12 @@ class ClothTuningFlags(FlagPropertyGroup, bpy.types.PropertyGroup):
     )
     force_vertex_resistance: bpy.props.BoolProperty(
         name="Force Vertex Resistance",
-        description="???. Not compatible with 'Use Distance Threshold'",
+        description="???. 'Mesafe Eşiğini Kullan' ile uyumlu değil",
         update=FlagPropertyGroup.update_flag
     )
     update_if_visible: bpy.props.BoolProperty(
         name="Update If Visible",
-        description="Only perform cloth simulation when the object is visible",
+        description="Kumaş simülasyonunu yalnızca nesne görünürken çalıştır",
         update=FlagPropertyGroup.update_flag
     )
 
@@ -414,13 +413,7 @@ class ClothProperties(bpy.types.PropertyGroup):
         type=Object, poll=_world_bounds_filter,
         name="World Bounds",
         description=(
-            f"{SOLLUMZ_UI_NAMES[SollumType.BOUND_COMPOSITE]} the cloth will collide with. These bounds should be "
-            "positioned at world coordinates.\n\n"
-            f"Only {SOLLUMZ_UI_NAMES[SollumType.BOUND_CAPSULE]} and {SOLLUMZ_UI_NAMES[SollumType.BOUND_PLANE]} "
-            "types are supported.\n\n"
-            "Cloth simulation does not interact with regular world collisions due to performance optimizations. "
-            "Instead, these simplified bounds are used, typically consisting of a single plane behind the cloth to "
-            "prevent it from clipping into buildings"
+            f"Kumaşın çarpışacağı {SOLLUMZ_UI_NAMES[SollumType.BOUND_COMPOSITE]}. Bu sınırlar dünya koordinatlarında konumlandırılmalıdır.\n\nYalnızca {SOLLUMZ_UI_NAMES[SollumType.BOUND_CAPSULE]} ve {SOLLUMZ_UI_NAMES[SollumType.BOUND_PLANE]} türleri desteklenir.\n\nKumaş simülasyonu performans optimizasyonu nedeniyle normal dünya çarpışmalarıyla etkileşime girmez. Bunun yerine genellikle binaların içine girmeyi önlemek için kumaşın arkasında tek bir düzlemden oluşan bu basitleştirilmiş sınırlar kullanılır"
         )
     )
 
@@ -429,34 +422,32 @@ class ClothProperties(bpy.types.PropertyGroup):
     tuning_flags: PointerProperty(type=ClothTuningFlags)
     extra_force: FloatVectorProperty(
         name="Extra Force",
-        description="Additional force applied to the cloth",
+        description="Kumaşa uygulanan ek kuvvet",
         subtype="XYZ",
         size=3
     )
     weight_override: FloatProperty(
         name="Weight Override",
-        description="If positive, override the cloth mass",
+        description="Pozitifse kumaş kütlesini geçersiz kılar",
         default=-1.0
     )
     distance_threshold: FloatProperty(
         name="Distance Threshold or Vertex Resistance",
         description=(
-            "When the flag 'Use Distance Threshold' is enabled, this is the distance threshold value used. When the "
-            "flag 'Force Vertex Resistance' is enabled, this is the vertex resistance value used. Otherwise, has no "
-            "effect"
+            "'Mesafe Eşiğini Kullan' etkinse mesafe eşiği değeri olarak kullanılır. 'Köşe Direncini Zorla' etkinse köşe direnci değeri olarak kullanılır. Aksi halde etkisi yoktur"
         )
     )
     # Wind feedback-specific properties
     rotation_rate: FloatProperty(
         name="Rotation Rate",
-        description="Rate at which to rotate the object towards the wind direction",
+        description="Nesnenin rüzgar yönüne doğru dönme hızı",
         default=3.14159274,
         subtype="ANGLE",
         unit="ROTATION"
     )
     angle_threshold: FloatProperty(
         name="Angle Threshold",
-        description="Maximum angle at which to stop rotating the object from the target wind direction",
+        description="Nesnenin hedef rüzgar yönüne dönmeyi durduracağı maksimum açı",
         default=0.5235988,
         subtype="ANGLE",
         unit="ROTATION"
@@ -464,33 +455,30 @@ class ClothProperties(bpy.types.PropertyGroup):
     pin_vert: IntProperty(
         name="Pin Vertex",
         description=(
-            "Index of a pinned vertex of the cloth. Used along with the middle-point of the other two non-pinned "
-            "vertices to determine the current cloth direction"
+            "Kumaşın sabitlenmiş bir köşesinin indeksi. Mevcut kumaş yönünü belirlemek için diğer iki sabitlenmemiş köşenin orta noktasıyla birlikte kullanılır"
         )
     )
     non_pin_vert0: IntProperty(
         name="Non-Pin Vertex 0",
         description=(
-            "Index of a non-pinned vertex of the cloth. Used along with the other two pinned and non-pinned vertices "
-            "to determine the current cloth direction"
+            "Kumaşın sabitlenmemiş bir köşesinin indeksi. Mevcut kumaş yönünü belirlemek için diğer iki köşe ile birlikte kullanılır"
         )
     )
     non_pin_vert1: IntProperty(
         name="Non-Pin Vertex 1",
         description=(
-            "Index of a non-pinned vertex of the cloth. Used along with the other two pinned and non-pinned vertices "
-            "to determine the current cloth direction"
+            "Kumaşın sabitlenmemiş bir köşesinin indeksi. Mevcut kumaş yönünü belirlemek için diğer iki köşe ile birlikte kullanılır"
         )
     )
 
 
 FragmentTemplateAssetEnumItems = tuple((enum.name, label, desc, enum.value) for enum, label, desc in (
-    (FragmentTemplateAsset.NONE, "None", "Use physics defined in this fragment"),
-    (FragmentTemplateAsset.FRED, "Fred", "Use 'z_z_fred' physics"),
-    (FragmentTemplateAsset.WILMA, "Wilma", "Use 'z_z_wilma' physics"),
-    (FragmentTemplateAsset.FRED_LARGE, "Fred (Large)", "Use 'z_z_fred_large' physics"),
-    (FragmentTemplateAsset.WILMA_LARGE, "Wilma (Large)", "Use 'z_z_wilma_large' physics"),
-    (FragmentTemplateAsset.ALIEN, "Alien", "Use 'z_z_alien' physics"),
+    (FragmentTemplateAsset.NONE, "None", "Bu Fragment'te tanımlanan fiziği kullan"),
+    (FragmentTemplateAsset.FRED, "Fred", "'z_z_fred' fiziğini kullan"),
+    (FragmentTemplateAsset.WILMA, "Wilma", "'z_z_wilma' fiziğini kullan"),
+    (FragmentTemplateAsset.FRED_LARGE, "Fred (Large)", "'z_z_fred_large' fiziğini kullan"),
+    (FragmentTemplateAsset.WILMA_LARGE, "Wilma (Large)", "'z_z_wilma_large' fiziğini kullan"),
+    (FragmentTemplateAsset.ALIEN, "Alien", "'z_z_alien' fiziğini kullan"),
 ))
 
 
@@ -558,18 +546,18 @@ def register():
     bpy.types.Object.vehicle_window_properties = bpy.props.PointerProperty(
         type=VehicleWindowProperties)
     bpy.types.Object.sollumz_is_physics_child_mesh = bpy.props.BoolProperty(
-        name="Is Physics Child", description="Whether or not this fragment mesh is a physics child. Usually wheels meshes are physics children")
+        name="Is Physics Child", description="Bu Fragment ağının bir fizik alt öğesi olup olmadığı. Genellikle tekerlek ağları fizik alt öğesidir")
 
     bpy.types.Scene.create_fragment_type = bpy.props.EnumProperty(
         items=[
             (SollumType.FRAGMENT.value,
-             SOLLUMZ_UI_NAMES[SollumType.FRAGMENT], "Create a fragment object"),
+             SOLLUMZ_UI_NAMES[SollumType.FRAGMENT], "Bir Fragment nesnesi oluştur"),
             (SollumType.FRAGLOD.value,
-             SOLLUMZ_UI_NAMES[SollumType.FRAGLOD], "Create a fragment LOD object"),
+             SOLLUMZ_UI_NAMES[SollumType.FRAGLOD], "Bir Fragment LOD nesnesi oluştur"),
             (SollumType.FRAGGROUP.value,
-             SOLLUMZ_UI_NAMES[SollumType.FRAGGROUP], "Create a fragment group object"),
+             SOLLUMZ_UI_NAMES[SollumType.FRAGGROUP], "Bir Fragment grubu oluştur"),
             (SollumType.FRAGCHILD.value,
-             SOLLUMZ_UI_NAMES[SollumType.FRAGCHILD], "Create a fragment child object"),
+             SOLLUMZ_UI_NAMES[SollumType.FRAGCHILD], "Bir Fragment alt öğesi oluştur"),
         ],
         name="Type",
         default=SollumType.FRAGMENT.value
@@ -578,19 +566,19 @@ def register():
     bpy.types.Bone.group_properties = bpy.props.PointerProperty(
         type=GroupProperties)
     bpy.types.Bone.sollumz_use_physics = bpy.props.BoolProperty(
-        name="Use Physics", description="Whether or not to use physics for this fragment bone")
+        name="Use Physics", description="Bu Fragment kemiği için fizik kullanılıp kullanılmayacağı")
 
     bpy.types.Scene.create_bones_fragment = bpy.props.PointerProperty(type=bpy.types.Object,
-                                                                      name="Fragment", description="The Fragment to add the bones to")
+                                                                      name="Fragment", description="Kemiklerin ekleneceği Fragment")
     bpy.types.Scene.create_bones_parent_to_selected = bpy.props.BoolProperty(
-        name="Parent to selected bone", description="Parent all bones to the currently selected bone")
+        name="Parent to selected bone", description="Tüm kemikleri seçili kemiğe bağla")
     bpy.types.Scene.set_mass_amount = bpy.props.FloatProperty(
-        name="Mass", description="Mass", min=0)
+        name="Mass", description="Kütle", min=0)
 
     bpy.types.Scene.set_vehicle_light_id = bpy.props.EnumProperty(items=items_from_enums(
-        VehicleLightID, exclude=VehicleLightID.NONE), name="Vehicle Light ID", description="Determines which action causes the emissive shader to activate (this is stored in the alpha channel of the vertex colors)")
+        VehicleLightID, exclude=VehicleLightID.NONE), name="Vehicle Light ID", description="Hangi eylemin yayıcı (emissive) shader'ı etkinleştireceğini belirler (köşe renklerinin alfa kanalında saklanır)")
     bpy.types.Scene.select_vehicle_light_id = bpy.props.EnumProperty(items=items_from_enums(
-        VehicleLightID, exclude=VehicleLightID.NONE), name="Vehicle Light ID", description="Determines which action causes the emissive shader to activate (this is stored in the alpha channel of the vertex colors)")
+        VehicleLightID, exclude=VehicleLightID.NONE), name="Vehicle Light ID", description="Hangi eylemin yayıcı (emissive) shader'ı etkinleştireceğini belirler (köşe renklerinin alfa kanalında saklanır)")
     bpy.types.Scene.set_custom_vehicle_light_id = bpy.props.IntProperty(
         name="Custom")
     bpy.types.Scene.select_custom_vehicle_light_id = bpy.props.IntProperty(

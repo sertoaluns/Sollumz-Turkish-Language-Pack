@@ -64,7 +64,7 @@ def convert_light_type(light: Light) -> LightType:
             return LightType.CAPSULE
         case _:
             logger.warning(
-                f"Encountered an unknown light type '{light.light_type}'! Making a point light..."
+                f"Bilinmeyen ışık türü '{light.light_type}' ile karşılaşıldı! Nokta ışığı oluşturuluyor..."
             )
             return LightType.POINT
 

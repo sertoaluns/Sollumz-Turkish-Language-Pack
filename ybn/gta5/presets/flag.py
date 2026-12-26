@@ -129,21 +129,21 @@ migration.register_legacy_migration(FLAG_PRESET_CATEGORY, _convert_legacy_xml)
 class SOLLUMZ_OT_save_flag_preset(PresetSaveOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.save_flag_preset"
     bl_label = "Save Flag Preset"
-    bl_description = "Save current bound flags as a named preset"
+    bl_description = "Mevcut sınır bayraklarını adlandırılmış ön ayar olarak kaydet"
     category = FLAG_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_load_flag_preset(PresetLoadOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.load_flag_preset"
     bl_label = "Apply Flag Preset"
-    bl_description = "Apply a saved flag preset to the active bound"
+    bl_description = "Kayıtlı bayrak ön ayarını aktif sınıra uygula"
     category = FLAG_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_delete_flag_preset(PresetDeleteOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.delete_flag_preset"
     bl_label = "Delete Flag Preset"
-    bl_description = "Remove a saved flag preset"
+    bl_description = "Kayıtlı bayrak ön ayarını kaldır"
     category = FLAG_PRESET_CATEGORY
 
 

@@ -44,21 +44,21 @@ register_preset_category(GRASS_TEMPLATE_PRESET_CATEGORY)
 class SOLLUMZ_OT_save_grass_template_preset(PresetSaveOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.save_grass_template_preset"
     bl_label = "Save Grass Template Preset"
-    bl_description = "Save current grass template settings as a named preset"
+    bl_description = "Mevcut çim şablonu ayarlarını adlandırılmış ön ayar olarak kaydet"
     category = GRASS_TEMPLATE_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_load_grass_template_preset(PresetLoadOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.load_grass_template_preset"
     bl_label = "Apply Grass Template Preset"
-    bl_description = "Apply a saved grass template preset"
+    bl_description = "Kayıtlı çim şablonu ön ayarını uygula"
     category = GRASS_TEMPLATE_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_delete_grass_template_preset(PresetDeleteOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.delete_grass_template_preset"
     bl_label = "Delete Grass Template Preset"
-    bl_description = "Remove a saved grass template preset"
+    bl_description = "Kayıtlı çim şablonu ön ayarını kaldır"
     category = GRASS_TEMPLATE_PRESET_CATEGORY
 
 

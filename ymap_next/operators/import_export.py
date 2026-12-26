@@ -38,7 +38,7 @@ class SOLLUMZ_OT_import_ymap_from_directory(ImportSettingsBase, Operator):
 
     directory: StringProperty(
         name="Input directory",
-        description="Select directory to search for .ymap in",
+        description=".ymap aranacak dizini seçin",
         subtype="DIR_PATH",
         options={"HIDDEN", "SKIP_SAVE"},
     )
@@ -52,7 +52,7 @@ class SOLLUMZ_OT_import_ymap_from_directory(ImportSettingsBase, Operator):
     # These are for scripts that use these operators to override the settings and avoid messing with the user preferences.
     use_custom_settings: BoolProperty(
         name="Use Custom Settings",
-        description="Use the settings defined in this operator instead of user preferences",
+        description="Kullanıcı tercihleri yerine bu operatörde tanımlanan ayarları kullan",
         default=False,
         options={"HIDDEN", "SKIP_SAVE"},
     )
@@ -77,10 +77,10 @@ class SOLLUMZ_OT_import_ymap_from_directory(ImportSettingsBase, Operator):
                 files.append({"name": str(map_file_path.relative_to(directory))})
 
             if not files:
-                logger.warning(f"No .ymap files found in '{directory}'")
+                logger.warning(f"'{directory}' dizininde .ymap dosyası bulunamadı")
                 return {"CANCELLED"}
 
-        logger.info(f"Found {len(files)} YMAP(s), importing...")
+        logger.info(f"{len(files)} YMAP bulundu, içe aktarılıyor...")
         return bpy.ops.sollumz.import_assets(
             directory=str(directory),
             files=files,

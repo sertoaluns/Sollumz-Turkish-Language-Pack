@@ -37,21 +37,21 @@ register_preset_category(MLO_ROOM_PRESET_CATEGORY)
 class SOLLUMZ_OT_save_mlo_room_preset(PresetSaveOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.save_mlo_room_preset"
     bl_label = "Save Room Preset"
-    bl_description = "Save current room properties as a named preset"
+    bl_description = "Mevcut oda özelliklerini adlandırılmış ön ayar olarak kaydet"
     category = MLO_ROOM_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_load_mlo_room_preset(PresetLoadOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.load_mlo_room_preset"
     bl_label = "Apply Room Preset"
-    bl_description = "Apply a saved room preset to the active room"
+    bl_description = "Kayıtlı oda ön ayarını aktif odaya uygula"
     category = MLO_ROOM_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_delete_mlo_room_preset(PresetDeleteOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.delete_mlo_room_preset"
     bl_label = "Delete Room Preset"
-    bl_description = "Remove a saved room preset"
+    bl_description = "Kayıtlı oda ön ayarını kaldır"
     category = MLO_ROOM_PRESET_CATEGORY
 
 

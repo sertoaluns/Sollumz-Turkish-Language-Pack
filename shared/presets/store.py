@@ -84,12 +84,12 @@ def load_presets(category):
         try:
             presets = _read_file(user_path)
         except (OSError, json.JSONDecodeError) as e:
-            logger.error(f"Presets: failed to read {user_path}: {e}")
+            logger.error(f"Ön ayarlar: {user_path} okunamadı: {e}")
     elif category.bundled_defaults_path and category.bundled_defaults_path.is_file():
         try:
             presets = _read_file(category.bundled_defaults_path)
         except (OSError, json.JSONDecodeError) as e:
-            logger.error(f"Presets: failed to read {category.bundled_defaults_path}: {e}")
+            logger.error(f"Ön ayarlar: {category.bundled_defaults_path} okunamadı: {e}")
 
     _cache[key] = presets
     return presets

@@ -198,11 +198,11 @@ def get_game_file_index(game_dir: str | os.PathLike) -> FileIndexByHash:
     cache_path = _game_file_index_cache_directory() / cache_filename
     file_index = _load_game_file_index(cache_path, header)
     if file_index is not None:
-        logger.info(f"Loaded index of game files in '{game_dir}' in {time.time() - start:.1f} seconds")
+        logger.info(f"'{game_dir}' oyun dosya indeksi {time.time() - start:.1f} saniyede yüklendi")
     else:
-        logger.info(f"Indexing game files in '{game_dir}'...")
+        logger.info(f"'{game_dir}' içindeki oyun dosyaları indeksleniyor...")
         file_index = GameFiles.index_by_name_hash(GameFiles(game_dir).read_asset_filelist(ASSET_FILE_EXTENSIONS))
-        logger.info(f"Indexed game files in {time.time() - start:.1f} seconds")
+        logger.info(f"Oyun dosyaları {time.time() - start:.1f} saniyede indekslendi")
         _save_game_file_index(cache_path, header, file_index)
 
     _game_file_index_cache[key] = file_index
@@ -271,7 +271,7 @@ def _save_game_file_index(cache_path: Path, header: dict, file_index: FileIndexB
             pickle.dump(file_index, f, protocol=pickle.HIGHEST_PROTOCOL)
         os.replace(tmp_path, cache_path)
     except OSError as e:
-        logger.warning(f"Could not save the index of game files to '{cache_path}': {e}")
+        logger.warning(f"Oyun dosya indeksi '{cache_path}' konumuna kaydedilemedi: {e}")
         try:
             os.remove(tmp_path)
         except OSError:
@@ -321,20 +321,20 @@ def _find_archetype_files(
     from ... import logger
 
     if (ytyp_path := find_file_in_index(file_index, name_to_hash(ytyp_name), ".ytyp")) is None:
-        logger.warning(f"Could not find '{ytyp_name}.ytyp' in the game files.")
+        logger.warning(f"Oyun dosyalarında '{ytyp_name}.ytyp' bulunamadı.")
         return None
 
     if ytyp_path not in ytyp_cache:
         ytyp_cache[ytyp_path] = try_load_asset(ytyp_path)
     ytyp = ytyp_cache[ytyp_path]
     if not isinstance(ytyp, AssetMapTypes):
-        logger.warning(f"Could not load '{ytyp_path}'.")
+        logger.warning(f"'{ytyp_path}' yüklenemedi.")
         return None
 
     asset_name_hash = name_to_hash(asset_name)
     arch = next((a for a in ytyp.archetypes if name_to_hash(a.name) == asset_name_hash), None)
     if arch is None:
-        logger.warning(f"Could not find archetype '{asset_name}' in '{ytyp_path}'.")
+        logger.warning(f"'{ytyp_path}' içinde '{asset_name}' arketipi bulunamadı.")
         return None
 
     asset_file = None
@@ -352,7 +352,7 @@ def _find_archetype_files(
 
     asset_file_name, asset_ext = asset_file
     if (asset_path := find_file_in_index(file_index, name_to_hash(asset_file_name), asset_ext)) is None:
-        logger.warning(f"Could not find '{asset_file_name}{asset_ext}' in the game files.")
+        logger.warning(f"Oyun dosyalarında '{asset_file_name}{asset_ext}' bulunamadı.")
         return None
 
     txd_path = None

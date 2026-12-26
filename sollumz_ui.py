@@ -59,7 +59,7 @@ class BasicListHelper:
             case int():
                 icon_str, icon_value = "NONE", icon
             case _:
-                raise ValueError(f"Invalid item icon. Only str or int supported, got '{icon}'")
+                raise ValueError(f"Geçersiz öğe simgesi. Yalnızca str veya int desteklenir, alınan: '{icon}'")
 
         if self.name_editable:
             layout.prop(item, self.name_prop, text="", emboss=False, icon=icon_str, icon_value=icon_value)
@@ -101,7 +101,7 @@ class FilterListHelper:
             name = getattr(item, self.order_by_name_key)
         except AttributeError:
             raise AttributeError(
-                f"Invalid order_by_name_key for {self.__class__.__name__}! This should be the 'name' attribute for the list item.")
+                f"{self.__class__.__name__} için geçersiz order_by_name_key! Liste öğesinin 'name' özniteliği olmalıdır.")
 
         return not self.filter_name or self.filter_name.lower() in name.lower()
 
@@ -775,7 +775,7 @@ class FlagsPanel:
 
     def get_flags(self, context):
         raise NotImplementedError(
-            f"Failed to display flags. '{self.__class__.__name__}.get_flags()' method not defined.")
+            f"Bayraklar görüntülenemedi. '{self.__class__.__name__}.get_flags()' metodu tanımlı değil.")
 
     def draw(self, context):
         data_block = self.get_flags(context)
@@ -797,7 +797,7 @@ class TimeFlagsPanel(FlagsPanel):
         super().draw(context)
         if self.select_operator is None or self.clear_operator is None:
             raise NotImplementedError(
-                f"'select_operator' and 'clear_operator' bl_idnames must be defined for {self.__class__.__name__}!")
+                f"{self.__class__.__name__} için 'select_operator' ve 'clear_operator' bl_idname değerleri tanımlanmalıdır!")
         flags = self.get_flags(context)
         row = self.layout.row()
         row.operator(self.select_operator)

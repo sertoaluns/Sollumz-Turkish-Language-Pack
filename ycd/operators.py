@@ -19,7 +19,7 @@ from ..shared.object_hierarchy import ObjectHierarchySnapshot
 class SOLLUMZ_OT_animations_set_target(SOLLUMZ_OT_base, bpy.types.Operator):
     bl_idname = "sollumz.animations_set_target"
     bl_label = "Set Animations Target"
-    bl_description = "Set the same target for all animations in the selected clip dictionaries"
+    bl_description = "Seçili klip sözlüklerindeki tüm animasyonlar için aynı hedefi ayarla"
 
     @classmethod
     def poll(cls, context):
@@ -68,7 +68,7 @@ class SOLLUMZ_OT_animations_set_target(SOLLUMZ_OT_base, bpy.types.Operator):
 class SOLLUMZ_OT_clip_apply_nla(SOLLUMZ_OT_base, bpy.types.Operator):
     bl_idname = "sollumz.anim_apply_nla"
     bl_label = "Apply NLA"
-    bl_description = "Applies clip as a Nonlinear Animation for a quick preview"
+    bl_description = "Hızlı önizleme için klibi Doğrusal Olmayan Animasyon (NLA) olarak uygular"
 
     def run(self, context):
         if len(bpy.context.selected_objects) <= 0:
@@ -148,7 +148,7 @@ class SOLLUMZ_OT_clip_apply_nla(SOLLUMZ_OT_base, bpy.types.Operator):
 class SOLLUMZ_OT_clip_recalculate_uv_hash(SOLLUMZ_OT_base, bpy.types.Operator):
     bl_idname = "sollumz.clip_recalculate_uv_hash"
     bl_label = "Recalculate UV Clip Hash"
-    bl_description = "Recalculate hash based on the target material and model name"
+    bl_description = "Hedef malzeme ve model adına göre hash'i yeniden hesapla"
 
     @classmethod
     def poll(cls, context):
@@ -166,7 +166,7 @@ class SOLLUMZ_OT_clip_recalculate_uv_hash(SOLLUMZ_OT_base, bpy.types.Operator):
 class SOLLUMZ_OT_clip_new_animation(SOLLUMZ_OT_base, bpy.types.Operator):
     bl_idname = "sollumz.clip_new_animation"
     bl_label = "Add a new Animation Link"
-    bl_description = "Add a new animation link to the clip"
+    bl_description = "Klibe yeni animasyon bağlantısı ekle"
 
     def run(self, context):
         if len(bpy.context.selected_objects) <= 0:
@@ -187,7 +187,7 @@ class SOLLUMZ_OT_clip_new_animation(SOLLUMZ_OT_base, bpy.types.Operator):
 class SOLLUMZ_OT_clip_delete_animation(SOLLUMZ_OT_base, bpy.types.Operator):
     bl_idname = "sollumz.clip_delete_animation"
     bl_label = "Delete Animation Link"
-    bl_description = "Remove the animation link from the clip"
+    bl_description = "Animasyon bağlantısını klipten kaldır"
 
     animation_index: bpy.props.IntProperty()
 
@@ -210,19 +210,19 @@ class SOLLUMZ_OT_clip_delete_animation(SOLLUMZ_OT_base, bpy.types.Operator):
 class SOLLUMZ_OT_clip_new_tag(SOLLUMZ_OT_base, bpy.types.Operator):
     bl_idname = "sollumz.clip_new_tag"
     bl_label = "Add a new Tag"
-    bl_description = "Add a new tag to the clip based on a template"
+    bl_description = "Şablona göre klibe yeni etiket ekle"
 
     ignore_template: bpy.props.BoolProperty(default=False)
     template: bpy.props.EnumProperty(
         items=[
-            ("EMPTY", "Empty", "Add an empty tag", 0),
-            ("MOVE_EVENT", "MoVE Event", "Add a MoVE event tag", 1),
-            ("AUDIO", "Audio", "Add an audio trigger event tag", 2),
-            ("FOOT", "Foot", "Add a foot synchronization tag", 3),
-            ("MOVER_FIXUP", "Mover Fixup", "Add a mover fixup tag", 4),
-            ("FACIAL", "Facial", "Add a facial tag", 5),
-            ("OBJECT", "Object", "Add a object tag", 6),
-            ("ARMS_IK", "Arms IK", "Add a arms IK tag", 7),
+            ("EMPTY", "Empty", "Boş etiket ekle", 0),
+            ("MOVE_EVENT", "MoVE Event", "MoVE olay etiketi ekle", 1),
+            ("AUDIO", "Audio", "Ses tetikleme olay etiketi ekle", 2),
+            ("FOOT", "Foot", "Ayak eşitleme etiketi ekle", 3),
+            ("MOVER_FIXUP", "Mover Fixup", "Hareket düzeltme etiketi ekle", 4),
+            ("FACIAL", "Facial", "Yüz etiketi ekle", 5),
+            ("OBJECT", "Object", "Nesne etiketi ekle", 6),
+            ("ARMS_IK", "Arms IK", "Kol IK etiketi ekle", 7),
         ],
         default="EMPTY",
         name="Tag Template",
@@ -231,7 +231,7 @@ class SOLLUMZ_OT_clip_new_tag(SOLLUMZ_OT_base, bpy.types.Operator):
     @classmethod
     def description(cls, context, properties):
         if properties.ignore_template:
-            return "Add a new empty tag to the clip"
+            return "Klibe yeni boş etiket ekle"
 
         return bpy.types.UILayout.enum_item_description(properties, "template", properties.template)
 
@@ -324,7 +324,7 @@ class SOLLUMZ_OT_clip_new_tag(SOLLUMZ_OT_base, bpy.types.Operator):
                 ("blocked", "Bool"),
             ]
         else:
-            raise Exception("Invalid template")
+            raise Exception("Geçersiz şablon")
 
         # more tags:
         #  hash_C261B2D3        (first person camera related)
@@ -366,7 +366,7 @@ class SOLLUMZ_OT_clip_new_tag(SOLLUMZ_OT_base, bpy.types.Operator):
 class SOLLUMZ_OT_clip_delete_tag(SOLLUMZ_OT_base, bpy.types.Operator):
     bl_idname = "sollumz.clip_delete_tag"
     bl_label = "Delete Tag"
-    bl_description = "Remove the tag from the clip"
+    bl_description = "Etiketi klipten kaldır"
 
     tag_index: bpy.props.IntProperty()
 
@@ -394,7 +394,7 @@ class SOLLUMZ_OT_clip_delete_tag(SOLLUMZ_OT_base, bpy.types.Operator):
 class SOLLUMZ_OT_clip_new_tag_attribute(SOLLUMZ_OT_base, bpy.types.Operator):
     bl_idname = "sollumz.clip_new_tag_attribute"
     bl_label = "Add a new Tag Attribute"
-    bl_description = "Add a new attribute to the tag"
+    bl_description = "Etikete yeni öznitelik ekle"
 
     tag_index: bpy.props.IntProperty()
 
@@ -421,7 +421,7 @@ class SOLLUMZ_OT_clip_new_tag_attribute(SOLLUMZ_OT_base, bpy.types.Operator):
 class SOLLUMZ_OT_clip_delete_tag_attribute(SOLLUMZ_OT_base, bpy.types.Operator):
     bl_idname = "sollumz.clip_delete_tag_attribute"
     bl_label = "Delete Tag Attribute"
-    bl_description = "Remove the attribute from the tag"
+    bl_description = "Özniteliği etiketten kaldır"
 
     tag_index: bpy.props.IntProperty()
     attribute_index: bpy.props.IntProperty()
@@ -449,7 +449,7 @@ class SOLLUMZ_OT_clip_delete_tag_attribute(SOLLUMZ_OT_base, bpy.types.Operator):
 class SOLLUMZ_OT_clip_new_property(SOLLUMZ_OT_base, bpy.types.Operator):
     bl_idname = "sollumz.clip_new_property"
     bl_label = "Add a new Property"
-    bl_description = "Add a new property to the clip"
+    bl_description = "Klibe yeni özellik ekle"
 
     def run(self, context):
         if len(bpy.context.selected_objects) <= 0:
@@ -470,7 +470,7 @@ class SOLLUMZ_OT_clip_new_property(SOLLUMZ_OT_base, bpy.types.Operator):
 class SOLLUMZ_OT_clip_delete_property(SOLLUMZ_OT_base, bpy.types.Operator):
     bl_idname = "sollumz.clip_delete_property"
     bl_label = "Delete Property"
-    bl_description = "Remove the property from the clip"
+    bl_description = "Özelliği klipten kaldır"
 
     property_index: bpy.props.IntProperty()
 
@@ -493,7 +493,7 @@ class SOLLUMZ_OT_clip_delete_property(SOLLUMZ_OT_base, bpy.types.Operator):
 class SOLLUMZ_OT_clip_new_property_attribute(SOLLUMZ_OT_base, bpy.types.Operator):
     bl_idname = "sollumz.clip_new_property_attribute"
     bl_label = "Add a new Property Attribute"
-    bl_description = "Add a new attribute to the property"
+    bl_description = "Özelliğe yeni öznitelik ekle"
 
     property_index: bpy.props.IntProperty()
 
@@ -520,7 +520,7 @@ class SOLLUMZ_OT_clip_new_property_attribute(SOLLUMZ_OT_base, bpy.types.Operator
 class SOLLUMZ_OT_clip_delete_property_attribute(SOLLUMZ_OT_base, bpy.types.Operator):
     bl_idname = "sollumz.clip_delete_property_attribute"
     bl_label = "Delete Property Attribute"
-    bl_description = "Remove the attribute from the property"
+    bl_description = "Özniteliği özellikten kaldır"
 
     property_index: bpy.props.IntProperty()
     attribute_index: bpy.props.IntProperty()
@@ -637,7 +637,7 @@ class SOLLUMZ_OT_create_animation(SOLLUMZ_OT_base, bpy.types.Operator):
 class SOLLUMZ_OT_uv_transform_add(SOLLUMZ_OT_base, bpy.types.Operator):
     bl_idname = "sollumz.uv_transform_add"
     bl_label = "Add UV Transformation"
-    bl_description = "Add new UV transformation"
+    bl_description = "Yeni UV dönüşümü ekle"
 
     @classmethod
     def poll(cls, context):
@@ -655,7 +655,7 @@ class SOLLUMZ_OT_uv_transform_add(SOLLUMZ_OT_base, bpy.types.Operator):
 class SOLLUMZ_OT_uv_transform_remove(SOLLUMZ_OT_base, bpy.types.Operator):
     bl_idname = "sollumz.uv_transform_remove"
     bl_label = "Remove UV Transformation"
-    bl_description = "Remove active UV transformation"
+    bl_description = "Aktif UV dönüşümünü kaldır"
 
     @classmethod
     def poll(cls, context):
@@ -675,11 +675,11 @@ class SOLLUMZ_OT_uv_transform_remove(SOLLUMZ_OT_base, bpy.types.Operator):
 class SOLLUMZ_OT_uv_transform_move(SOLLUMZ_OT_base, bpy.types.Operator):
     bl_idname = "sollumz.uv_transform_move"
     bl_label = "Move UV transformation"
-    bl_description = "Move the active UV transformation up/down the transformation stack"
+    bl_description = "Aktif UV dönüşümünü dönüşüm yığınında yukarı/aşağı taşı"
 
     direction: bpy.props.EnumProperty(items=[
-        ("UP", "Up", "Move up", 0),
-        ("DOWN", "Down", "Move down", 1),
+        ("UP", "Up", "Yukarı Taşı", 0),
+        ("DOWN", "Down", "Aşağı Taşı", 1),
     ])
 
     @classmethod
@@ -722,7 +722,7 @@ class UVSpriteSheetFrame(bpy.types.PropertyGroup):
                     frame.order -= 1
         self.prev_use = self.use
 
-    use: bpy.props.BoolProperty(name="Use", description="Use frame in animation", default=False, update=on_use_changed)
+    use: bpy.props.BoolProperty(name="Use", description="Animasyondaki kareyi kullan", default=False, update=on_use_changed)
     prev_use: bpy.props.BoolProperty(name="Prev Use", default=False)
     order: bpy.props.IntProperty(name="Order", default=0, min=0)
 
@@ -730,7 +730,7 @@ class UVSpriteSheetFrame(bpy.types.PropertyGroup):
 class SOLLUMZ_OT_uv_sprite_sheet_anim_select_all_frames(SOLLUMZ_OT_base, bpy.types.Operator):
     bl_idname = "sollumz.uv_sprite_sheet_anim_select_all_frames"
     bl_label = "Select All"
-    bl_description = "Use all the frames in the sprite sheet texture"
+    bl_description = "Sprite sayfası dokusundaki tüm kareleri kullan"
 
     def run(self, context):
         operator = context.operator_uv_sprite_sheet_anim
@@ -746,7 +746,7 @@ class SOLLUMZ_OT_uv_sprite_sheet_anim_select_all_frames(SOLLUMZ_OT_base, bpy.typ
 class SOLLUMZ_OT_uv_sprite_sheet_anim_clear_frames(SOLLUMZ_OT_base, bpy.types.Operator):
     bl_idname = "sollumz.uv_sprite_sheet_anim_clear_frames"
     bl_label = "Clear"
-    bl_description = "Clear frame selection"
+    bl_description = "Kare seçimini temizle"
 
     def run(self, context):
         operator = context.operator_uv_sprite_sheet_anim
@@ -757,7 +757,7 @@ class SOLLUMZ_OT_uv_sprite_sheet_anim_clear_frames(SOLLUMZ_OT_base, bpy.types.Op
 class SOLLUMZ_OT_uv_sprite_sheet_anim(SOLLUMZ_OT_base, bpy.types.Operator):
     bl_idname = "sollumz.uv_sprite_sheet_anim"
     bl_label = "Create Sprite Sheet UV Animation"
-    bl_description = "Create a UV animation based on the frames of a sprite sheet texture"
+    bl_description = "Sprite sayfası dokusunun karelerine göre UV animasyonu oluştur"
 
     def on_num_frames_changed(self, context):
         total_frames = self.frames_horizontal * self.frames_vertical
@@ -804,60 +804,59 @@ class SOLLUMZ_OT_uv_sprite_sheet_anim(SOLLUMZ_OT_base, bpy.types.Operator):
     # TODO: prevent settings that create frames out of bounds by updating the other settings to fit in the image bounds
     frames_horizontal: bpy.props.IntProperty(
         name="Frames Horizontal",
-        description="Number of horizontal frames in the sprite sheet texture",
+        description="Sprite sayfası dokusundaki yatay kare sayısı",
         min=1, default=1, update=on_num_frames_changed)
     frames_vertical: bpy.props.IntProperty(
         name="Frames Vertical",
-        description="Number of vertical frames in the sprite sheet texture",
+        description="Sprite sayfası dokusundaki dikey kare sayısı",
         min=1, default=1, update=on_num_frames_changed)
     frame_width: bpy.props.FloatProperty(
         name="Frame Width",
-        description="Width of a frame in the sprite sheet texture, in pixels",
+        description="Sprite sayfası dokusundaki bir karenin piksel cinsinden genişliği",
         min=1, default=1, subtype="PIXEL", step=100)
     frame_height: bpy.props.FloatProperty(
         name="Frame Height",
-        description="Height of a frame in the sprite sheet texture, in pixels",
+        description="Sprite sayfası dokusundaki bir karenin piksel cinsinden yüksekliği",
         min=1, default=1, subtype="PIXEL", step=100)
     offset_x: bpy.props.FloatProperty(
         name="Offset X",
-        description="Offset along X-axis of the first frame in the sprite sheet texture, in pixels",
+        description="Sprite sayfası dokusundaki ilk karenin X ekseni ofseti (piksel)",
         min=0, default=0, subtype="PIXEL", step=100)
     offset_y: bpy.props.FloatProperty(
         name="Offset Y",
-        description="Offset along Y-axis of the first frame in the sprite sheet texture, in pixels",
+        description="Sprite sayfası dokusundaki ilk karenin Y ekseni ofseti (piksel)",
         min=0, default=0, subtype="PIXEL", step=100)
     separation_horizontal: bpy.props.FloatProperty(
         name="Separation Horizontal",
-        description="Horizontal separation between frames in the sprite sheet texture, in pixels",
+        description="Sprite sayfası dokusundaki kareler arası yatay boşluk (piksel)",
         min=0, default=0, subtype="PIXEL", step=100)
     separation_vertical: bpy.props.FloatProperty(
         name="Separation Vertical",
-        description="Vertical separation between frames in the sprite sheet texture, in pixels",
+        description="Sprite sayfası dokusundaki kareler arası dikey boşluk (piksel)",
         min=0, default=0, subtype="PIXEL", step=100)
     keyframe_interval: bpy.props.IntProperty(
         name="Keyframe Interval",
-        description="Interval at which keyframes are inserted",
+        description="Anahtar karelerin ekleneceği aralık",
         min=1, default=1)
     use_dst_frame: bpy.props.BoolProperty(
         name="Use Destination Frame",
-        description="Specify the destination frame bounds manually instead of auto-calculating them. "
-                    "Useful when the UV mapped area is not rectangular",
+        description="Otomatik hesaplamak yerine hedef kare sınırlarını manuel belirtin. UV eşlenen alan dikdörtgen olmadığında kullanışlıdır",
         default=False, update=on_use_dst_frame_changed)
     dst_frame_offset_x: bpy.props.FloatProperty(
         name="Destination Frame Offset X",
-        description="Offset along X-axis of the area UV mapped in the sprite sheet texture, in pixels",
+        description="Sprite sayfası dokusunda UV eşlenen alanın X ekseni ofseti (piksel)",
         default=0, subtype="PIXEL", step=100)
     dst_frame_offset_y: bpy.props.FloatProperty(
         name="Destination Frame Offset Y",
-        description="Offset along Y-axis of the area UV mapped in the sprite sheet texture, in pixels",
+        description="Sprite sayfası dokusunda UV eşlenen alanın Y ekseni ofseti (piksel)",
         default=0, subtype="PIXEL", step=100)
     dst_frame_width: bpy.props.FloatProperty(
         name="Destination Frame Width",
-        description="Width of the area UV mapped in the sprite sheet texture, in pixels",
+        description="Sprite sayfası dokusunda UV eşlenen alanın piksel cinsinden genişliği",
         min=1, default=1, subtype="PIXEL", step=100)
     dst_frame_height: bpy.props.FloatProperty(
         name="Destination Frame Height",
-        description="Height of the area UV mapped in the sprite sheet texture, in pixels",
+        description="Sprite sayfası dokusunda UV eşlenen alanın piksel cinsinden yüksekliği",
         min=1, default=1, subtype="PIXEL", step=100)
     auto_dst_frame_offset_x: bpy.props.FloatProperty(default=0, subtype="PIXEL", step=100)
     auto_dst_frame_offset_y: bpy.props.FloatProperty(default=0, subtype="PIXEL", step=100)
@@ -1249,7 +1248,7 @@ class SOLLUMZ_OT_uv_sprite_sheet_anim(SOLLUMZ_OT_base, bpy.types.Operator):
 
     def invoke(self, context, event):
         if not self.search_image(context):
-            self.error("No texture found in material")
+            self.error("Malzemede doku bulunamadı")
             return {"CANCELLED"}
 
         if self.first_run:
@@ -1266,7 +1265,7 @@ class SOLLUMZ_OT_uv_sprite_sheet_anim(SOLLUMZ_OT_base, bpy.types.Operator):
 class SOLLUMZ_OT_timeline_clip_tags_drag(SOLLUMZ_OT_base, bpy.types.Operator):
     bl_idname = "sollumz.timeline_clip_tags_drag"
     bl_label = "Sollumz - Drag Timeline Clip Tags"
-    bl_description = "Drag clip tag markers in the timeline"
+    bl_description = "Zaman çizelgesinde klip etiket işaretçilerini sürükle"
 
     @classmethod
     def poll(cls, context):

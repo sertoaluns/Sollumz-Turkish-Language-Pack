@@ -32,7 +32,7 @@ def create_grass_batch_geonodes(grass_batch: MapGrassBatch):
         archetype_datas, num_missing = res
     # TODO: properly report this to the user
     if num_missing:
-        logger.info("num missing grass archetypes: " + str(num_missing))
+        logger.info("eksik çim arketip sayısı: " + str(num_missing))
     archetype_objects = {obj.name: obj for data in archetype_datas for obj in data.objects}
 
     with bpy.data.libraries.load(str(LIBRARY_PATH), assets_only=True) as (data_src, data_dst):

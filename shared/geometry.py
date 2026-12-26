@@ -652,7 +652,7 @@ def kdtree_build(points: NDArray, strategy: KDTreeSplitStrategy, max_points_in_l
         if strategy == KDTreeSplitStrategy.LONGEST_AXIS:
             axis = int(np.argmax(bmax - bmin))
         else:
-            raise ValueError(f"Unknown strategy: {strategy}")
+            raise ValueError(f"Bilinmeyen strateji: {strategy}")
 
         for attempt in range(K):
             ax = (axis + attempt) % K

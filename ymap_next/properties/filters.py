@@ -22,19 +22,19 @@ class MapEntityFilterProperties(PropertyGroup):
     filter_type: EnumProperty(
         name="Filter By",
         items=(
-            ("all", "All", "Show all entities"),
-            ("lod_level", "LOD Level", "Show only entities with the selected LOD level"),
-            ("kind", "Kind", "Show only entities of the selected kind"),
-            ("container", "Container", "Show only entities assigned to the selected container"),
+            ("all", "All", "Tüm varlıkları göster"),
+            ("lod_level", "LOD Level", "Yalnızca seçili LOD seviyesindeki varlıkları göster"),
+            ("kind", "Kind", "Yalnızca seçili türdeki varlıkları göster"),
+            ("container", "Container", "Yalnızca seçili konteynere atanmış varlıkları göster"),
         ),
     )
     lod_level: EnumProperty(items=MapLodLevelEnumItems, name="LOD Level")
     kind: EnumProperty(
         name="Kind",
         items=(
-            ("regular", "Regular", "Regular (non-MLO) entities"),
-            ("mlo", "MLO", "MLO instance entities"),
-            ("orphan_hd", "Orphan HD", "Orphan HD entities (HD with no LOD parent)"),
+            ("regular", "Regular", "Normal (MLO dışı) varlıklar"),
+            ("mlo", "MLO", "MLO örnek varlıkları"),
+            ("orphan_hd", "Orphan HD", "Yetim HD varlıklar (LOD üst nesnesi olmayan HD)"),
         ),
     )
 

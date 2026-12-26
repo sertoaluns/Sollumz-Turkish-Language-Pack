@@ -217,21 +217,21 @@ migration.register_legacy_migration(LIGHT_PRESET_CATEGORY, _convert_legacy_xml)
 class SOLLUMZ_OT_save_light_preset(PresetSaveOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.save_light_preset"
     bl_label = "Save Light Preset"
-    bl_description = "Save current light settings as a named preset"
+    bl_description = "Mevcut ışık ayarlarını adlandırılmış ön ayar olarak kaydet"
     category = LIGHT_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_load_light_preset(PresetLoadOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.load_light_preset"
     bl_label = "Apply Light Preset"
-    bl_description = "Apply a saved light preset to the active light"
+    bl_description = "Kayıtlı ışık ön ayarını aktif ışığa uygula"
     category = LIGHT_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_delete_light_preset(PresetDeleteOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.delete_light_preset"
     bl_label = "Delete Light Preset"
-    bl_description = "Remove a saved light preset"
+    bl_description = "Kayıtlı ışık ön ayarını kaldır"
     category = LIGHT_PRESET_CATEGORY
 
 

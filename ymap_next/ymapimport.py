@@ -278,8 +278,7 @@ class LodHierarchy:
                     root_map_is_scripted_str = "scripted" if root_map_is_scripted else "non-scripted"
                     child_map_is_scripted_str = "scripted" if child_map_is_scripted else "non-scripted"
                     logger.error(
-                        f"Scripted flag mismatch between map '{root_map_name}' ({root_map_is_scripted_str}) and "
-                        f"its child map '{child_map_name}' ({child_map_is_scripted_str})."
+                        f"'{root_map_name}' haritası ({root_map_is_scripted_str}) ile alt haritası '{child_map_name}' ({child_map_is_scripted_str}) arasında betik bayrağı uyuşmazlığı."
                     )
                     success = False
 
@@ -518,8 +517,7 @@ def import_ymap_group(maps: Sequence[tuple[AssetMapData, str]]):
     if lod_hierarchy.incomplete_maps:
         names = ", ".join(sorted(lod_hierarchy.get_map_name(k) for k in lod_hierarchy.incomplete_maps))
         logger.info(
-            f"LOD hierarchy of {names} is preserved and will export unchanged. Full hierarchy editing "
-            "becomes available when all related YMAP files are imported together."
+            f"{names} LOD hiyerarşisi korunur ve değiştirilmeden dışa aktarılır. İlgili tüm YMAP dosyaları birlikte içe aktarıldığında tam düzenleme açılır."
         )
 
     from .map_index import MAP_INDEX
@@ -804,8 +802,7 @@ def _create_box_occluders_object(map_data: MapData, box_occluders: list[MapBoxOc
 
     if dropped_boxes:
         logger.warning(
-            f"Map '{map_data.name}' has {dropped_boxes} degenerate line/point box occluder(s) "
-            "(two or more zero dimensions). These occlude nothing and were skipped."
+            f"'{map_data.name}' haritasında {dropped_boxes} bozuk çizgi/nokta kutu kapatıcı var (iki veya daha fazla sıfır boyut). Bunlar hiçbir şeyi kapatmadığı için atlandı."
         )
 
     if not all_verts:

@@ -442,7 +442,7 @@ class MloEntityProperties(bpy.types.PropertyGroup, MloArchetypeChild, Extensions
     )
     ambient_occlusion_multiplier: bpy.props.IntProperty(
         name="Natural AO Multiplier",
-        description="Natural Ambient Occlusion Multiplier",
+        description="Doğal Ortam Kapatma (AO) Çarpanı",
         default=255,
         min=0,
         max=255,
@@ -450,7 +450,7 @@ class MloEntityProperties(bpy.types.PropertyGroup, MloArchetypeChild, Extensions
     )
     artificial_ambient_occlusion: bpy.props.IntProperty(
         name="Artificial AO Multiplier",
-        description="Artificial Ambient Occlusion Multiplier",
+        description="Yapay Ortam Kapatma (AO) Çarpanı",
         default=255,
         min=0,
         max=255,
@@ -495,9 +495,9 @@ def register():
         name="EntitySet", items=get_entityset_items_for_selected_archetype, default=-1)
 
     bpy.types.Scene.sollumz_add_portal_room_from = bpy.props.EnumProperty(
-        name="Room From", description="Room From", items=get_room_items_for_selected_archetype, default=-1)
+        name="Room From", description="Kaynak Oda", items=get_room_items_for_selected_archetype, default=-1)
     bpy.types.Scene.sollumz_add_portal_room_to = bpy.props.EnumProperty(
-        name="Room To", description="Room To", items=get_room_items_for_selected_archetype, default=-1)
+        name="Room To", description="Hedef Oda", items=get_room_items_for_selected_archetype, default=-1)
 
     bpy.types.Scene.sollumz_entity_filter_type = bpy.props.EnumProperty(name="Filter By", items=(
         ("all", "All", ""),
@@ -507,13 +507,13 @@ def register():
     ))
 
     bpy.types.Scene.sollumz_entity_filter_room = bpy.props.EnumProperty(
-        items=get_room_items_for_selected_archetype, default=-1, description="Room")
+        items=get_room_items_for_selected_archetype, default=-1, description="Oda")
     bpy.types.Scene.sollumz_entity_filter_portal = bpy.props.EnumProperty(
         items=get_portal_items_for_selected_archetype, default=-1, description="Portal")
     bpy.types.Scene.sollumz_entity_filter_entity_set = bpy.props.EnumProperty(
-        items=get_entityset_items_for_selected_archetype, default=-1, description="EntitySet")
+        items=get_entityset_items_for_selected_archetype, default=-1, description="Varlık Seti")
     bpy.types.Scene.sollumz_entity_filter_entity_set_room = bpy.props.EnumProperty(
-        items=get_room_items_for_selected_archetype, default=-1, description="Room")
+        items=get_room_items_for_selected_archetype, default=-1, description="Oda")
     bpy.types.Scene.sollumz_do_entity_filter_entity_set_room = bpy.props.BoolProperty(
         name="Filter EntitySet Room")
 

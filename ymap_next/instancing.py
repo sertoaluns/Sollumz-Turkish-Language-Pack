@@ -149,11 +149,11 @@ def batch_instance_map_entities(
 
     if num_missing > 0:
         logger.info(
-            f"{num_instanced} entities instanced ({num_instanced_from_blend} from current .blend, {num_instanced_from_lib} from library), {num_missing} assets not found in library or current .blend file"
+            f"{num_instanced} varlık örneklendi ({num_instanced_from_blend} mevcut .blend'den, {num_instanced_from_lib} kütüphaneden), {num_missing} varlık bulunamadı"
         )
     elif num_instanced > 0:
         logger.info(
-            f"{num_instanced} entities instanced ({num_instanced_from_blend} from current .blend, {num_instanced_from_lib} from library)"
+            f"{num_instanced} varlık örneklendi ({num_instanced_from_blend} mevcut .blend'den, {num_instanced_from_lib} kütüphaneden)"
         )
 
     return num_instanced, num_missing

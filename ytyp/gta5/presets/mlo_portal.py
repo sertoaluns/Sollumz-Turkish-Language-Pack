@@ -37,21 +37,21 @@ register_preset_category(MLO_PORTAL_PRESET_CATEGORY)
 class SOLLUMZ_OT_save_mlo_portal_preset(PresetSaveOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.save_mlo_portal_preset"
     bl_label = "Save Portal Preset"
-    bl_description = "Save current portal properties as a named preset"
+    bl_description = "Mevcut portal özelliklerini adlandırılmış ön ayar olarak kaydet"
     category = MLO_PORTAL_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_load_mlo_portal_preset(PresetLoadOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.load_mlo_portal_preset"
     bl_label = "Apply Portal Preset"
-    bl_description = "Apply a saved portal preset to the active portal"
+    bl_description = "Kayıtlı portal ön ayarını aktif portala uygula"
     category = MLO_PORTAL_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_delete_mlo_portal_preset(PresetDeleteOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.delete_mlo_portal_preset"
     bl_label = "Delete Portal Preset"
-    bl_description = "Remove a saved portal preset"
+    bl_description = "Kayıtlı portal ön ayarını kaldır"
     category = MLO_PORTAL_PRESET_CATEGORY
 
 

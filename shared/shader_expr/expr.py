@@ -31,11 +31,11 @@ class Expr(ABC):
     """Base class for all expressions."""
 
     def __str__(self):
-        raise NotImplementedError(f"{self.__class__.__name__}.__str__ not implemented!")
+        raise NotImplementedError(f"{self.__class__.__name__}.__str__ henüz uygulanmadı!")
 
     def dump(self, ctx: ExprDumpContext) -> str:
         """Includes this expression in the dump output. Returns its variable ID."""
-        raise NotImplementedError(f"{self.__class__.__name__}.dump not implemented!")
+        raise NotImplementedError(f"{self.__class__.__name__}.dump henüz uygulanmadı!")
 
 
 class FloatExpr(Expr, ABC):
@@ -58,7 +58,7 @@ class FloatExpr(Expr, ABC):
 
     def __pow__(self, exp: 'FloatExpr', mod=None) -> 'FloatBinaryExpr':
         if mod is not None:
-            raise NotImplementedError("mod not supported")
+            raise NotImplementedError("mod desteklenmiyor")
 
         return FloatBinaryExpr(self, exp, FloatBinaryExprOp.POWER)
 
@@ -79,7 +79,7 @@ class FloatExpr(Expr, ABC):
 
     def __rpow__(self, base: 'FloatExpr', mod=None) -> 'FloatBinaryExpr':
         if mod is not None:
-            raise NotImplementedError("mod not supported")
+            raise NotImplementedError("mod desteklenmiyor")
 
         return FloatBinaryExpr(base, self, FloatBinaryExprOp.POWER)
 
@@ -117,7 +117,7 @@ def floaty(v: Floaty) -> FloatExpr:
     elif isinstance(v, FloatExpr):
         return v
     else:
-        raise TypeError(f"Cannot convert '{v}' to a float expression")
+        raise TypeError(f"'{v}' bir ondalıklı sayı (float) ifadesine dönüştürülemiyor")
 
 
 def optional_floaty(v: Optional[Floaty]) -> Optional[FloatExpr]:
@@ -154,7 +154,7 @@ class FloatBinaryExprOp(IntEnum):
             case FloatBinaryExprOp.GREATER_THAN:
                 return ">"
             case _:
-                raise NotImplementedError(f"'{self}' not implemented!")
+                raise NotImplementedError(f"'{self}' henüz uygulanmadı!")
 
 
 class FloatBinaryExpr(FloatExpr):
@@ -192,7 +192,7 @@ class FloatUnaryExprOp(IntEnum):
             case FloatUnaryExprOp.ROUND:
                 return "truncf"
             case _:
-                raise NotImplementedError(f"'{self}' not implemented!")
+                raise NotImplementedError(f"'{self}' henüz uygulanmadı!")
 
 
 class FloatUnaryExpr(FloatExpr):
@@ -268,7 +268,7 @@ class VectorComponent(IntEnum):
             case VectorComponent.Z:
                 return "z"
             case _:
-                raise NotImplementedError(f"'{self}' not implemented!")
+                raise NotImplementedError(f"'{self}' henüz uygulanmadı!")
 
 
 class VectorComponentExpr(FloatExpr):
@@ -379,7 +379,7 @@ class VectorBinaryExprOp(IntEnum):
             case VectorBinaryExprOp.CROSS:
                 return "×"
             case _:
-                raise NotImplementedError(f"'{self}' not implemented!")
+                raise NotImplementedError(f"'{self}' henüz uygulanmadı!")
 
 
 class VectorBinaryExpr(VectorExpr):
@@ -572,7 +572,7 @@ class ParameterExpr(Expr):
 
     def get(self, component_index: int) -> ParameterComponentExpr:
         if not isinstance(component_index, int):
-            raise TypeError("component_index must be int")
+            raise TypeError("component_index bir tam sayı (int) olmalıdır")
 
         return ParameterComponentExpr(self, component_index)
 

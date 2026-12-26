@@ -370,10 +370,10 @@ def create_tinted_geometry_graph():  # move to blenderhelper.py?
     gnt.interface.new_socket("Geometry", socket_type="NodeSocketGeometry", in_out="OUTPUT")
     gnt.interface.new_socket("Color Attribute", socket_type="NodeSocketString", in_out="INPUT")
     in_palette = gnt.interface.new_socket("Palette (Preview)",
-                                          description="Index of the tint palette to preview. Has no effect on export",
+                                          description="Önizlenecek ton paleti indeksi. Dışa aktarmayı etkilemez",
                                           socket_type="NodeSocketInt", in_out="INPUT")
     in_palette.min_value = 0
-    gnt.interface.new_socket("Palette Texture", description="Should be the same as 'TintPaletteSampler' of the material",
+    gnt.interface.new_socket("Palette Texture", description="Malzemenin 'TintPaletteSampler' değeriyle aynı olmalıdır",
                              socket_type="NodeSocketImage", in_out="INPUT")
     gnt.interface.new_socket("Tint Color", socket_type="NodeSocketColor", in_out="OUTPUT")
 
@@ -1291,7 +1291,7 @@ def link_uv_map_nodes_to_textures(b: ShaderBuilder):
 def create_shader(filename: str, in_place_material: Optional[bpy.types.Material] = None) -> bpy.types.Material:
     shader = ShaderManager.find_shader(filename)
     if shader is None:
-        raise AttributeError(f"Shader '{filename}' does not exist!")
+        raise AttributeError(f"'{filename}' shader'ı mevcut değil!")
 
     filename = shader.preset_name  # in case `filename` was hashed initially
     base_name = shader.base_name

@@ -91,21 +91,21 @@ register_preset_category(ENTITY_PRESET_CATEGORY)
 class SOLLUMZ_OT_save_entity_preset(PresetSaveOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.save_entity_preset"
     bl_label = "Save Entity Preset"
-    bl_description = "Save current entity properties as a named preset"
+    bl_description = "Mevcut varlık özelliklerini adlandırılmış ön ayar olarak kaydet"
     category = ENTITY_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_load_entity_preset(PresetLoadOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.load_entity_preset"
     bl_label = "Apply Entity Preset"
-    bl_description = "Apply a saved entity preset to the active entity"
+    bl_description = "Kayıtlı varlık ön ayarını aktif varlığa uygula"
     category = ENTITY_PRESET_CATEGORY
 
 
 class SOLLUMZ_OT_delete_entity_preset(PresetDeleteOperatorBase, bpy.types.Operator):
     bl_idname = "sollumz.delete_entity_preset"
     bl_label = "Delete Entity Preset"
-    bl_description = "Remove a saved entity preset"
+    bl_description = "Kayıtlı varlık ön ayarını kaldır"
     category = ENTITY_PRESET_CATEGORY
 
 

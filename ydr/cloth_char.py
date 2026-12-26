@@ -96,9 +96,7 @@ def cloth_char_export(
         other_cloth_objs_names = [f"'{o.name}'" for o in other_cloth_objs]
         other_cloth_objs_names = ", ".join(other_cloth_objs_names)
         logger.warning(
-            f"Drawable '{drawable_obj.name}' has multiple character cloth meshes! "
-            f"Only a single cloth per drawable is supported, mesh '{cloth_obj.name}' will be used.\n"
-            f"The following cloth meshes will be ignored: {other_cloth_objs_names}."
+            f"Drawable '{drawable_obj.name}' birden fazla karakter kumaş ağına sahip! Drawable başına yalnızca tek kumaş desteklenir, '{cloth_obj.name}' kullanılacak.\nYoksayılacak kumaş ağları: {other_cloth_objs_names}."
         )
 
     cloth_export_context().diagnostics.cloth_obj_name = cloth_obj.name
@@ -110,10 +108,7 @@ def cloth_char_export(
         other_cloth_bounds_objs_names = [f"'{o.name}'" for o in other_cloth_bounds_objs]
         other_cloth_bounds_objs_names = ", ".join(other_cloth_bounds_objs_names)
         logger.warning(
-            f"Character cloth mesh '{cloth_obj.name}' has multiple bound composites! "
-            f"Only a single bound composite per cloth mesh is supported, bound composite '{cloth_bounds_obj.name}' "
-            "will be used.\n"
-            f"The following bound composites will be ignored: {other_cloth_bounds_objs_names}."
+            f"Karakter kumaş ağı '{cloth_obj.name}' birden fazla bileşik sınıra sahip! Kumaş ağı başına tek bileşik sınır desteklenir, '{cloth_bounds_obj.name}' kullanılacak.\nYoksayılacak bileşik sınırlar: {other_cloth_bounds_objs_names}."
         )
 
     invalid_bounds = [
@@ -124,9 +119,7 @@ def cloth_char_export(
         invalid_bounds_names = [f"'{o.name}'" for o in invalid_bounds]
         invalid_bounds_names = ", ".join(invalid_bounds_names)
         logger.warning(
-            f"Character cloth bounds '{cloth_bounds_obj.name}' has bounds with unsupported types! "
-            f"Only {SOLLUMZ_UI_NAMES[SollumType.BOUND_CAPSULE]} type is supported.\n"
-            f"The following bounds are unsupported: {invalid_bounds_names}."
+            f"Karakter kumaş sınırları '{cloth_bounds_obj.name}' desteklenmeyen türler içeriyor! Yalnızca {SOLLUMZ_UI_NAMES[SollumType.BOUND_CAPSULE]} türü desteklenir.\nDesteklenmeyen sınırlar: {invalid_bounds_names}."
         )
 
     # Need the bone transforms to calculate the bound transforms
@@ -143,8 +136,7 @@ def cloth_char_export(
         bone = get_child_of_bone(bound_obj)
         if bone is None:
             logger.warning(
-                f"Character cloth bound '{bound_obj.name}' is not attached to a bone! "
-                "Attach it to a bone via a Copy Transforms constraint."
+                f"Karakter kumaş sınırı '{bound_obj.name}' bir kemiğe bağlı değil! Copy Transforms kısıtlaması ile bir kemiğe bağlayın."
             )
             bounds_bone_ids[bound_index] = 0
         else:
@@ -178,10 +170,7 @@ def cloth_char_export(
     num_vertices = len(cloth_mesh.vertices)
     if num_vertices > CLOTH_CHAR_MAX_VERTICES:
         logger.error(
-            f"Drawable '{drawable_obj.name}' has cloth with too many vertices! "
-            f"The maximum is {CLOTH_CHAR_MAX_VERTICES} vertices but cloth mesh '{cloth_obj.name}' has "
-            f"{num_vertices} vertices.\n"
-            f"Cloth won't be exported!"
+            f"Drawable '{drawable_obj.name}' çok fazla köşeye sahip kumaş içeriyor! Maksimum {CLOTH_CHAR_MAX_VERTICES} köşe, ancak '{cloth_obj.name}' kumaş ağında {num_vertices} köşe var.\nKumaş dışa aktarılmayacak!"
         )
         cloth_obj_eval.to_mesh_clear()
         return None
@@ -244,8 +233,7 @@ def cloth_char_export(
     force_transform = mesh_get_cloth_attribute_values(cloth_mesh, ClothAttr.FORCE_TRANSFORM)
     if (force_transform != 0).any():
         logger.warning(
-            f"Character cloth mesh '{cloth_obj.name}' has {ClothAttr.FORCE_TRANSFORM.label} attribute, but this "
-            "attribute is not supported in character cloth and will be ignored! Only fragment cloth support it."
+            f"Karakter kumaş ağı '{cloth_obj.name}' '{ClothAttr.FORCE_TRANSFORM.label}' özniteliğine sahip, ancak bu öznitelik karakter kumaşında desteklenmez ve yoksayılır! Yalnızca Fragment kumaşı destekler."
         )
 
     def _create_verlet_edge(mesh_v0: int, mesh_v1: int) -> VerletClothEdge:
@@ -397,10 +385,7 @@ def _cloth_char_get_cloth_to_bone_bindings(
 
     if ungrouped_verts != 0:
         logger.warning(
-            f"Character cloth mesh '{cloth_mesh.name}' has {ungrouped_verts} vertices not weighted to any vertex group! "
-            "These vertices will be weighted to the root bone which may cause parts to float in-game. "
-            "In Edit Mode, you can use 'Select > Select All by Trait > Ungrouped vertices' to select "
-            "these vertices."
+            f"Karakter kumaş ağı '{cloth_mesh.name}' içinde hiçbir köşe grubuna ağırlık verilmemiş {ungrouped_verts} köşe var! Bu köşeler kök kemiğe bağlanarak oyunda havada süzülme sorunu çıkarabilir. Düzenleme Modu'nda 'Seç > Özelliğe Göre Tümünü Seç > Gruplanmamış köşeler' ile bunları seçebilirsiniz."
         )
 
     weights_arr = normalize_weights(weights_arr)
@@ -577,7 +562,7 @@ def cloth_char_import_mesh(cloth: CharacterCloth, drawable_obj: Object, armature
     if has_pin_radius:
         mesh_add_cloth_attribute(mesh, ClothAttr.PIN_RADIUS)
         if num_pin_radius_sets > 4:
-            logger.warning(f"Found {num_pin_radius_sets} pin radius sets, only up to 4 sets are supported!")
+            logger.warning(f"{num_pin_radius_sets} sabitleme yarıçapı seti bulundu, en fazla 4 set desteklenir!")
             num_pin_radius_sets = 4
         char_cloth_props.num_pin_radius_sets = num_pin_radius_sets
     if has_weights:

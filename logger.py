@@ -86,9 +86,33 @@ def error(msg: str):
     _log(msg, "ERROR")
 
 
+_EXTERNAL_MSG_REPLACEMENTS = (
+    ("Failed to ", "Başarısız oldu: "),
+    ("Could not ", "Yapılamadı: "),
+    ("Unsupported ", "Desteklenmeyen "),
+    ("Unknown ", "Bilinmeyen "),
+    ("Invalid ", "Geçersiz "),
+    ("Missing ", "Eksik "),
+    ("not found", "bulunamadı"),
+    ("does not exist", "mevcut değil"),
+    ("not supported", "desteklenmiyor"),
+    ("No ", "Yok: "),
+)
+
+
+def _translate_external_log(msg: str) -> str:
+    if not isinstance(msg, str) or any(ch in "çğıöşüÇĞİÖŞÜ" for ch in msg):
+        return msg
+    out = msg
+    for src, dst in _EXTERNAL_MSG_REPLACEMENTS:
+        if src in out:
+            out = out.replace(src, dst)
+    return out
+
+
 class LoggingHandlerRedirectToSollumzLogger(logging.Handler):
     def emit(self, record):
-        msg = self.format(record)
+        msg = _translate_external_log(self.format(record))
         level = record.levelno
         if level >= logging.ERROR:
             error(msg)

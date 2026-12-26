@@ -106,13 +106,13 @@ class SOLLUMZ_OT_map_grass_bake_color(Operator):
 class SOLLUMZ_OT_map_grass_create_geonodes(Operator):
     bl_idname = "sollumz.map_grass_create_geonodes"
     bl_label = "Update Grass Geometry Nodes"
-    bl_description = "Create or refresh the geometry nodes for this grass batch based on its templates"
+    bl_description = "Şablonlarına göre bu çim kümesi için geometri düğümlerini oluştur veya yenile"
     bl_options = {"UNDO"}
 
     @classmethod
     def poll(cls, context):
         if not is_grass_batch_geonodes_supported():
-            cls.poll_message_set("Grass geometry nodes require Blender 5.0 or newer.")
+            cls.poll_message_set("Çim geometri düğümleri Blender 5.0 veya üzerini gerektirir.")
             return False
 
         group = active_group(context)

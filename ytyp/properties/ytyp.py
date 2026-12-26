@@ -94,20 +94,20 @@ SpecialAttributeEnumItems = tuple(None if enum is None else (enum.name, f"{label
     (SpecialAttribute.NOISY_BUSH, "Bush", ""),
     (SpecialAttribute.NOISY_AND_DEFORMABLE_BUSH, "Deformable Bush", ""),
     (None, "", ""),
-    (SpecialAttribute.SINGLE_AXIS_ROTATION, "Single Axis Rotation", "Enable single axis rotation procedural animation"),
-    (SpecialAttribute.CLOCK, "Clock", "Enable animated clock hands"),
+    (SpecialAttribute.SINGLE_AXIS_ROTATION, "Single Axis Rotation", "Tek eksenli dönüş prosedürel animasyonunu etkinleştir"),
+    (SpecialAttribute.CLOCK, "Clock", "Hareketli saat ibrelerini etkinleştir"),
     (None, "", ""),
-    (SpecialAttribute.MLO_WATER_LEVEL, "MLO Water Level", "Defines water level for a MLO"),
-    (SpecialAttribute.HAS_DYNAMIC_COVER_BOUND, "Dynamic Cover Bound", "Has dynamic cover bounds"),
+    (SpecialAttribute.MLO_WATER_LEVEL, "MLO Water Level", "Bir MLO için su seviyesini tanımlar"),
+    (SpecialAttribute.HAS_DYNAMIC_COVER_BOUND, "Dynamic Cover Bound", "Dinamik siper sınırları var"),
     (SpecialAttribute.RUMBLE_ON_LIGHT_COLLISION_WITH_VEHICLE, "Rumble On Vehicle Collision", ""),
     (None, "", ""),
     (SpecialAttribute.UNUSED1, "Deprecated - Unused",
-     "Does nothing. Here for compatibility with original game files"),
+     "Hiçbir şey yapmaz. Orijinal oyun dosyalarıyla uyumluluk için buradadır"),
     (SpecialAttribute.UNKNOWN4, "Unknown 4", ""),
     (SpecialAttribute.IS_LADDER, "Deprecated - Ladder",
-     "Add a Ladder extension instead. Here for compatibility with original game files"),
+     "Bunun yerine Merdiven uzantısı ekleyin. Orijinal oyun dosyalarıyla uyumluluk için buradadır"),
     (SpecialAttribute.IS_TREE_DEPRECATED, "Deprecated - Tree",
-     "Set 'Double-sided rendering' flag instead. Here for compatibility with original game files"),
+     "Bunun yerine 'Çift taraflı çizim' bayrağını ayarlayın. Orijinal oyun dosyalarıyla uyumluluk için buradadır"),
 
 ))
 
@@ -119,8 +119,7 @@ class ArchetypeTimeFlags(TimeFlagsMixin, bpy.types.PropertyGroup):
     swap_while_visible: BoolProperty(
         name="Allow Swap While Visible",
         description=(
-            "If enabled, the model may become visible or hidden while the player is looking at it; otherwise, waits "
-            "until the player faces the camera away"
+            "Etkinse model oyuncu bakarken görünür/gizli olabilir; aksi halde oyuncunun kamerayı çevirmesi beklenir"
         ),
         update=TimeFlagsMixin.update_flag,
     )
@@ -749,11 +748,11 @@ def register():
     bpy.types.Scene.show_mlo_tcm_gizmo = bpy.props.BoolProperty(name="Show Timecycle Modifier Gizmo", default=True)
     sync_default = get_addon_preferences().default_sync_selection_enabled
     bpy.types.Scene.sz_sync_archetypes_selection = BoolProperty(
-        name="Sync Selection", description="Synchronize archetypes selection with objects selection in the scene.",
+        name="Sync Selection", description="Arketip seçimini sahnedeki nesne seçimiyle eşitle.",
         default=sync_default
     )
     bpy.types.Scene.sz_sync_mlo_entities_selection = BoolProperty(
-        name="Sync Selection", description="Synchronize MLO entities selection with objects selection in the scene.",
+        name="Sync Selection", description="MLO varlık seçimini sahnedeki nesne seçimiyle eşitle.",
         default=sync_default
     )
 
@@ -761,7 +760,7 @@ def register():
         items=items_from_enums(ArchetypeType), name="Type")
 
     bpy.types.Scene.ytyp_apply_transforms = bpy.props.BoolProperty(
-        name="Apply Parent Transforms", description="Apply transforms to all assets when calculating Archetype extents")
+        name="Apply Parent Transforms", description="Arketip sınırlarını hesaplarken tüm varlıklara dönüşümleri uygula")
 
 
 def unregister():

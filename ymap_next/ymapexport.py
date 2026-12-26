@@ -219,7 +219,7 @@ def create_map_data_assets(map_group: MapGroup) -> list[ExportBundle]:
             return
         subject = subject_one if len(names) == 1 else subject_many.format(n=len(names))
         shown = ", ".join(names[:6]) + (", ..." if len(names) > 6 else "")
-        logger.warning(f"{subject} not assigned to any container, not exported: {shown}")
+        logger.warning(f"{subject} hiçbir konteynere atanmamış, dışa aktarılmadı: {shown}")
 
     _warn_unassigned("1 entity is", "{n} entities are", unassigned_entities)
     _warn_unassigned("1 car generator has objects", "{n} car generators have objects", unassigned_cargens)
@@ -257,9 +257,9 @@ def create_map_data_assets(map_group: MapGroup) -> list[ExportBundle]:
 
     for map_data in map_group.maps:
         if names := invalid_names_by_map.get(map_data.uuid):
-            subject = "1 entity has a LOD parent" if len(names) == 1 else f"{len(names)} entities have LOD parents"
+            subject = "1 varlığın LOD üst nesnesi var" if len(names) == 1 else f"{len(names)} varlığın LOD üst nesnesi var"
             shown = ", ".join(names[:6]) + (", ..." if len(names) > 6 else "")
-            logger.warning(f"{map_data.name}: {subject} in unreachable containers, exported unlinked: {shown}")
+            logger.warning(f"{map_data.name}: ulaşılamaz konteynerlerde {subject}, bağlantısız dışa aktarıldı: {shown}")
 
     depsgraph = bpy.context.evaluated_depsgraph_get()
     asset_info_cache = AssetInfoCache()
@@ -632,8 +632,7 @@ def _export_occluders(occl: MapOccluder, depsgraph: Depsgraph) -> tuple[list[Map
         skipped = _collect_occluder_object_geometry(obj, depsgraph, boxes, model_pool)
         if skipped:
             logger.warning(
-                f"Occluder '{occl.name}': {skipped} mesh island(s) in object '{obj.name}' are not box-shaped "
-                "and were skipped (export mode is Boxes Only)"
+                f"Kapatıcı '{occl.name}': '{obj.name}' nesnesindeki {skipped} ağ adası kutu şeklinde değil ve atlandı (dışa aktarma modu Yalnızca Kutular)"
             )
 
     for flag_value, parts in model_pool.items():
