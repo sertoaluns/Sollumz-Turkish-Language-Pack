@@ -81,10 +81,12 @@ Resmi `Sollumz v2.9.1` kaynak kodu temel alınarak toplam **124 kaynak dosyada**
 
 ---
 
-## Gereksinimler
+## Gereksinimler ve Uyumluluk
 
-- **Blender 4.2 veya üzeri** (`blender_manifest.toml` minimum sürüm: `4.2.0`)
-- Önerilen: Güncel [CodeWalker](https://discord.gg/codewalker) sürümü
+- **Test Edilen Sürüm:** Blender **5.2 LTS** (kararlı sürüm) üzerinde test edildi.
+- **Uyumlu Sürümler:** **Blender 4.2 ve üzeri** sürümlerle uyumludur (`blender_manifest.toml` minimum sürüm: `4.2.0`).
+- **Desteklenmeyen Sürümler:** **Blender 3.6 ve daha eski** sürümler ile çalışmaz.
+- **Önerilen:** Güncel [CodeWalker](https://discord.gg/codewalker) sürümü
 
 ---
 

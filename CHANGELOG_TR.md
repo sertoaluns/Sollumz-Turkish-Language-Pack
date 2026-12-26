@@ -7,6 +7,7 @@ Bu belge, resmi [**Sollumz/Sollumz**](https://github.com/Sollumz/Sollumz) (`v2.9
 ## Sürüm: `v2.9.1-tr.1`
 
 - **Taban Orijinal Sürüm:** [Sollumz v2.9.1](https://github.com/Sollumz/Sollumz/releases/tag/v2.9.1)
+- **Blender Uyumluluğu:** Blender **5.2 LTS** (kararlı sürüm) ile test edildi. **Blender 4.2 ve üzeri** sürümlerle uyumludur; **Blender 3.6 ve daha eski** sürümlerle çalışmaz.
 - **Toplam Değiştirilen Kaynak Dosya:** 124 dosya (`+1194 / -1329` satır)
 - **Çeviri Stratejisi:** `TR Hover` — İngilizce teknik terimler ve düğme isimleri korunarak tüm hover açıklamaları (`description`), seçenek açıklamaları, hata/uyarı/bilgi mesajları ve harici log çıktıları Türkçeleştirildi.
 
